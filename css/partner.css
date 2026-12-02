@@ -1,0 +1,174 @@
+/* Worth the Journey partner offer page.
+   Self-contained layout on top of the site parchment (styles.css). */
+
+.partner{padding-top:calc(24*var(--k));padding-bottom:calc(72*var(--k))}
+
+.partner-head{margin-top:calc(8*var(--k));padding:0 calc(8*var(--k))}
+.partner-mark{font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:max(11px,calc(15*var(--k)));line-height:1.3;-webkit-text-stroke:calc(.5*var(--k)) var(--ink)}
+.partner-mark a{color:var(--ink);text-decoration:none}
+.partner-mark a:hover{color:#6b1e17}
+.partner-eyebrow{margin-top:calc(22*var(--k));font-style:italic;font-size:max(16px,calc(23*var(--k)));line-height:1.3;letter-spacing:.02em}
+.partner-head .stars{margin-top:calc(12*var(--k));margin-bottom:calc(4*var(--k))}
+.partner-head h1{
+  font-weight:700;font-size:max(28px,calc(44*var(--k)));line-height:1.12;
+  margin:calc(14*var(--k)) auto 0;max-width:calc(620*var(--k));text-wrap:balance;
+  -webkit-text-stroke:calc(.7*var(--k)) var(--ink)
+}
+.partner-dek{
+  font-style:italic;font-weight:400;font-size:max(18px,calc(26*var(--k)));line-height:1.3;
+  margin:calc(16*var(--k)) auto 0;max-width:calc(560*var(--k));text-wrap:balance;
+  -webkit-text-stroke:calc(.4*var(--k)) var(--ink)
+}
+
+.partner-opener{margin:calc(40*var(--k)) auto 0;max-width:calc(620*var(--k))}
+.partner-opener .rule{width:calc(120*var(--k));margin-bottom:calc(22*var(--k))}
+.partner-opener blockquote p{
+  font-style:italic;font-size:max(22px,calc(32*var(--k)));line-height:1.25;
+  text-wrap:balance;-webkit-text-stroke:calc(.45*var(--k)) var(--ink)
+}
+.partner-opener .rule:last-of-type{margin:calc(22*var(--k)) auto 0}
+.partner-opener figcaption{
+  display:block;font-style:italic;font-size:max(16px,calc(22*var(--k)));line-height:1.45;
+  margin:calc(20*var(--k)) auto 0;max-width:calc(580*var(--k));text-align:left
+}
+
+.partner h2{
+  font-weight:700;font-size:max(22px,calc(32*var(--k)));line-height:1.15;
+  margin:0 0 calc(12*var(--k));-webkit-text-stroke:calc(.65*var(--k)) var(--ink)
+}
+.partner-lead{
+  font-style:italic;font-size:max(16px,calc(22*var(--k)));line-height:1.4;
+  margin:0 auto calc(22*var(--k));max-width:calc(580*var(--k))
+}
+
+.partner-who,.partner-stack-block,.partner-promise,.partner-invest,.partner-cta,.partner-faq{
+  margin:calc(48*var(--k)) auto 0;max-width:calc(620*var(--k));text-align:left
+}
+
+.partner-split{display:grid;grid-template-columns:1fr 1fr;gap:calc(28*var(--k)) calc(32*var(--k))}
+.partner-split h2{font-size:max(20px,calc(28*var(--k)));text-wrap:balance}
+.partner-split p,.partner-split ul,.partner-promise p,.partner-scarcity p,.partner-tiers,.partner-cta-lines,.partner-based{
+  font-size:max(15px,calc(21*var(--k)));line-height:1.45
+}
+.partner-split p{margin:0 0 calc(10*var(--k))}
+.partner-split ul,.partner-who ul{margin:0;padding-left:1.15em}
+.partner-split li + li{margin-top:.45em}
+
+.partner-stack{margin:0;display:flex;flex-direction:column;gap:calc(18*var(--k))}
+.partner-stack > div{margin:0;padding:0 0 calc(16*var(--k));border-bottom:1px solid rgba(24,18,12,.28)}
+.partner-stack > div:last-child{border-bottom:0;padding-bottom:0}
+.partner-stack dt{
+  font-weight:700;font-size:max(17px,calc(23*var(--k)));line-height:1.25;
+  -webkit-text-stroke:calc(.55*var(--k)) var(--ink)
+}
+.partner-stack dd{
+  margin:calc(4*var(--k)) 0 0;font-style:italic;
+  font-size:max(15px,calc(21*var(--k)));line-height:1.4
+}
+
+.partner-scarcity{
+  margin:calc(48*var(--k)) auto 0;max-width:calc(620*var(--k));text-align:center;
+  border:calc(3*var(--k)) double var(--ink);
+  padding:calc(22*var(--k)) calc(24*var(--k)) calc(24*var(--k))
+}
+.partner-scarcity h2{margin-bottom:calc(8*var(--k))}
+.partner-scarcity p{margin:0 auto;max-width:calc(520*var(--k))}
+
+.partner-promise p + p{margin-top:calc(12*var(--k))}
+
+.partner-invest{text-align:center}
+.partner-invest h2{margin-bottom:calc(16*var(--k))}
+.partner-price{margin:0;line-height:1.15}
+.partner-sum{
+  display:block;font-weight:700;font-size:max(40px,calc(64*var(--k)));letter-spacing:-0.02em;
+  -webkit-text-stroke:calc(.8*var(--k)) var(--ink)
+}
+.partner-per{
+  display:block;font-style:italic;font-size:max(16px,calc(22*var(--k)));
+  margin-top:calc(4*var(--k))
+}
+.partner-or{
+  margin:calc(14*var(--k)) 0;font-variant-caps:all-small-caps;letter-spacing:.16em;
+  font-size:max(13px,calc(18*var(--k)));font-weight:700
+}
+.partner-alt{
+  margin:0;font-weight:700;font-size:max(17px,calc(26*var(--k)));line-height:1.3;
+  -webkit-text-stroke:calc(.5*var(--k)) var(--ink);text-wrap:balance
+}
+.partner-tiers{
+  margin:calc(22*var(--k)) auto 0;max-width:calc(540*var(--k));font-style:italic;text-align:center
+}
+
+.partner-cta{text-align:center}
+.partner-cta h2{margin-bottom:calc(18*var(--k))}
+.partner-cta-btn{margin:0}
+.partner-btn{
+  display:inline-block;font:700 max(16px,calc(24*var(--k)))/1 Schola,"Century Schoolbook",Georgia,serif;
+  text-transform:uppercase;letter-spacing:.12em;color:#f6eedb;background:#BD2333;
+  text-decoration:none;padding:16px 40px;min-height:48px;box-sizing:border-box;
+  box-shadow:0 2px 0 #7d1520;-webkit-text-stroke:0;text-shadow:none
+}
+.partner-btn:hover,.partner-btn:focus-visible{background:#A61F2D;color:#fff}
+.partner-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.partner-cta-lines{margin:calc(18*var(--k)) auto 0;line-height:1.6}
+.partner-cta-lines a,.partner-faq a,.partner-mark a:focus-visible{
+  color:var(--ink);text-decoration:underline;text-underline-offset:2px
+}
+.partner-cta-lines a:hover,.partner-faq a:hover{color:#6b1e17}
+.partner-cta-lines a[href^="tel"]{white-space:nowrap}
+.partner-based{margin:calc(16*var(--k)) auto 0;max-width:calc(520*var(--k));font-style:italic}
+
+.partner-faq .faq{margin:calc(16*var(--k)) auto 0;max-width:none;text-align:left}
+.partner-faq .faq summary{
+  font-weight:700;font-size:max(17px,calc(24*var(--k)));line-height:1.25;
+  cursor:pointer;list-style:none;-webkit-text-stroke:calc(.5*var(--k)) var(--ink)
+}
+.partner-faq .faq summary::-webkit-details-marker{display:none}
+.partner-faq .faq summary::after{content:" +"}
+.partner-faq .faq[open] summary::after{content:" –"}
+.partner-faq .faq p{
+  font-style:italic;font-size:max(15px,calc(21*var(--k)));line-height:1.45;
+  margin-top:calc(8*var(--k));-webkit-text-stroke:calc(.35*var(--k)) var(--ink)
+}
+
+.partner .colophon{margin-top:calc(56*var(--k));text-align:center}
+
+@media (max-width:600px){
+  .partner-split{grid-template-columns:1fr;gap:calc(32*var(--k))}
+  .partner-head h1{font-size:30px;line-height:1.14}
+  .partner-dek{font-size:19px;line-height:1.3}
+  .partner-opener blockquote p{font-size:23px;line-height:1.28}
+  .partner-sum{font-size:42px}
+  .partner-btn{display:block;width:100%;max-width:440px;margin:0 auto;padding:18px 20px;letter-spacing:.1em}
+  .partner-scarcity{padding:calc(20*var(--k)) calc(16*var(--k)) calc(22*var(--k))}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .partner-btn{transition:none}
+}
+
+/* The parchment card multiplies direct children. Keep the ink button
+   from staining the cream label, and still letterpress the surrounding type. */
+.card > .partner-cta{mix-blend-mode:normal}
+.partner-cta.ink{filter:none}
+.partner-cta h2,
+.partner-cta-lines,
+.partner-based{filter:url(#ink)}
+
+.partner-faq .faq summary{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.partner-faq .faq summary::after{content:"+";flex:none;font-weight:700}
+.partner-faq .faq[open] summary::after{content:"–"}
+
+/* t848: milestone schedule */
+.partner-milestones{list-style:none;counter-reset:pm;margin:26px auto 8px;padding:0;max-width:520px;text-align:left;font-family:Schola,Georgia,serif}
+.partner-milestones li{counter-increment:pm;display:flex;align-items:baseline;gap:14px;padding:13px 2px;border-bottom:1px solid rgba(176,138,62,.35)}
+.partner-milestones li:first-child{border-top:1px solid rgba(176,138,62,.55)}
+.partner-milestones li::before{content:counter(pm,decimal-leading-zero);flex:none;width:26px;font-size:12px;letter-spacing:.12em;color:#8e1a24}
+.partner-milestones .pm-name{flex:1;font-size:17px;line-height:1.35;color:#22170e}
+.partner-milestones .pm-name em{display:block;font-size:13.5px;color:#5d4a37;margin-top:2px}
+.partner-milestones .pm-amt{flex:none;font-size:17px;color:#8e1a24;font-variant-numeric:lining-nums tabular-nums}
+.partner-milestones li.pm-total{border-bottom:0;border-top:1px solid rgba(176,138,62,.75);margin-top:2px}
+.partner-milestones li.pm-total::before{content:"";}
+.partner-milestones li.pm-total .pm-name{font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:#5d4a37}
+.partner-milestones li.pm-total .pm-amt{font-size:20px}
+.partner-deposit{margin:12px auto 0;font:italic 400 14px/1.4 Schola,Georgia,serif;color:#5d4a37;text-align:center}

@@ -1,0 +1,252 @@
+/* Jobs 100x clip: a stable 100vh stage in document flow, after the book.
+   The 9:16 film sits in a centered box so it does not paint letterbox bars
+   over a live, softly blurred side wash of the same film. */
+
+html:has(#jobs-scroll),
+body:has(#jobs-scroll){
+  overflow-x:clip;
+  overscroll-behavior-x:none;
+}
+
+/* Break the stage out of the 768px paper column; keep the rest of the card intact. */
+main.card:has(#jobs-scroll){
+  overflow:visible;
+  padding-top:0;
+}
+main.card > #jobs-scroll{
+  mix-blend-mode:normal !important;
+  filter:none !important;
+  isolation:isolate;
+  text-shadow:none;
+}
+
+#jobs-scroll{
+  position:relative;
+  width:100vw;
+  max-width:none;
+  /* 50% is the card content-box center, offset by asymmetric padding
+     (58k left / 40k right). Compensate so the film is flush to the viewport. */
+  left:50%;
+  margin-left:calc(-50vw - (58 - 40) * var(--k) / 2);
+  margin-bottom:0;
+  height:100vh;
+  height:100lvh;
+  overflow:hidden;
+  background:#1c1612;
+  color:#f4eee4;
+  z-index:30; /* above the next-section 100x quote (.jq 3, .jq-quote 6) */
+}
+
+#jobs-scroll .jobs-stage{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#1c1612;
+}
+
+#jobs-scroll .jobs-bleed,
+#jobs-scroll .jobs-bleed-canvas,
+#jobs-scroll .jobs-poster,
+#jobs-scroll .jobs-vid,
+#jobs-scroll .jobs-picture,
+#jobs-scroll .jobs-bleed-vid,
+#jobs-scroll .jobs-vignette{
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+/* Static bleed still: first paint and book capture only. Fades out once the
+   live canvas wash is painting, so the book page never shows black bars. */
+#jobs-scroll .jobs-bleed{
+  display:block;
+  position:absolute;
+  inset:-18%;
+  width:136%;
+  height:136%;
+  object-fit:cover;
+  object-position:center;
+  opacity:.70;
+  filter:blur(28px) saturate(1.15);
+  z-index:0;
+  transition:opacity .25s ease;
+}
+
+/* A leftover second <video> must never become a silent media session. */
+#jobs-scroll .jobs-bleed-vid{ display:none !important; }
+
+/* Live bleed: a larger, cover-scaled canvas copy of the current #jobsVid
+   frame. Translucent Jurassic Park wash — real blur, not razor-sharp. */
+#jobs-scroll .jobs-bleed-canvas{
+  display:block;
+  position:absolute;
+  inset:-18%;
+  width:136%;
+  height:136%;
+  opacity:0;
+  filter:blur(28px) saturate(1.15);
+  background:transparent;
+  z-index:0;
+  transition:opacity .25s ease;
+}
+#jobs-scroll.is-bleed-live .jobs-bleed-canvas{
+  opacity:.70;
+}
+#jobs-scroll.is-bleed-live .jobs-bleed{
+  opacity:0;
+}
+
+/* Centered 9:16 box — the element itself does not cover the sides, so the
+   browser never paints opaque letterboxing over the bleed. */
+#jobs-scroll .jobs-poster,
+#jobs-scroll .jobs-picture,
+#jobs-scroll .jobs-vid{
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  height:100%;
+  width:auto;
+  aspect-ratio:9/16;
+  max-width:100%;
+  object-fit:cover;
+  object-position:center center;
+  background:transparent;
+  z-index:1;
+}
+
+/* Poster is visible on arrival (over the bleed, in the 9:16 box).
+   The playing film fades in once frames are actually painting. */
+#jobs-scroll .jobs-poster{
+  opacity:1;
+  z-index:1;
+}
+#jobs-scroll .jobs-vid{
+  opacity:0;
+}
+#jobs-scroll .jobs-picture{
+  z-index:2;
+  visibility:hidden;
+}
+#jobs-scroll.is-live .jobs-picture{
+  visibility:visible;
+}
+
+#jobs-scroll .jobs-vignette{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  background:radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(18,12,8,.22) 100%);
+}
+
+#jobs-scroll video::-webkit-media-controls,
+#jobs-scroll video::-webkit-media-controls-enclosure{ display:none !important; }
+
+.jobs-quiet-credit{
+  margin:max(10px, calc(14 * var(--k))) auto 0;
+  max-width:min(640px, 90%);
+  font-style:italic;
+  font-size:max(11px, calc(13 * var(--k)));
+  line-height:1.4;
+  color:#8a8278;
+  text-align:center;
+  -webkit-text-stroke:0;
+  mix-blend-mode:multiply;
+  background:transparent;
+}
+
+@supports (height:100lvh){
+  #jobs-scroll{ height:100lvh; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  #jobs-scroll{ height:100vh; height:100lvh; }
+  #jobs-scroll .jobs-poster,
+  #jobs-scroll .jobs-vid,
+  #jobs-scroll .jobs-bleed,
+  #jobs-scroll .jobs-bleed-canvas{ transition:none; }
+}
+
+#jobs-scroll .jobs-play:not([hidden]){
+  position:absolute;
+  z-index:4;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#f4eee4;
+  font:inherit;
+  cursor:pointer;
+}
+#jobs-scroll .jobs-play span{
+  padding:12px 20px;
+  border:1px solid #f4eee4;
+  border-radius:24px;
+  background:#1c1612;
+}
+#jobs-scroll .jobs-play:focus-visible span{
+  outline:2px solid #f4eee4;
+  outline-offset:4px;
+}
+
+#jobs-scroll .jobs-scroll-arrow {
+  position: absolute;
+  z-index: 4;
+  bottom: max(9%, calc(env(safe-area-inset-bottom) + 16px));
+  width: clamp(24px, 4vw, 42px);
+  height: clamp(26px, 4vw, 40px);
+  color: #f4eee4;
+  filter: drop-shadow(0 1px 3px #21150e);
+  opacity: 0;
+  pointer-events: none;
+}
+#jobs-scroll .jobs-scroll-arrow-left {
+  left: clamp(12px, calc((100vw - 56.25vh) / 4), 14rem);
+}
+#jobs-scroll .jobs-scroll-arrow-right {
+  right: clamp(12px, calc((100vw - 56.25vh) / 4), 14rem);
+}
+#jobs-scroll .jobs-scroll-arrow::before,
+#jobs-scroll .jobs-scroll-arrow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+}
+#jobs-scroll .jobs-scroll-arrow::before {
+  top: 12%;
+  width: 2px;
+  height: 62%;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+#jobs-scroll .jobs-scroll-arrow::after {
+  bottom: 23%;
+  width: 32%;
+  aspect-ratio: 1;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateX(-50%) rotate(45deg);
+}
+html.jobs-reached:not(.jobs-pin-lock) #jobs-scroll .jobs-scroll-arrow {
+  opacity: .9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.jobs-reached:not(.jobs-pin-lock) #jobs-scroll .jobs-scroll-arrow {
+    animation: jobs-arrow-nudge 1s ease-in-out 2;
+  }
+}
+@keyframes jobs-arrow-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* t980: pin is visual only — never trap page scroll */
+html.jobs-pin-lock,
+html.jobs-pin-lock body {
+  overflow: visible;
+  overscroll-behavior: auto;
+}

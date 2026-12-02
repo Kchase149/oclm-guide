@@ -1,0 +1,731 @@
+/* t863: tier media, Watch stars, reserve button, modals */
+html body section.tier.ink > .star-watch{
+  display:flex!important;flex-direction:column;align-items:center;gap:8px!important;margin:16px auto 0!important;
+  background:none;border:0;padding:8px 16px;cursor:pointer;color:var(--t8-red);font:inherit;-webkit-tap-highlight-color:transparent;filter:none!important;mix-blend-mode:normal!important}
+html body section.tier.ink > .star-watch .sw-icons{display:flex;gap:10px;justify-content:center}
+html body section.tier.ink > .star-watch .sw-lbl{display:inline-flex;align-items:center;gap:7px;font:400 13px/1 Schola,Georgia,serif;letter-spacing:.26em;text-transform:uppercase;color:var(--t8-red);padding-left:.26em}
+html body section.tier.ink > .star-watch .sw-lbl::before{content:"";width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+html body section.tier.ink > .star-watch:hover i,html body section.tier.ink > .star-watch:focus-visible i{opacity:1;transform:scale(1.06)}
+html body section.tier.ink > .star-watch i{transition:transform .25s ease,opacity .25s ease}
+html body section.tier.ink > .star-watch:focus-visible{outline:1px solid var(--t8-gold);outline-offset:3px}
+
+html body section.tier.ink > .tier-media{margin:26px auto 30px!important;width:min(100%,720px);filter:none!important;mix-blend-mode:normal!important;text-align:center}
+html body section.tier.ink > .tier-media .tm-frame,html body section.tier.ink > .tier-media .ns-film-slot{
+  position:relative;aspect-ratio:16/10;overflow:hidden;background:#efe4cc;
+  border:1px solid rgba(176,138,62,.6);box-shadow:0 0 0 5px rgba(255,251,240,.9),0 0 0 6px rgba(176,138,62,.35),0 24px 44px -24px rgba(40,22,6,.55)}
+html body section.tier.ink > .tier-media .ns-film-slot{aspect-ratio:16/9;background:#14100c!important}
+html body section.tier.ink > .tier-media .tm-frame video{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+html body section.tier.ink > .tier-media figcaption{font:italic 400 16px/1.45 Schola,Georgia,serif!important;color:var(--t8-mute)!important;margin-top:14px!important;letter-spacing:.02em}
+
+html body section.tier.ink > .tier-reserve{margin:16px auto 0!important;text-align:center;filter:none!important;mix-blend-mode:normal!important}
+html body section.tier.ink > .tier-reserve a{
+  display:inline-block;padding:12px 24px;border:1px solid var(--t8-gold);color:var(--t8-red);background:transparent;
+  font:400 12px/1 Schola,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:background .2s ease,color .2s ease,border-color .2s ease}
+html body section.tier.ink > .tier-reserve a:hover,html body section.tier.ink > .tier-reserve a:focus-visible{background:rgba(176,138,62,.12);border-color:var(--t8-red)}
+html body section.tier.ink > .tier-deposit{margin-top:10px!important}
+
+/* modals */
+.t863-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.t863-modal[hidden]{display:none}
+.t863-backdrop{position:absolute;inset:0;background:rgba(20,14,8,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .35s ease}
+.t863-modal.is-open .t863-backdrop{opacity:1}
+.t863-card,.t863-lb-card{position:relative;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .4s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.t863-modal.is-open .t863-card,.t863-modal.is-open .t863-lb-card{opacity:1;transform:none}
+.t863-x{position:absolute;top:8px;right:8px;z-index:5;width:36px;height:36px;border-radius:50%;border:1px solid rgba(176,138,62,.7);background:rgba(251,245,232,.94);color:#3a2a1a;font:300 24px/1 Georgia,serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.t863-x:focus-visible{outline:2px solid #8e1a24;outline-offset:2px}
+.t863-modal.tesla-modal{padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden;align-items:center;justify-content:center}
+.tesla-modal .tesla-callout{margin:0 auto;padding:0;width:100%;max-width:min(560px,calc(100vw - 32px));max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+.tesla-modal .tesla-callout .tc-frame{width:100%;max-width:100%;box-sizing:border-box;box-shadow:0 30px 80px -20px rgba(0,0,0,.55)}
+.tesla-modal .t863-x{top:8px;right:8px}
+@media (max-width:600px){
+  .tesla-modal .tesla-callout{max-width:min(360px,calc(100vw - 32px))}
+  .tesla-modal .tesla-callout .tc-h{font-size:21px;max-width:none;padding:0 8px}
+  .tesla-modal .tesla-callout .tc-line{font-size:17px;padding:0 8px}
+  .tesla-modal .tesla-callout .tc-copy{padding:16px 16px 18px}
+  .tesla-modal .tesla-callout .tc-logo{width:min(64%,220px)}
+  .tesla-modal .tesla-callout .tc-cta a{white-space:normal;text-align:center}
+}
+@media (max-height:900px){.tesla-modal .tesla-callout .tc-photo img{max-height:34vh;object-fit:cover}}
+@media (max-height:700px){.tesla-modal .tesla-callout .tc-photo{display:none}}
+.film-lightbox .t863-lb-card{height:min(86vh,86svh,calc(92vw * 16 / 9));aspect-ratio:9/16;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);outline:1px solid rgba(176,138,62,.55);outline-offset:5px}
+.film-lightbox video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.film-lightbox .t863-x{top:-14px;right:-14px}
+@media (max-width:480px){.film-lightbox .t863-x{top:6px;right:6px}}
+html.t863-modal-open,html.t863-modal-open body{
+  overflow:hidden!important;overscroll-behavior:none;touch-action:none;max-width:100%}
+.t863-backdrop{touch-action:none;overscroll-behavior:none}
+.t863-modal{overscroll-behavior:none;overflow:hidden}
+.tesla-modal .tesla-callout{touch-action:pan-y;overscroll-behavior:contain}
+@media (prefers-reduced-motion:reduce){.t863-backdrop,.t863-card,.t863-lb-card{transition:none}}
+
+/* t863: hero film = Pearl's founder film (16:9), no Polaroids */
+html body #jq .jq-stage{height:auto!important;min-height:0!important;aspect-ratio:auto!important;padding:clamp(1.75rem,5vw,2.75rem) 0!important;display:flex!important;justify-content:center;align-items:center}
+html body #jq .jq-stage{width:100%!important;max-width:100%!important;left:auto!important;transform:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box}
+html body #jq #watch.jq-vsl-wide{position:relative!important;left:auto!important;top:auto!important;transform:none!important;
+  width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:16/9!important;margin:0 auto!important;box-sizing:border-box}
+html body #jq #watch.jq-vsl-wide .vsl-enable-sound:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;gap:0;bottom:auto!important;top:12px;left:auto!important;right:12px;transform:none!important;
+  width:40px;height:40px;padding:0;font-size:0;letter-spacing:0;text-transform:none;background:rgba(20,14,8,.62);color:#f7efdf;border:1px solid rgba(217,189,122,.8);border-radius:50%}
+html body #jq #watch.jq-vsl-wide .vsl-enable-sound svg{width:20px;height:20px}
+/* t863e: the old Polaroid clearance above "Our philosophies" is gone; normal section spacing */
+html body #jq #north-stars h2.logo-carousel-heading{margin-top:clamp(26px,4.5vw,48px)!important}
+
+/* t866: grass moment (in place of the Jobs film) */
+html:has(#grass-moment),body:has(#grass-moment){overflow-x:clip;overscroll-behavior-x:none}
+html body main.card:has(#grass-moment){overflow-x:clip;overflow-y:visible;padding-top:0;max-width:100%}
+html body main.card > .grass-moment{position:relative;width:auto;max-width:none;left:auto;margin:0 calc(-40 * var(--k,1px)) clamp(8px,2vh,20px) calc(-58 * var(--k,1px));padding:0;box-sizing:border-box;filter:none!important;mix-blend-mode:normal!important;isolation:isolate;z-index:2}
+.grass-moment .gm-frame{position:relative;width:100%;height:100svh;min-height:320px;overflow:hidden;background:#2f4a1f}
+/* t959: book-page grass (1:1.55 cover-crop of the 16:9 aerial) is the single hero shot. */
+.grass-moment .gm-frame{container-type:size}
+.grass-moment .gm-crop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,calc(100svh * 1 / 1.55));height:max(100%,calc(100vw * 1.55))}
+.grass-moment.gm-morphing .gm-frame{container-type:size}
+.grass-moment.gm-morphing .gm-crop{width:max(100%,calc(100cqh * 1 / 1.55));height:max(100%,calc(100cqw * 1.55))}
+/* t960: hide the page slot while the book is up so it cannot appear as a second grass.
+   During the morph the same frame is position:fixed over the book page and expands. */
+/* t980: grass stays in flow under the book and is never hidden by intro-lock */
+.grass-moment.gm-morphing{min-height:100svh;background:transparent}
+.grass-moment.gm-morphing .gm-frame{overflow:hidden;background:#2f4a1f;will-change:left,top,width,height}
+.grass-moment.gm-morphing .gm-vid{opacity:1;transition:none}
+.grass-moment .gm-poster,.grass-moment .gm-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;display:block;filter:none!important;mix-blend-mode:normal!important}
+.grass-moment .gm-vid{opacity:0;transition:opacity .35s ease}
+.grass-moment.gm-live .gm-vid{opacity:1}
+/* t872: do not fade the whole section — compositing the film over parchment washed the lawn grey */
+.grass-moment{opacity:1}
+@media (max-width:760px){.grass-moment .gm-frame{height:100svh}}
+@media (prefers-reduced-motion:reduce){.grass-moment .gm-vid{transition:none}}
+
+/* t866: tier name/price lead to the form */
+html body section.tier.ink.t866-pick-card{cursor:pointer}
+html body section.tier.ink.t866-pick-card .package-tabs,html body section.tier.ink.t866-pick-card .tier-media{cursor:auto}
+html body section.tier.ink h2[role=link]:focus-visible{outline:1px solid var(--t8-gold);outline-offset:4px}
+
+/* t866: deposit reveal in the booking form */
+.t866-deposit{display:grid;justify-items:center;gap:8px;max-height:0;opacity:0;overflow:hidden;transform:translateY(-6px);
+  transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .45s ease .1s,transform .5s cubic-bezier(.2,.7,.2,1) .1s;margin:0 auto}
+.t866-deposit.is-open{max-height:200px;opacity:1;transform:none;margin-top:6px}
+.t866-dep-or{margin:0;font:italic 400 14px/1 Schola,Georgia,serif;color:#5d4a37}
+.t866-dep-btn{display:inline-block;padding:13px 26px;border:1px solid #b08a3e;color:#8e1a24;background:transparent;
+  font:400 13px/1 Schola,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
+  box-shadow:0 0 0 4px rgba(255,251,240,.9),0 0 0 5px rgba(176,138,62,.4);transition:background .2s ease,border-color .2s ease}
+.t866-dep-btn:hover,.t866-dep-btn:focus-visible{background:rgba(176,138,62,.12);border-color:#8e1a24}
+.t866-dep-note{margin:2px 0 0;font:italic 400 13px/1.4 Schola,Georgia,serif;color:#5d4a37}
+@media (prefers-reduced-motion:reduce){.t866-deposit{transition:none}}
+
+/* t872: caption sits below the picture — no dark scrim or text-shadow over the lawn */
+.grass-moment .gm-cap{position:relative;left:auto;right:auto;bottom:auto;margin:14px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;
+  color:var(--t8-mute,#5d4a37);text-shadow:none;z-index:3}
+.grass-moment .gm-course{font:400 11px/1 Schola,Georgia,serif;letter-spacing:.38em;text-transform:uppercase;padding-left:.38em;color:#8e1a24}
+.grass-moment .gm-course::before,.grass-moment .gm-course::after{content:"";display:inline-block;width:28px;height:1px;background:rgba(176,138,62,.7);vertical-align:middle;margin:0 12px}
+.grass-moment .gm-line{font:italic 400 clamp(16px,2vw,20px)/1.3 Schola,Georgia,serif;color:#5d4a37}
+
+/* t867: Pearl's caption + coming to the menu */
+html body #jq .t867-pearls-cap{order:3;flex-basis:100%;margin:-8px 0 0;text-align:center;font:italic 400 13.5px/1.4 Schola,Georgia,serif;color:#5d4a37}
+html body #jq #watch{order:1}html body #jq .t867-next{order:2}
+html body #jq .jq-stage{flex-wrap:wrap;gap:22px}
+html body #jq #watch.jq-vsl-wide{width:100%!important;max-width:100%!important;margin:0 auto!important}
+.t867-next{width:230px;align-self:center;box-sizing:border-box;padding:26px 22px;text-align:center;background:#f7efdc;border:1px solid rgba(176,138,62,.6);
+  box-shadow:0 0 0 5px rgba(255,251,240,.9),0 0 0 6px rgba(176,138,62,.3);position:relative;z-index:3}
+.t867-next p{margin:0}
+.t867-next-course{font:400 10.5px/1.3 Schola,Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:#8e1a24}
+.t867-next-title{font:400 22px/1.2 Schola,Georgia,serif;color:#22170e;margin-top:14px!important}
+.t867-next-line{font:italic 400 14.5px/1.45 Schola,Georgia,serif;color:#5d4a37;margin-top:10px!important}
+.t867-next-link{display:inline-block;margin-top:16px;font:400 11px/1 Schola,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#8e1a24;text-decoration:none;border-bottom:1px solid rgba(142,26,36,.5);padding-bottom:4px}
+@media (max-width:900px){html body #jq #watch.jq-vsl-wide{width:100%!important;max-width:100%!important}}
+
+/* t867: house favorite */
+html body section.tier.ink > .tier-favorite{margin:0 auto 10px!important;text-align:center;font:italic 400 13px/1 Schola,Georgia,serif;color:#b08a3e;letter-spacing:.06em;filter:none!important;mix-blend-mode:normal!important}
+html body section.tier.ink > .tier-favorite::before,html body section.tier.ink > .tier-favorite::after{content:"\2014";margin:0 8px;opacity:.7}
+
+/* t867: prices arrive like courses */
+html body section.tier.ink > .price.t867-pre{opacity:0;transform:translateY(18px)}
+html body section.tier.ink > .price.t867-pre.t867-in{opacity:1;transform:none;transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+
+/* t867: form steps */
+.t867-steps{list-style:none;display:flex;justify-content:center;align-items:center;gap:0;margin:14px auto 22px;padding:0;font:400 11px/1 Schola,Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#9b8a74}
+.t867-steps li{display:flex;align-items:center}
+.t867-steps li + li::before{content:"";width:clamp(18px,6vw,46px);height:1px;background:rgba(176,138,62,.55);margin:0 10px}
+.t867-steps li.is-current{color:#8e1a24}
+.t867-steps li.is-done{color:#5d4a37}
+.t867-steps li.is-done span::before{content:"\2713";margin-right:6px;letter-spacing:0;color:#b08a3e}
+
+/* t867: mobile reserve bar */
+.t867-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147482000;display:none;align-items:center;justify-content:center;gap:12px;
+  padding:13px 18px;background:#8e1a24;color:#f8efdc;text-decoration:none;font:400 12px/1 Schola,Georgia,serif;letter-spacing:.26em;text-transform:uppercase;
+  box-shadow:0 0 0 3px rgba(255,251,240,.9),0 0 0 4px rgba(176,138,62,.6),0 14px 30px -12px rgba(30,16,6,.6);
+  opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+@media (max-width:760px){.t867-bar{display:flex}}
+.t867-bar.is-on{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.t867-bar{transition:none}}
+
+/* t874: Journey concept brand system — Pearl's */
+html body section.tier.ink > .tier-media.tm-brand .tm-brand-frame{
+  aspect-ratio:auto;height:auto;overflow:visible;background:#FFF5E7;text-align:left}
+.brand-board{padding:clamp(16px,2.4vw,28px) clamp(16px,2.2vw,26px) clamp(14px,2vw,22px);color:#20325A;
+  background:#FFF5E7}
+.brand-board .bb-kicker{margin:0 0 clamp(12px,1.8vw,18px);text-align:center;
+  font:400 13px/1.15 Schola,Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#20325A;padding-left:.24em}
+.bb-lockups{display:grid;grid-template-columns:minmax(88px,0.28fr) minmax(0,1fr);gap:clamp(12px,2vw,22px);align-items:center;margin:0 0 clamp(12px,1.8vw,18px)}
+.bb-badge{width:100%;max-width:150px;height:auto;display:block;margin:0 auto;
+  animation:bb-breathe 14s ease-in-out infinite}
+@keyframes bb-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.bb-badge{animation:none}}
+.bb-wm{display:flex;flex-direction:column;gap:8px;min-width:0}
+.bb-wm-on,.bb-wm-inv{padding:10px 12px;display:flex;align-items:center;justify-content:center}
+.bb-wm-on{background:#F9F5E7;border:1px solid rgba(32,50,90,.12)}
+.bb-wm-inv{background:#20325A}
+.bb-wm img{display:block;width:100%;height:auto;max-height:64px;object-fit:contain}
+.bb-swatches{list-style:none;margin:0 0 clamp(12px,1.8vw,18px);padding:0;display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.bb-sw{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:0;min-width:0}
+.bb-chip{display:block;width:100%;aspect-ratio:1.15/1;background:var(--sw);border:1px solid rgba(32,50,90,.12);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bb-name{font:500 9.5px/1.15 Epilogue,Schola,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#20325A}
+.bb-hex{font:400 10px/1.2 Epilogue,ui-monospace,monospace;color:#4084C5;letter-spacing:.02em}
+.bb-type{display:grid;grid-template-columns:1.4fr 0.9fr;gap:10px 16px;align-items:start;margin:0 0 clamp(12px,1.8vw,18px)}
+.bb-spec{margin:0}
+.bb-spec img{display:block;width:100%;height:auto}
+.bb-spec figcaption,.bb-merch figcaption{margin:6px 0 0;font:italic 400 11.5px/1.3 Schola,Georgia,serif;color:#5d4a37;letter-spacing:.02em}
+.bb-spec-sub{align-self:start}
+.bb-epi{grid-column:1 / -1;margin:2px 0 0;font:400 13.5px/1.45 Epilogue,sans-serif;color:#20325A}
+.bb-epi-name{display:block;margin:0 0 3px;font:500 9.5px/1.15 Epilogue,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4084C5}
+.bb-merch{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.bb-merch figure{margin:0}
+.bb-merch img{display:block;width:100%;height:auto;object-fit:cover;background:#efe4cc}
+.bb-merch .bb-van{grid-column:1 / -1}.bb-merch .bb-van img{aspect-ratio:16/5;object-fit:cover;object-position:12% 50%}
+.bb-merch figure:not(.bb-van) img{aspect-ratio:1/1;object-fit:cover;object-position:center 18%}
+@media (max-width:640px){
+  .bb-lockups{grid-template-columns:90px 1fr;gap:12px}
+  .bb-swatches{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .bb-name{font-size:8px;letter-spacing:.04em}
+  .bb-hex{font-size:8.5px}
+  .bb-type{grid-template-columns:1fr}
+  .bb-merch{grid-template-columns:1fr 1fr;gap:8px}
+  .bb-merch .bb-van{grid-column:1 / -1}
+}
+
+/* t875: Journey / Stop / Detour boards — even 2-col grid, subjects fully visible */
+html body section.tier.ink > .tier-media.tm-brand .tm-brand-frame{
+  aspect-ratio:auto;height:auto;overflow:visible;background:#FFF5E7;text-align:left}
+.brand-board{padding:clamp(16px,2.4vw,28px) clamp(16px,2.2vw,26px) clamp(14px,2vw,22px);color:#20325A;background:#FFF5E7}
+.bb-lockups{display:grid;grid-template-columns:minmax(88px,0.28fr) minmax(0,1fr);gap:clamp(12px,2vw,22px);align-items:center;margin:0 0 clamp(12px,1.8vw,18px);min-width:0}
+.bb-badge{width:100%;max-width:150px;height:auto;display:block;margin:0 auto}
+.bb-wm{display:flex;flex-direction:column;gap:8px;min-width:0}
+.bb-wm-on,.bb-wm-inv{padding:10px 12px;display:flex;align-items:center;justify-content:center;min-width:0}
+.bb-wm img{display:block;width:100%;height:auto;max-height:64px;object-fit:contain;object-position:center}
+.bb-swatches{list-style:none;margin:0 0 clamp(12px,1.8vw,18px);padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.bb-sw{min-width:0}
+.bb-name,.bb-hex{overflow-wrap:anywhere;word-break:break-word}
+.bb-type{display:grid;grid-template-columns:1.4fr 0.9fr;gap:10px 16px;align-items:start;margin:0 0 clamp(12px,1.8vw,18px);min-width:0}
+.bb-spec{margin:0;min-width:0}
+.bb-spec img{display:block;width:100%;height:auto;object-fit:contain}
+.bb-merch{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:start}
+.bb-merch figure{margin:0;min-width:0}
+.bb-merch figcaption,.bb-spec figcaption{margin:6px 0 0;font:italic 400 11.5px/1.3 Schola,Georgia,serif;color:#5d4a37;letter-spacing:.02em;text-align:center}
+.bb-merch img{
+  display:block;width:100%;height:auto;background:#efe4cc;
+  border:1px solid rgba(32,50,90,.1)}
+.bb-merch figure:not(.bb-van):not(.bb-wide) img{
+  aspect-ratio:1/1;object-fit:contain;object-position:center}
+.bb-merch .bb-cap img{object-fit:contain;object-position:center 12%}
+.bb-merch .bb-card img{object-fit:contain;object-position:center}
+.bb-merch .bb-spray img{object-fit:contain;object-position:center 35%}
+.bb-merch .bb-van{grid-column:1/-1}
+.bb-merch .bb-van img{aspect-ratio:auto;height:auto;object-fit:contain;object-position:center;background:#4084C5}
+.bb-merch .bb-wide{grid-column:1/-1}
+.bb-merch .bb-wide img{aspect-ratio:16/10;object-fit:contain;object-position:center top}
+.bb-merch .bb-phone img{aspect-ratio:390/844;object-fit:contain;object-position:top center;background:#fffaf0}
+@media (max-width:640px){
+  .bb-lockups{grid-template-columns:72px 1fr;gap:10px}
+  .bb-wm img{max-height:48px}
+  .bb-swatches{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .bb-type{grid-template-columns:1fr}
+  .bb-merch{grid-template-columns:1fr 1fr;gap:10px 8px}
+  .bb-merch .bb-van,.bb-merch .bb-wide{grid-column:1/-1}
+  .bb-name{font-size:8.5px;letter-spacing:.04em}
+  .bb-hex{font-size:9px}
+}
+
+/* t875: timing row spacing + a single check on the chosen ASAP / This month chip */
+#book-form .chip-group-timing{
+  margin-top:clamp(22px,3vw,34px)!important;
+  padding-top:clamp(14px,2vw,22px);
+  border-top:1px solid rgba(119,92,68,.28)
+}
+#book-form .chip-group-timing .chip span{position:relative;padding-right:1.55em}
+#book-form .chip-group-timing .chip input:checked + span::after{
+  content:"";position:absolute;right:.35em;top:50%;width:.72em;height:.68em;
+  background:url(../assets/rosette.svg) center/contain no-repeat;
+  transform:translateY(-50%);
+  filter:none}
+
+/* t875: deposit is the primary (red, first); Book a Call is the outline secondary */
+#t866-deposit{order:1}
+.cta-stack .cta-or.t866-dep-or{display:none;order:2;margin:10px 0 0}
+.cta-stack:has(#t866-deposit.is-open) .cta-or.t866-dep-or{display:block}
+.cta-stack .book-link-secondary{order:3;margin-top:12px}
+#t866-deposit .t866-dep-btn{
+  display:inline-block;padding:16px 40px;border:0;background:#BD2333;color:#f6eedb;
+  font:700 max(16px,calc(22*var(--k,1px)))/1 Schola,Georgia,serif;letter-spacing:2.5px;text-transform:uppercase;
+  text-decoration:none;box-shadow:0 2px 0 #7d1520;text-shadow:none}
+#t866-deposit .t866-dep-btn:hover,#t866-deposit .t866-dep-btn:focus-visible{background:#A61F2D;color:#fff}
+#t866-deposit .t866-dep-btn:focus-visible{outline:3px solid var(--ink,#2b2118);outline-offset:3px}
+#t866-deposit .t866-dep-note{margin:8px 0 0;font:italic 400 13px/1.35 Schola,Georgia,serif;color:#5d4a37}
+#contact .book-link-secondary #book-call,
+#contact[data-unlock="inspection"] .book-link-secondary #book-call,
+#contact[data-unlock="inspection"] .book-link-secondary #book-call[data-progress="0"],
+#contact[data-unlock="inspection"] .book-link-secondary #book-call[data-progress="1"],
+#contact[data-unlock="inspection"] .book-link-secondary #book-call[data-progress="2"],
+#contact[data-unlock="inspection"] .book-link-secondary #book-call[data-progress="3"]{
+  background:#fffaf0;background-image:none;color:#8e1a24;border:1px solid #b08a3e;
+  box-shadow:none;text-shadow:none;filter:none;opacity:1}
+#contact .book-link-secondary #book-call.is-disabled,
+#contact .book-link-secondary #book-call[aria-disabled="true"],
+#contact .book-link-secondary #book-call[data-progress="0"]{
+  opacity:.55;color:#6b1e17;background:#e6d7b8;border-color:rgba(176,138,62,.5)}
+#contact .book-link-secondary #book-call[data-progress="3"]:not(.is-disabled):hover,
+#contact .book-link-secondary #book-call[data-progress="3"]:not([aria-disabled="true"]):hover{
+  background:rgba(176,138,62,.12);color:#8e1a24;border-color:#8e1a24}
+
+/* t892: calling card as a cutout product shot on ivory, soft salon shadow */
+.bb-merch .bb-card{background:transparent;position:relative}
+.bb-merch .bb-card img{
+  background:transparent!important;border:0!important;
+  padding:8%;box-sizing:border-box;
+  filter:drop-shadow(0 10px 18px rgba(32,50,90,.16)) drop-shadow(0 2px 4px rgba(36,28,20,.1));
+  object-fit:contain;object-position:center;aspect-ratio:1/1}
+/* t897: spray sits on a framed ivory tile matching the cap — same size, border, background; no floating shadow */
+.bb-merch .bb-spray{background:transparent;position:relative}
+.bb-merch .bb-spray img{
+  background:#efe4cc!important;border:1px solid rgba(32,50,90,.1)!important;
+  padding:10%;box-sizing:border-box;filter:none;
+  object-fit:contain;object-position:center 28%;aspect-ratio:1/1}
+
+/* t895: luxury once-only scroll-ins — transform/opacity (and one SVG stroke). */
+.bb-badge-wrap{position:relative;display:block;width:100%;max-width:150px;margin:0 auto}
+.bb-badge-wrap .bb-badge{width:100%;max-width:none;margin:0;animation:none}
+.bb-badge-ring{position:absolute;inset:-4%;width:108%;height:108%;pointer-events:none;color:#20325A;z-index:1}
+.bb-badge-ring circle{stroke-dasharray:100;stroke-dashoffset:100;fill:none}
+.bb-badge-wrap.lux-wait .bb-badge{opacity:0;transform:scale(.96)}
+.bb-badge-wrap.lux-in .bb-badge-ring circle{animation:lux-draw .7s cubic-bezier(.2,.7,.2,1) forwards}
+.bb-badge-wrap.lux-in .bb-badge{opacity:1;transform:none;transition:opacity .55s ease .45s,transform .55s ease .45s}
+@keyframes lux-draw{to{stroke-dashoffset:0}}
+
+.bb-swatches.lux-wait .bb-sw{opacity:0;transform:translate3d(-18%,14%,0) rotate(-8deg)}
+.bb-swatches.lux-in .bb-sw{opacity:1;transform:none;transition:opacity .55s ease,transform .7s cubic-bezier(.16,.8,.2,1)}
+.bb-swatches.lux-in .bb-sw:nth-child(1){transition-delay:.02s}
+.bb-swatches.lux-in .bb-sw:nth-child(2){transition-delay:.1s}
+.bb-swatches.lux-in .bb-sw:nth-child(3){transition-delay:.18s}
+.bb-swatches.lux-in .bb-sw:nth-child(4){transition-delay:.26s}
+.bb-swatches.lux-in .bb-sw:nth-child(5){transition-delay:.34s}
+
+.bb-card{overflow:visible;position:relative}
+.bb-card::after{content:"";position:absolute;left:16%;right:16%;bottom:20%;height:14px;border-radius:50%;
+  background:rgba(32,50,90,.22);filter:blur(8px);opacity:0;transform:scale(.45);pointer-events:none;z-index:0}
+.bb-card img{position:relative;z-index:1}
+.bb-card.lux-wait img{opacity:0;transform:translate3d(0,-22%,0) rotate(-7deg)}
+.bb-card.lux-in img{animation:lux-card .95s cubic-bezier(.2,.75,.2,1) forwards}
+.bb-card.lux-in::after{animation:lux-card-sh .95s cubic-bezier(.2,.75,.2,1) forwards}
+@keyframes lux-card{
+  0%{opacity:0;transform:translate3d(0,-22%,0) rotate(-7deg)}
+  68%{opacity:1;transform:translate3d(0,3%,0) rotate(1.4deg)}
+  100%{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}
+}
+@keyframes lux-card-sh{
+  0%{opacity:0;transform:scale(.45)}
+  68%{opacity:.5;transform:scale(1.08)}
+  100%{opacity:.32;transform:scale(1)}
+}
+
+.bb-spray{overflow:visible}
+.bb-mist{position:absolute;left:0;top:0;width:100%;height:78%;pointer-events:none;z-index:2;overflow:visible}
+.bb-mist circle{fill:#9ec5e0;opacity:0;transform-box:fill-box;transform-origin:center}
+.bb-spray.lux-in .bb-mist .m1{animation:lux-mist .9s ease-out .12s 1 both}
+.bb-spray.lux-in .bb-mist .m2{animation:lux-mist .85s ease-out .2s 1 both}
+.bb-spray.lux-in .bb-mist .m3{animation:lux-mist .8s ease-out .16s 1 both}
+.bb-spray.lux-in .bb-mist .m4{animation:lux-mist .95s ease-out .26s 1 both}
+.bb-spray.lux-in .bb-mist .m5{animation:lux-mist .88s ease-out .22s 1 both}
+@keyframes lux-mist{
+  0%{opacity:0;transform:translate3d(0,8px,0) scale(.4)}
+  35%{opacity:.55;transform:translate3d(6px,-10px,0) scale(1)}
+  100%{opacity:0;transform:translate3d(14px,-28px,0) scale(1.35)}
+}
+
+.bb-van{position:relative;overflow:visible}
+.bb-van::after{content:"";position:absolute;left:8%;right:8%;bottom:18%;height:16px;border-radius:50%;
+  background:rgba(32,50,90,.22);filter:blur(8px);opacity:0;transform:translate3d(28%,8px,0) scale(.7);
+  pointer-events:none;z-index:0}
+.bb-van img{position:relative;z-index:1}
+.bb-van.lux-wait img{opacity:0;transform:translate3d(32%,0,0)}
+.bb-van.lux-in img{animation:lux-van 1.25s cubic-bezier(.16,.84,.2,1) forwards}
+.bb-van.lux-in::after{animation:lux-van-sh 1.25s cubic-bezier(.16,.84,.2,1) forwards}
+@keyframes lux-van{
+  0%{opacity:.15;transform:translate3d(32%,0,0)}
+  78%{opacity:1;transform:translate3d(-1.4%,0,0)}
+  100%{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes lux-van-sh{
+  0%{opacity:0;transform:translate3d(28%,8px,0) scale(.7)}
+  78%{opacity:.45;transform:translate3d(-1%,4px,0) scale(1.05)}
+  100%{opacity:.28;transform:translate3d(0,6px,0) scale(1)}
+}
+
+/* t895: existing gold lozenge rule under each price draws across with the rise-in */
+html body section.tier.ink > .price.t867-pre::after{
+  transform:translateX(-50%) scaleX(0);transform-origin:center}
+html body section.tier.ink > .price.t867-pre.t867-in::after{
+  transform:translateX(-50%) scaleX(1);transition:transform .8s cubic-bezier(.2,.7,.2,1) .35s}
+
+@media (prefers-reduced-motion:reduce){
+  .bb-badge-wrap.lux-wait .bb-badge,
+  .bb-swatches.lux-wait .bb-sw,
+  .bb-card.lux-wait img,
+  .bb-van.lux-wait img{opacity:1;transform:none;filter:none;animation:none}
+  .bb-badge-wrap .bb-badge-ring circle{stroke-dashoffset:0;animation:none}
+  .bb-spray .bb-mist circle,.bb-van::after{animation:none!important;opacity:0}
+  .bb-card.lux-in img,.bb-van.lux-in img{animation:none;filter:drop-shadow(0 10px 18px rgba(32,50,90,.16))}
+  html body section.tier.ink > .price::after{transform:scaleX(1);transition:none}
+}
+
+.bb-merch{overflow-x:clip;overflow-y:visible;max-width:100%}.bb-merch figure{max-width:100%}
+
+/* t896: Stop / Detour deliver boards — no letterboxed squares, even stills */
+.deliver-board .bb-deliver{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:start}
+.deliver-board .bb-site-hero,
+.deliver-board .bb-titlecard{grid-column:1/-1}
+.bb-site-stage{background:#f7f1e6;overflow:hidden;border:1px solid rgba(32,50,90,.1)}
+.bb-site-film{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#1a1714;border:0}
+.deliver-board .bb-site-nav{display:block;width:100%;height:auto;border:0!important;background:#f7f1e6!important;aspect-ratio:auto!important;object-fit:contain!important}
+.deliver-board .bb-still img,
+.deliver-board .bb-titlecard img{
+  aspect-ratio:16/9!important;object-fit:cover!important;object-position:center;
+  width:100%;height:auto;background:#1a1714;border:1px solid rgba(32,50,90,.1)}
+.deliver-board .bb-film-cap{
+  grid-column:1/-1;margin:2px 0 0;text-align:center;
+  font:italic 400 11.5px/1.3 Schola,Georgia,serif;color:#5d4a37;letter-spacing:.02em}
+.deliver-board .bb-film figure{margin:0}
+@media (prefers-reduced-motion:reduce){
+  .bb-site-film{display:none}
+  .bb-site-stage::before{content:"";display:block;aspect-ratio:16/9;background:#1a1714 url("../assets/media/boards/pinks-header-poster-t896.webp") center/cover no-repeat}
+}
+
+/* t896: Journey merch — no empty square: 3-up on desktop, cap+spray then full card on small */
+@media (min-width:700px){
+  .brand-board:not(.deliver-board) .bb-merch{grid-template-columns:1fr 1fr}
+  .brand-board:not(.deliver-board) .bb-van{grid-column:1/-1}
+}
+@media (max-width:699px){
+  .brand-board:not(.deliver-board) .bb-merch{grid-template-columns:1fr 1fr}
+  .brand-board:not(.deliver-board) .bb-cap{order:1}
+  .brand-board:not(.deliver-board) .bb-card{order:2}
+  .brand-board:not(.deliver-board) .bb-van{order:3;grid-column:1/-1}
+  .brand-board:not(.deliver-board) .bb-merch .bb-card img{aspect-ratio:1/1!important;padding:8%!important}
+  .brand-board:not(.deliver-board) .bb-card::after{left:18%;right:18%;bottom:18%;height:10px}
+}
+
+
+/* t898: line the parchment up; no element may widen the page at 390px, including during animations. */
+@media (max-width:760px){
+  html body main.card, .card{
+    padding-left:calc(40 * var(--k,1px));
+    padding-right:calc(40 * var(--k,1px));
+    overflow-x:clip;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+  html body main.card > .grass-moment{
+    margin-left:calc(-40 * var(--k,1px));
+    margin-right:calc(-40 * var(--k,1px));
+  }
+  html body main.card > section.tier.ink{
+    width:100%!important;
+    max-width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    box-sizing:border-box;
+    overflow-x:clip;
+  }
+  html body section.tier.ink .tm-frame,
+  html body section.tier.ink .brand-board,
+  html body section.tier.ink .bb-merch,
+  html body section.tier.ink .package-tabs{
+    max-width:100%;
+    box-sizing:border-box;
+    overflow-x:clip;
+  }
+}
+html,body{overflow-x:clip!important;overscroll-behavior-x:none;max-width:100%}
+
+/* t897: three-logo wheel (Pearl's, Four Seasons, SpaceX). Clip the track so it cannot widen the page. */
+html body #jq .north-stars,
+html body #jq .north-stars .logo-carousel,
+html body #jq .logo-carousel{
+  max-width:100%;
+  overflow-x:clip;
+  overflow-y:visible;
+}
+html body #jq .north-stars .logo-track{max-width:none}
+
+/* t898: deliverable labels — small caps title + one short line */
+.bb-kicker{margin:0 0 12px;font:400 13px/1.2 Schola,Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#8e1a24;text-align:center;padding-left:.24em}
+.bb-plus{margin:-4px 0 14px;font:italic 400 15.5px/1.35 Schola,Georgia,serif;color:#5d4a37;text-align:center}
+.bb-dl{margin:8px 0 0;text-align:center}
+.bb-dl-k{display:block;font:400 13px/1.25 Schola,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#8e1a24;padding-left:.2em}
+.bb-dl-l{display:block;margin-top:5px;font:italic 400 15px/1.4 Schola,Georgia,serif;color:#5d4a37}
+@media (max-width:600px){
+  .bb-dl-k{font-size:12px;letter-spacing:.16em}
+  .bb-dl-l{font-size:13.5px}
+}
+
+/* t899: "You get" list at the top of each tier board */
+.brand-board .bb-kicker{margin:0 0 10px}
+.bb-youget{
+  list-style:none;margin:0 auto 20px;padding:0;
+  width:max-content;max-width:100%;
+  text-align:left;box-sizing:border-box}
+.bb-youget li{
+  position:relative;
+  margin:0;padding:.22em 0 .22em 1.45em;
+  font:400 15.5px/1.4 Schola,Georgia,serif;
+  color:#241c14;-webkit-text-stroke:0;text-shadow:none}
+.bb-youget li::before{
+  content:"";position:absolute;left:.12em;top:.62em;
+  width:.55em;height:.28em;
+  border-left:1.6px solid #b08a3e;
+  border-bottom:1.6px solid #b08a3e;
+  transform:rotate(-45deg);
+  box-sizing:border-box}
+@media (max-width:600px){
+  .bb-youget{width:auto;max-width:22em;padding-inline:8px}
+  .bb-youget li{font-size:15px;padding-left:1.4em}
+}
+
+/* ---------- t906: desktop scale, full-bleed aerial, Tesla center, kit mockups, grouped You get ---------- */
+
+/* Symmetric padding so 50% - 50vw full-bleed is exact; slightly wider, slightly quieter type on desktop. */
+html body main.card, .card{
+  padding-left:calc(48 * var(--k,1px));
+  padding-right:calc(48 * var(--k,1px));
+}
+@media (min-width:900px){
+  html body main.card, .card{
+    width:min(1080px, 94vw);
+    max-width:94vw;
+  }
+  html body section.tier.ink{
+    width:min(100% - 24px, 820px);
+  }
+}
+@media (min-width:1100px){
+  :root{ --k:clamp(0.5px, calc(100vw / 1500), 0.92px); }
+  html body main.card, .card{
+    width:min(1080px, 94vw);
+    max-width:94vw;
+  }
+}
+
+/* Full-viewport grass aerial (sides are the film, not parchment or the brown field). */
+html body main.card > .grass-moment{
+  width:100vw;
+  max-width:100vw;
+  position:relative;
+  left:auto;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+  padding:0;
+  box-sizing:border-box;
+}
+.grass-moment .gm-frame{
+  width:100%;
+  height:100svh;
+  min-height:320px;
+}
+@media (max-width:760px){
+  html body main.card > .grass-moment{
+    width:100vw;
+    max-width:100vw;
+    margin-left:calc(50% - 50vw);
+    margin-right:calc(50% - 50vw);
+  }
+  .grass-moment .gm-frame{height:100svh}
+}
+
+/* Tesla modal: logo and copy sit on a true center axis. */
+.t863-modal.tesla-modal{display:flex;align-items:center;justify-content:center}
+.t863-modal.tesla-modal[hidden]{display:none!important;pointer-events:none}
+.tesla-modal .tesla-callout .tc-copy,
+.tesla-modal .tesla-callout .tc-brand,
+.tesla-modal .tesla-callout .tc-cta{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;width:100%;margin-left:auto;margin-right:auto;
+}
+.tesla-modal .tesla-callout .tc-logo{display:block;margin:0 auto;width:min(70%,260px)}
+.tesla-modal .tesla-callout .tc-cert,
+.tesla-modal .tesla-callout .tc-h,
+.tesla-modal .tesla-callout .tc-line{
+  text-align:center;margin-left:auto;margin-right:auto;width:100%;
+}
+.tesla-modal .tesla-callout .tc-h{max-width:none;padding:0 12px}
+.tesla-modal .tesla-callout .tc-line{max-width:28em;padding:0 12px}
+
+/* Type specimen and clean product mockups */
+.bb-type-specimen{display:block;margin:0 0 clamp(14px,2vw,22px);min-width:0}
+.bb-type-specimen img{display:block;width:100%;height:auto;background:#F9F5E7}
+.bb-type-specimen .bb-dl{margin-top:8px;text-align:center}
+.bb-merch.bb-kit{grid-template-columns:1fr 1fr 1fr}
+.bb-merch .bb-polo img,
+.bb-merch .bb-cap img{
+  aspect-ratio:1/1;object-fit:contain;object-position:center;background:#F9F5E7
+}
+.bb-merch .bb-van img{
+  aspect-ratio:16/9;object-fit:contain;object-position:center;background:#6aa3d6
+}
+@media (max-width:600px){
+  .bb-merch.bb-kit{grid-template-columns:1fr 1fr}
+  .bb-merch.bb-kit .bb-card{grid-column:1/-1;max-width:240px;margin-inline:auto}
+}
+
+/* Grouped Journey You get */
+.bb-youget.bb-youget-groups{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px 28px;
+  width:100%;
+  max-width:36em;
+  margin:0 auto 22px;
+  text-align:left;
+  padding:0 8px;
+  box-sizing:border-box;
+}
+@media (min-width:720px){
+  .bb-youget.bb-youget-groups{grid-template-columns:repeat(3, minmax(0,1fr));max-width:100%;padding:0}
+}
+.bb-youget-groups > li{padding-left:0}
+.bb-youget-groups > li::before{content:none;display:none;border:0}
+.bb-yg-h{
+  display:block;margin:0 0 6px;
+  font:400 11px/1.2 Schola,Georgia,serif;
+  letter-spacing:.2em;text-transform:uppercase;color:#8e1a24;
+  padding-left:.2em;-webkit-text-stroke:0;text-shadow:none
+}
+.bb-youget-groups ul{list-style:none;margin:0;padding:0}
+.bb-youget-groups ul li{
+  position:relative;margin:0;padding:.18em 0 .18em 1.45em;
+  font:400 15px/1.35 Schola,Georgia,serif;color:#241c14;
+  -webkit-text-stroke:0;text-shadow:none
+}
+.bb-youget-groups ul li::before{
+  content:"";position:absolute;left:.12em;top:.62em;
+  width:.55em;height:.28em;
+  border-left:1.6px solid #b08a3e;
+  border-bottom:1.6px solid #b08a3e;
+  transform:rotate(-45deg);box-sizing:border-box
+}
+@media (max-width:600px){
+  .bb-youget-groups ul li{font-size:15px}
+}
+
+/* t906b: the card used to clip the 100vw aerial back to the parchment width.
+   Let the film break out; html/body overflow-x:clip is the scroll backstop. */
+html body main.card:has(#grass-moment),
+html body main.card,
+.card{
+  overflow-x:visible;
+  overflow-y:visible;
+}
+@media (max-width:760px){
+  html body main.card, .card{overflow-x:visible;overflow-y:visible}
+}
+.logo-carousel, .logo-track{overflow-x:clip;max-width:100%}
+.bb-merch.bb-kit .bb-card{grid-column:1/-1;max-width:260px;margin-inline:auto}
+
+
+/* t907: full van wrap stays in frame and on the center axis — no drive-in crop. */
+.bb-merch.bb-kit{overflow-x:visible;overflow-y:visible}
+.bb-merch.bb-kit .bb-van{
+  grid-column:1/-1;
+  justify-self:center;
+  width:100%;
+  max-width:100%;
+  margin:0 auto;
+  overflow:visible;
+  text-align:center;
+}
+.bb-merch.bb-kit .bb-van img,
+.bb-merch.bb-kit .bb-van.lux-wait img,
+.bb-merch.bb-kit .bb-van.lux-in img{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  margin:0 auto;
+  box-sizing:border-box;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  object-position:center center;
+  background:#6aa3d6;
+  opacity:1;
+  transform:none;
+  animation:none;
+  filter:none;
+}
+.bb-merch.bb-kit .bb-van::after{display:none;animation:none}
+
+/* t963: grass section returns; the wide aerial (object-fit:cover of the full frame) reads stronger than the 1:1.55 crop */
+.grass-moment .gm-crop{width:100%!important;height:100%!important}
+/* t965: scannable "What you get" under each tier */
+html body section.tier.ink .t965-get{max-width:460px;margin:14px auto 18px;padding:14px 18px 12px;border-top:1px solid rgba(176,138,62,.45);border-bottom:1px solid rgba(176,138,62,.45);text-align:left}
+html body section.tier.ink .t965-get-h{margin:0 0 8px;text-align:center;font:400 13px/1.15 Schola,Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:#8e1a24}
+html body section.tier.ink .t965-get-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+html body section.tier.ink .t965-get-list li{position:relative;padding-left:22px;font:400 16.5px/1.4 Schola,Georgia,serif;color:#3a2a1c}
+html body section.tier.ink .t965-get-list li::before{content:"";position:absolute;left:3px;top:.42em;width:9px;height:5px;border-left:1.5px solid #b08a3e;border-bottom:1.5px solid #b08a3e;transform:rotate(-45deg)}
+@media (max-width:760px){html body section.tier.ink .t965-get{margin:12px 4px 16px;padding:12px 6px 10px}html body section.tier.ink .t965-get-list li{font-size:14.5px}}
+
+/* t977: Custom Film upgrade under Worth the Stop — clip beside the offer */
+.t977-up{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,3vw,36px);align-items:center;
+  width:min(920px,100%);margin:max(28px,calc(36*var(--k,1px))) auto 0;padding:clamp(18px,2.4vw,32px);
+  box-sizing:border-box;background:#fbf6ea;border-top:2px solid #BD2333;border-bottom:2px solid #BD2333}
+.t977-up-h{margin:0 0 .55rem;font:italic 400 clamp(1.35rem,2.6vw,2.1rem)/1.15 Schola,Georgia,serif;
+  color:#2b1c10;text-wrap:balance}
+.t977-up-offer{margin:0 0 .7rem;font:italic 600 clamp(1.05rem,2vw,1.35rem)/1.3 Schola,Georgia,serif;color:#BD2333}
+.t977-up-desc{margin:0;font:italic 400 clamp(.95rem,1.7vw,1.15rem)/1.45 Schola,Georgia,serif;color:#4a382c}
+.t977-up-film{margin:0;background:#14110f;overflow:hidden;border:1px solid rgba(26,22,18,.28)}
+.t977-up-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#14110f}
+@media (max-width:700px){
+  .t977-up{grid-template-columns:1fr;padding:18px 14px 16px;gap:16px}
+  .t977-up-h{font-size:1.45rem}
+}
+html body main.card:has(#jq){overflow:visible!important}
+html body main.card > #jq{overflow:visible;max-width:none;width:100%;position:relative}
+
+
+/* t1048: slightly larger, crisper typography on desktop tier cards.
+   Mobile stays balanced; nothing drops below a readable 12px. */
+@media (min-width:900px){
+  html body section.tier.ink > .star-watch .sw-lbl{font-size:14px;letter-spacing:.24em}
+  html body section.tier.ink > .star-watch .sw-icons{gap:12px}
+  html body section.tier.ink > .stars i,
+  html body section.tier.ink > .star-watch i{width:30px!important;height:28px!important}
+  .bb-kicker, .brand-board .bb-kicker, html body section.tier.ink .bb-lookbook .bb-kicker{font-size:14px;letter-spacing:.22em}
+  .bb-dl-k{font-size:14px;letter-spacing:.2em}
+  .bb-dl-l{font-size:17px;line-height:1.45}
+  html body section.tier.ink > .course{font-size:15px!important;letter-spacing:.3em!important}
+  html body section.tier.ink > .pkg-desc{font-size:22px!important;line-height:1.45!important;max-width:34ch!important}
+  html body section.tier.ink > .tier-scarcity{font-size:14px;letter-spacing:.22em}
+  html body section.tier.ink > .tier-terms{font-size:17.5px;line-height:1.45}
+  html body section.tier.ink > .tier-deposit{font-size:16px;line-height:1.45}
+  html body section.tier.ink > .tier-media figcaption,
+  html body section.tier.ink .inc-hero figcaption,
+  html body section.tier.ink .ns-film figcaption{font-size:17px!important}
+  html body section.tier.ink summary.inc-all-sum{font-size:14.5px;letter-spacing:.22em}
+  html body section.tier.ink .inc-all .inc-labels details p{font-size:16.5px!important}
+  html body section.tier.ink .inc-all .inc-labels summary{font-size:18.5px!important}
+  html body section.tier.ink > .tier-cta a{font-size:14px!important}
+  html body section.tier.ink .t965-get-h{font-size:13.5px}
+  html body section.tier.ink .t965-get-list li{font-size:17px}
+  .bb-youget li{font-size:17px}
+  .bb-yg-h{font-size:13px;letter-spacing:.18em}
+}
+@media (max-width:600px){
+  html body section.tier.ink > .star-watch .sw-lbl{font-size:12px;letter-spacing:.22em}
+  html body section.tier.ink > .stars i,
+  html body section.tier.ink > .star-watch i{width:26px!important;height:24px!important}
+}

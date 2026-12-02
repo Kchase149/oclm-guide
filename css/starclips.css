@@ -1,0 +1,69 @@
+[data-starclip] > .sc-blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #000;
+  opacity: var(--clip-blackout, 0);
+  pointer-events: none;
+}
+[data-starclip].sc-ended > .sc-blackout {
+  opacity: 1;
+}
+[data-starclip] > .sc-sound,
+[data-starclip] > .sc-play {
+  z-index: 2;
+}
+
+.tier > figure[data-starclip] {
+  max-width: min(242px, 68%, 31vh);
+  max-width: min(242px, 68%, 31svh);
+  height: auto;
+  aspect-ratio: 9 / 16;
+}
+.tier > figure[data-starclip] > video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .tier > figure[data-starclip] {
+    max-width: min(200px, 68%, 30vh);
+    max-width: min(200px, 68%, 30svh);
+  }
+}
+
+
+/* t788: poster image sits above the video until a real frame is playing,
+   so iPhone + preload=none never shows a solid black box. */
+.star-clip > .sc-poster{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  pointer-events:none;
+}
+.star-clip.sc-has-frame > .sc-poster{
+  opacity:0;
+  visibility:hidden;
+}
+.star-clip > video{
+  background-color:transparent;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.tier[aria-labelledby="tier1"] > .star-clip,
+.tier[aria-labelledby="tier1"] > .star-clip > video{
+  background-image:url("../assets/media/star1-poster.webp");
+}
+.tier[aria-labelledby="tier3"] > .star-clip,
+.tier[aria-labelledby="tier3"] > .star-clip > video{
+  background-image:url("../assets/media/star2-poster-t848.webp");
+}
+.tier[aria-labelledby="tier2"] > .star-clip,
+.tier[aria-labelledby="tier2"] > .star-clip > video{
+  background-image:url("../assets/media/star3-poster.webp");
+}

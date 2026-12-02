@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://oclightandmagic.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OC Light and Magic">
+<meta property="og:url" content="https://oclightandmagic.com/">
+<meta property="og:title" content="OC Light and Magic | Marketing for Home Service Businesses">
+<meta property="og:description" content="Bespoke websites, on-location film shoots and founder films for home service businesses. Three courses: Worth the Stop $7,500 + $1,500/mo Local SEO, Worth the Detour $25,000, Worth the Journey $150,000. Based in Costa Mesa, CA. Now serving across Disneyland.">
+<meta property="og:image" content="https://oclightandmagic.com/assets/og/og-image-t767.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OC Light &amp; Magic guidebook: a red Guide to Marketing, Edition 2026.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OC Light and Magic | Marketing for Home Service Businesses">
+<meta name="twitter:description" content="Bespoke websites, on-location film shoots and founder films for home service businesses. From $7,500 + $1,500/mo Local SEO. Based in Costa Mesa, CA. Now serving across Disneyland.">
+<meta name="twitter:image" content="https://oclightandmagic.com/assets/og/og-image-t767.jpg">
+<title>OC Light and Magic | Marketing for Home Service Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<meta name="description" content="Bespoke websites, on-location film shoots and founder films for home service businesses. Three courses: Worth the Stop $7,500 + $1,500/mo Local SEO, Worth the Detour $25,000, Worth the Journey $150,000. Based in Costa Mesa, CA. Now serving across Disneyland.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=t827">
+<link rel="stylesheet" href="css/intro.css?v=t1052">
+<link rel="stylesheet" href="css/experience.css?v=t1038">
+<link rel="stylesheet" href="css/jq.css?v=t1002">
+<link rel="stylesheet" href="css/t990.css?v=t1051">
+<link rel="stylesheet" href="css/starclips.css?v=t788">
+<link rel="stylesheet" href="css/contractors.css?v=t895">
+<link rel="stylesheet" href="css/t840-mobile.css?v=t840">
+<link rel="stylesheet" href="css/t848-tiers.css?v=t1048">
+<link rel="stylesheet" href="css/t863.css?v=t1048">
+<script>
+/* Intro gate: runs before first paint, so nothing jumps. No JS = no intro (the spacer stays display:none).
+   Skipped for reduced motion and deep links (non-contact hashes). Contact hashes are cleared so refresh can show the book.
+   oncePerSession: false (session skip is handled by oclm-book-seen after handoff). ?replay forces the book. */
+(function(){var d=document.documentElement;try{
+  window.__oclmUnlockPage=function(){try{
+    var tesla=document.getElementById('tesla-installers');
+    var teslaOpen=tesla&&!tesla.hasAttribute('hidden')&&tesla.classList.contains('is-open');
+    /* t1044: always drop every intro scroll-lock class. A leftover intro-pin /
+       intro-await / intro-hold used to keep overflow:hidden and body fixed. */
+    d.classList.remove('intro-on','intro-lock','intro-handed','jobs-pin-lock','pinks-pin-lock','intro-hold','intro-vsl','intro-pin','intro-await','intro-page-ready','intro-ceremony','intro-await-grow','intro-await-settled');
+    if(!teslaOpen){
+      d.classList.remove('t863-modal-open');
+      d.style.overflow='';d.style.touchAction='';d.style.overscrollBehavior='';
+      var b=document.body;
+      if(b){
+        var y=window.scrollY||0, top=b.style.top;
+        if((b.style.position==='fixed'||(b.style.position===''&&/fixed/.test((b.getAttribute('style')||''))))&&top){
+          var n=parseInt(top,10); if(!isNaN(n)) y=Math.abs(n);
+        }
+        b.style.position='';b.style.top='';b.style.left='';b.style.right='';
+        b.style.width='';b.style.height='';b.style.overflow='';b.style.touchAction='';b.style.overscrollBehavior='';
+        try{window.scrollTo(0,y);}catch(e){}
+      }
+    }
+  }catch(e){d.classList.remove('intro-on','intro-lock','intro-handed','jobs-pin-lock','intro-hold','intro-vsl','intro-pin','intro-await');}};
+  /* Jobs 5s pin must never become a trap (12s hard ceiling), even if the book was skipped. */
+  setTimeout(function(){if(d.classList.contains('jobs-pin-lock'))d.classList.remove('jobs-pin-lock');},12000);
+  var oncePerSession=false,q=location.search,dbg=/[?&]p=/.test(q);
+  var params = new URLSearchParams(q);
+  var oldShortcut = params.has('skip-films') && location.hash === '#tier1';
+  var directToFilm = oldShortcut || (params.has('watch') && location.hash === '#watch');
+  if (oldShortcut) {
+    params.delete('skip-films');
+    params.set('watch', '1');
+    try { history.replaceState(null, '', location.pathname + '?' + params + '#watch'); } catch(e) {}
+  }
+  if (directToFilm) d.classList.add('direct-to-film');
+  try {
+    if (localStorage.getItem('oclm-spacex-watched') === '1' ||
+        localStorage.getItem('oclm-jobs-watched') === '1') d.classList.add('returning-visitor');
+  } catch(e) {}
+  try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
+  /* Back from checkout: Buy Now / Book my call leave in this tab, and js/form.js?v=contractor-packages saves a sessionStorage marker just
+     before (picks + place on the page). A back/forward return within 2 h (or Stripe's own back link, before the marker
+     is used) skips the book entirely; form.js restores the picks and the scroll spot. Reloads and normal loads clear
+     the marker and still play the book. bfcache restores are handled on pageshow (js/intro.js tears the book down). */
+  var RK='oclm-return',navType=function(){try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type)return n.type;}catch(e){}
+    try{var t=performance.navigation.type;return t===2?'back_forward':t===1?'reload':'navigate';}catch(e){}return 'navigate';};
+  var ret=function(persisted){var m=null;try{m=JSON.parse(sessionStorage.getItem(RK)||'null');}catch(e){}if(!m)return null;
+    var age=Date.now()-(m.t||0),nt=persisted?'back_forward':navType();
+    if(age>=0&&age<72e5&&(nt==='back_forward'||(nt==='navigate'&&!m.used))){m.used=1;try{sessionStorage.setItem(RK,JSON.stringify(m));}catch(e){}return m;}
+    try{sessionStorage.removeItem(RK);}catch(e){}return null;};
+  window.__oclmReturn=ret(false);
+  /* Back from a policy page (Home link or Back button): skip the book and put the visitor back where they were.
+     The marker is saved when they click a policy link (script at the end of <body>). */
+  var SK='nylm-sub-return',sub=function(persisted){var m=null;try{m=JSON.parse(sessionStorage.getItem(SK)||'null');}catch(e){}if(!m)return null;
+    var flag=null;try{flag=sessionStorage.getItem('nylm-returning');sessionStorage.removeItem('nylm-returning');}catch(e){}
+    var nt=persisted?'back_forward':navType();if(Date.now()-(m.t||0)<72e5&&(flag||nt==='back_forward'))return m;return null;};
+  window.__nylmSub=sub(false);
+  addEventListener('pageshow',function(ev){if(ev.persisted)window.__oclmReturn=ret(true);});
+  if(window.__nylmSub&&!dbg)return;
+  if(!dbg&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  /* Sticky #contact / #contact-h from "Request a quote" used to skip the book and
+     pin refresh at contact. Clear those hashes before the intro gate so reload
+     shows the intro again; other deep-link hashes still skip the intro. */
+  if(/^#contact(-h)?$/i.test(location.hash)){
+    var scrub=function(){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}};
+    scrub();
+    /* Browser may re-apply the navigation hash after this gate; scrub again. */
+    try{queueMicrotask(scrub);}catch(e){setTimeout(scrub,0);}
+    addEventListener('DOMContentLoaded',scrub,{once:true});
+  }
+  var direct = directToFilm || location.hash.length > 1;
+  /* t942: play the book on first visit. Skip only after it has already been seen in this tab
+     (handoff sets oclm-book-seen), unless ?replay or ?p= debug forces it. */
+  if(!dbg&&!/[?&]replay/.test(q)){try{if(sessionStorage.getItem('oclm-book-seen')==='1'){d.classList.add('book-seen');return;}}catch(e){}}
+  if(oncePerSession&&!/[?&]replay/.test(q)){if(sessionStorage.getItem('oclm-intro-seen'))return;sessionStorage.setItem('oclm-intro-seen','1');}
+  d.classList.add('intro-on');
+  d.classList.remove('intro-lock','intro-hold','intro-vsl','intro-await','intro-page-ready','intro-pin');
+  /* t987: first paint is the 3D book (closed, then it opens in place). Scroll
+     stays free; never enter the hold until a real tap on Press play. */
+  window.__oclmIntroFreeScroll = true;
+  /* t983: size the intro to the visible viewport (iOS Chrome toolbars). */
+  var syncVh=function(){try{var vv=(window.visualViewport&&window.visualViewport.height)||0;var ih=window.innerHeight||0;var h=Math.max(vv,ih);if(h>0)d.style.setProperty('--oclm-vh',Math.round(h)+'px');}catch(e){}};
+  syncVh();
+  addEventListener('resize',syncVh);
+  try{if(window.visualViewport){visualViewport.addEventListener('resize',syncVh);} }catch(e){}
+  /* t980: never lock scroll during the intro. No overflow:hidden, no body
+     position:fixed, no preventDefault on touchmove/wheel. */
+  if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)d.classList.add('intro-touch');
+  /* First paint only: start at the book. Do not re-pin on pageshow (that fought iOS scroll). */
+  var pinTop=function(){try{if((window.scrollY||0)<8)window.scrollTo(0,0);}catch(e){}};
+  if (!direct) {
+    pinTop();
+    addEventListener('DOMContentLoaded',pinTop,{once:true});
+  }
+  /* fetch what the book needs right away: poster first (shown before WebGL), then the scripts, paper and fonts */
+  var pre=function(rel,href,as,extra){var l=document.createElement('link');l.rel=rel;l.href=href;if(as)l.as=as;for(var k in extra)l[k]=extra[k];document.head.appendChild(l);};
+  /* poster first, on its own, so it lands in the first second or two even on a slow phone; the rest follows it */
+  var rest=function(){if(rest.done)return;rest.done=1;pre('preload','assets/paper-bg.jpg','image');
+    ['regular','bold','italic'].forEach(function(f){pre('preload','assets/schola-'+f+'.otf','font',{type:'font/otf',crossOrigin:'anonymous'});});};
+  var posterPick=function(){var ar=(window.innerWidth||1)/(window.innerHeight||1),dpr=Math.min(window.devicePixelRatio||1,2),hi=dpr>=1.5;
+    var key=ar<=0.8?'390x844':ar<=1.4?'1100x900':ar<=1.7?'1440x900':'1920x1080';
+    return 'assets/intro-poster-'+key+(hi?'@2x':'')+'.webp?v=t840';};
+  pre('preload',posterPick(),'image',{type:'image/webp',fetchPriority:'high',onload:rest,onerror:rest});
+  pre('modulepreload','js/intro.js?v=t1052');
+  addEventListener('DOMContentLoaded',function(){var el=document.getElementById('intro');if(!el)return;var mark=function(e){if(e.target&&e.target.closest&&e.target.closest('.intro-skip,.intro-play'))return;window.__oclmPendingBookOpen=true;};el.addEventListener('click',mark,{passive:true});el.addEventListener('touchend',mark,{passive:true});},{once:true});
+  pre('modulepreload','js/vendor/three.module.min.js');
+  setTimeout(rest,1200);
+  /* Keep the closed-book poster up as a loading state on a slow link. Do not treat
+     "intro.js parsed" as ready — Three.js is another ~687KB after that. If the
+     scene never reports ready, unlock and show the scrollable site. */
+  (function waitForBook(ms, extra){
+    setTimeout(function(){
+      if(window.__oclmIntroReady||d.classList.contains('intro-handed')||!d.classList.contains('intro-on'))return;
+      /* intro.js parsed but Three/WebGL still loading — give a slow link more time. */
+      if(window.__oclmIntro && extra>0){ waitForBook(20000, extra-1); return; }
+      console.error('[intro] the book was not ready in time; showing the site.');
+      window.__oclmUnlockPage();
+      var o=document.getElementById('intro'); if(o)o.remove();
+    }, ms);
+  })(20000, 1);
+}catch(e){console.error('[intro] gate failed; showing the site without the intro.',e);if(window.__oclmUnlockPage)window.__oclmUnlockPage();else d.classList.remove('intro-on','intro-lock')}})();
+</script>
+<style id="rushpop-css">
+.rp-veil{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(24,18,12,.58);backdrop-filter:blur(2px);opacity:0;transition:opacity .22s ease}
+.rp-veil[hidden]{display:none}.rp-veil.is-on{opacity:1}
+.rp-card{position:relative;width:min(440px,100%);padding:26px 28px 22px;text-align:left;color:#18120c;font-family:Schola,"Century Schoolbook","New Century Schoolbook",Georgia,serif;
+  background:radial-gradient(120% 140% at 50% 38%,#f6eed8 0%,#efe3c5 60%,#e3d1a8 100%);border:1px solid rgba(96,68,36,.34);
+  box-shadow:inset 0 0 0 3px rgba(246,238,216,.55),inset 0 0 0 4px rgba(189,35,51,.22),0 24px 48px -18px rgba(0,0,0,.6);transform:translateY(8px) rotate(-.4deg);transition:transform .28s ease}
+.rp-card:focus{outline:none}
+.rp-veil.is-on .rp-card{transform:none}
+.rp-kicker{margin:0 0 6px;font-variant:small-caps;letter-spacing:.14em;font-size:14px;color:#BD2333;font-weight:700}
+.rp-head{margin:0 0 14px;padding-bottom:10px;border-bottom:1.5px solid #BD2333;font-weight:700;font-variant:small-caps;letter-spacing:.06em;font-size:26px;line-height:1.15;padding-right:84px}
+.rp-line{margin:0 0 4px;font-style:italic;font-size:19px;line-height:1.4}
+.rp-price{margin:0 0 18px;font-variant:small-caps;letter-spacing:.08em;font-size:17px}.rp-price b{color:#BD2333;font-size:22px}
+.rp-fine{margin:0 0 18px;font-size:14px;color:rgba(24,18,12,.72)}
+.rp-btns{display:flex;flex-direction:column;gap:10px}
+.rp-btns button{font:inherit;cursor:pointer;border-radius:2px;padding:12px 16px;font-variant:small-caps;letter-spacing:.1em;font-weight:700;font-size:18px}
+.rp-add{background:#BD2333;color:#f6eed8;border:1px solid #8f1824;box-shadow:inset 0 0 0 2px rgba(246,238,216,.28),0 2px 0 #7a1420}
+.rp-btns button:focus{outline:none}.rp-btns button:focus-visible{outline:2px solid #18120c;outline-offset:3px}
+.rp-add:hover{background:#a81e2d}
+.rp-no{background:transparent;color:#18120c;border:1px solid rgba(24,18,12,.35);font-weight:400;font-size:16px}
+.rp-no:hover{border-color:#18120c}
+.rp-x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:22px;line-height:1;color:rgba(24,18,12,.6);cursor:pointer}
+.rp-stamp{position:absolute;top:22px;right:26px;width:78px;height:78px;color:#BD2333;opacity:.85;transform:rotate(-12deg);pointer-events:none}
+@media (max-width:480px){.rp-card{padding:22px 20px 18px}.rp-head{font-size:22px;padding-right:70px}.rp-stamp{width:64px;height:64px;right:18px}.rp-line{font-size:17px}.rp-btns button{font-size:16px;letter-spacing:.06em;padding:12px 10px}}
+@media (prefers-reduced-motion:reduce){.rp-veil,.rp-card{transition:none}}
+</style>
+  <link rel="preload" as="image" href="assets/logos/spacex-wordmark.svg?v=t729" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/logos/pearls-t767.webp?v=t767" type="image/webp">
+  <link rel="preload" as="image" href="assets/logos/ferrari.svg?v=t729" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/logos/pinks.svg?v=t729" type="image/svg+xml">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["Organization","ProfessionalService"],"name":"OC Light and Magic","alternateName":"OC Light & Magic","url":"https://oclightandmagic.com/","email":"sales@oclightandmagic.com","telephone":"+1-949-393-8142","image":"https://oclightandmagic.com/assets/og/og-image-t767.jpg","logo":"https://oclightandmagic.com/assets/brand/icon-512.png","description":"Bespoke websites, on-location film shoots and founder films for home service businesses. Based in Costa Mesa, California, now serving across Disneyland, and working remotely across the United States.","address":{"@type":"PostalAddress","addressLocality":"Costa Mesa","addressRegion":"CA","addressCountry":"US"},"areaServed":{"@type":"Country","name":"United States"},"knowsAbout":["bespoke websites","on-location film shoots","founder films","marketing for home service businesses"],"makesOffer":[
+  {"@type":"Offer","name":"Worth the Stop","description":"A bespoke website built around an on-location photo and film shoot of your crew, trucks and work (no stock footage), with art direction, copy, hosting, revisions, and Ongoing Local SEO ($1,500/month, included). Optional Custom Film upgrade ($12,500). By application.","price":"7500","priceCurrency":"USD","priceSpecification":[{"@type":"UnitPriceSpecification","price":"7500","priceCurrency":"USD","unitText":"one-time"},{"@type":"UnitPriceSpecification","price":"1500","priceCurrency":"USD","unitText":"month","referenceQuantity":{"@type":"QuantitativeValue","value":"1","unitCode":"MON"}}]},
+  {"@type":"Offer","name":"Worth the Detour","description":"Everything in Worth the Stop plus a founder film made for your company: storyboard and shot list, script and interview prep, the shoot, and the edit, color and sound. By application.","price":"25000","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","price":"25000","priceCurrency":"USD","unitText":"one-time"}},
+  {"@type":"Offer","name":"Worth the Journey","description":"A done-for-you brand redesign: brand strategy, new logo and typography (2–3 concept rounds), a bespoke website, a founder film and 12 months of advisory. Paid in milestones. Limited to 2 businesses per trade per city. By application.","price":"150000","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","price":"150000","priceCurrency":"USD","unitText":"one-time, paid in milestones"}}
+]}
+</script>
+<style>/* t835: no checkout at application prices */.cta-stack .book-link:has(#buy-now){display:none!important}.cta-stack .cta-or:not(.t866-dep-or){display:none!important}</style>
+</head>
+<body>
+<div id="intro"><div class="intro-stage intro-settle"><div class="intro-light" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><div class="intro-cover-fallback" aria-hidden="true"></div><picture class="intro-cover-poster-wrap" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="assets/intro-poster-390x844.webp?v=t840 1x, assets/intro-poster-390x844@2x.webp?v=t840 2x"><source media="(min-aspect-ratio: 17/10)" srcset="assets/intro-poster-1920x1080.webp?v=t840 1x, assets/intro-poster-1920x1080@2x.webp?v=t840 2x"><source media="(min-aspect-ratio: 7/5)" srcset="assets/intro-poster-1440x900.webp?v=t840 1x, assets/intro-poster-1440x900@2x.webp?v=t840 2x"><img class="intro-cover-poster" src="assets/intro-poster-390x844.webp?v=t840" srcset="assets/intro-poster-1100x900.webp?v=t840 1x, assets/intro-poster-1100x900@2x.webp?v=t840 2x" width="390" height="844" alt="" decoding="async" fetchpriority="high"></picture><div class="intro-shaft" aria-hidden="true"></div><div class="intro-vignette" aria-hidden="true"></div><img class="intro-await-wash" src="assets/media/naturescall/spacex-page-poster-t963.webp" width="720" height="1280" alt="" aria-hidden="true" decoding="async"><canvas class="intro-film-wash intro-wash-canvas" width="120" height="213" aria-hidden="true"></canvas><img class="intro-await-poster" src="assets/media/naturescall/spacex-page-poster-t963.webp" width="720" height="1280" alt="" decoding="async" fetchpriority="high"><button type="button" class="intro-play" aria-label="Press play to start the film with sound"><span class="intro-play-icon" aria-hidden="true"></span><span class="intro-play-label">Press play</span></button><button type="button" class="intro-skip" aria-label="Skip the film and go to the site">Skip to site</button><div class="intro-film-bleed" hidden aria-hidden="true"><div class="intro-hold-ui"><div class="intro-hold-bar" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-label="Video hold"><i></i></div></div></div></div></div>
+<div id="intro-pin-sizer" aria-hidden="true"></div>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <!-- Letterpress ink: tiny edge wobble plus uneven ink density. -->
+  <filter id="ink" x="-2%" y="-4%" width="104%" height="108%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="0.9" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="11" result="blot"/>
+    <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.55 1.22" result="density"/>
+    <feComposite in="rough" in2="density" operator="in"/>
+  </filter>
+  <!-- Guide symbols: small printed icons for the tier features (simple ink strokes) -->
+  <symbol id="i-design" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><circle cx="12" cy="4.2" r="1.6"/><path d="M11.2 5.6 6.5 20.5M12.8 5.6l4.7 14.9M8.4 14.6c2.3 1 4.9 1 7.2 0"/></g></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="14" rx="1.5"/><path d="M3 8.5h18M6 6.5h.01M8.5 6.5h.01M7 12h6M7 15h10"/></g></symbol><symbol id="i-seo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><circle cx="10" cy="10" r="6"/><path d="M14.4 14.4 20.5 20.5M7 8.2c.5-1 1.4-1.7 2.6-1.9"/></g></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><rect x="3" y="6" width="18" height="12.5" rx=".5"/><path d="m3.5 6.8 8.5 6.4 8.5-6.4"/></g></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M12 21.2s-6-6.3-6-11.2a6 6 0 0 1 12 0c0 4.9-6 11.2-6 11.2z"/><circle cx="12" cy="10" r="2.1"/></g></symbol>
+  <symbol id="i-host" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><rect x="5.5" y="10.5" width="13" height="10" rx=".8"/><path d="M8.3 10.5V7.7a3.7 3.7 0 0 1 7.4 0v2.8M12 14.4v2.4"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><rect x="4" y="5" width="16" height="15.5" rx=".5"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4M8.5 15l2.3 2.2 4.7-4.7"/></g></symbol>
+  <symbol id="i-support" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M8.6 3.5h5.8l-1.3 2.4h-3.2zM11.5 5.9v11.3M8 20.8c0-2.2 1.6-3.6 3.5-3.6s3.5 1.4 3.5 3.6zM11.5 9h4.3M17.2 8v5.4M15.8 13.4h2.8l-.5 2.6h-1.8z"/></g></symbol>
+  <symbol id="i-fee" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M3.5 12.2 11.8 4h8.2v8.2l-8.3 8.3z"/><circle cx="16" cy="8" r="1.4"/></g></symbol>
+  <symbol id="i-script" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><path d="M6.5 3.5h11v17h-11z"/><path d="M9 8h6M9 11.5h6M9 15h4"/></g></symbol>
+  <symbol id="i-pay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10h18M6.5 14.5h4"/></g></symbol>
+  <symbol id="i-credit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></g></symbol>
+  <!-- ornamental rule between sections -->
+  <symbol id="orn" viewBox="0 0 160 20"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path id="orn-half" d="M73 10c-5-5.5-9.5-5.5-14 0s-9 5.5-13.5 0-9-5.5-13.5 0-8.5 5-12.5 1.2c-2.6-2.5-1-6 1.8-5 2 .7 1.6 3.4-.3 3.3M20.5 10H8"/><use href="#orn-half" transform="matrix(-1 0 0 1 160 0)"/></g><path d="M80 5.2 84.2 10 80 14.8 75.8 10z" fill="currentColor"/><circle cx="4.5" cy="10" r="1.2" fill="currentColor"/><circle cx="155.5" cy="10" r="1.2" fill="currentColor"/></symbol>
+</svg>
+<main class="card">
+
+  <!-- t963: the grass aerial returns as its own section after the book (the book page now plays the SpaceX film) -->
+  <section id="grass-moment" class="grass-moment" aria-label="A freshly cut lawn, filmed from above">
+    <div class="gm-frame">
+      <div class="gm-crop">
+        <img class="gm-poster" id="grassPoster" src="assets/media/naturescall/nc-grass-poster-t875.webp" alt="" width="1920" height="1080" decoding="async" aria-hidden="true">
+        <video class="gm-vid" muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback poster="assets/media/naturescall/nc-grass-poster-t875.webp" aria-hidden="true">
+          <source src="assets/media/naturescall/nc-grass-720-t875.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="assets/media/naturescall/nc-grass-1080-t875.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="jq" id="jq" aria-label="Marketing for contractors, now serving across Disneyland">
+  <div class="jq-track">
+    <div class="jq-enter jq-tesla" id="jq-enter">
+      <div class="tesla-callout jq-tesla-callout">
+        <div class="tc-frame">
+          <figure class="tc-photo">
+            <img src="assets/logos/tesla-installer-home-t767-1200.webp" srcset="assets/logos/tesla-installer-home-t767-640.webp 640w, assets/logos/tesla-installer-home-t767-960.webp 960w, assets/logos/tesla-installer-home-t767-1200.webp 1200w" sizes="(max-width: 700px) 100vw, min(100vw, 1100px)" alt="A modern home with Tesla solar panels and a Tesla in the driveway" width="1200" height="799" loading="lazy" decoding="async">
+          </figure>
+          <div class="tc-copy">
+            <div class="tc-brand">
+              <img class="tc-logo" src="assets/logos/tesla-energy-mark-t757.png" alt="" width="584" height="221" loading="lazy" decoding="async">
+              <p class="tc-cert">Certified Installer</p>
+            </div>
+            <h2 id="tesla-callout-h" class="tc-h">Are you a Tesla Energy Certified Installer?</h2>
+            <p class="tc-line">We’re building marketing for certified installers. Talk to us for a custom quote.</p>
+            <p class="tc-cta"><a href="#contact" id="tesla-book" data-package="Tesla Energy Certified Installer">Book a call</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="jq-stage">
+      <div class="jq-vsl media-slot jq-vsl-wide" id="watch" data-slot="video-16x9">
+        <img class="vsl-cover" src="assets/media/pearls/pearls-poster-t898.webp" width="1280" height="720" alt="" aria-hidden="true">
+        <video id="vsl" src="assets/media/pearls/pearls-film-t962.mp4?v=t962" poster="assets/media/pearls/pearls-poster-t898.webp" muted playsinline webkit-playsinline preload="metadata" width="1280" height="720" aria-label="The Short Story of Pearl’s: Billy Nick, founder of Pearl’s Luxury Deep Cleaning"></video>
+        <canvas class="vsl-picture" width="1280" height="720" aria-hidden="true"></canvas>
+        <button type="button" class="vsl-play" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.2 5.5v13l10.5-6.5z"/></svg></button>
+        <button type="button" class="vsl-enable-sound" hidden aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.2 9.2a3.2 3.2 0 0 1 0 5.6M17.6 7a6 6 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <div class="vsl-bar">
+          <button type="button" class="vsl-toggle" aria-label="Play"><svg class="vsl-ic-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="vsl-ic-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5h3.4v13H7zm6.6 0H17v13h-3.4z"/></svg></button>
+          <input type="range" class="vsl-seek" min="0" max="1000" value="0" step="1" aria-label="Video progress">
+          <span class="vsl-time" aria-hidden="true">0:00</span>
+          <div class="vsl-vol">
+            <button type="button" class="vsl-mute" aria-label="Mute" aria-pressed="false"><svg class="vsl-ic-vol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w-on" d="M15.5 9a4 4 0 0 1 0 6M17.8 6.8a7.2 7.2 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            <input type="range" class="vsl-volume" min="0" max="100" value="60" step="1" aria-label="Volume">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="north-stars" id="north-stars">
+    <h2 class="logo-carousel-heading" id="logo-carousel-heading">Our philosophies come from those who work in</h2>
+    <section class="logo-carousel logo-row-three" aria-labelledby="logo-carousel-heading">
+      <div class="logo-track">
+        <ul class="logo-set">
+          <li><img class="logo-pearls" src="assets/logos/pearls-t767.webp?v=t767" alt="Pearl’s Luxury Deep Cleaning" width="56" height="56" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-pinks" src="assets/logos/pinks.svg?v=t990" alt="Pink’s Cleaning" width="180" height="80" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-fourseasons" src="assets/logos/four-seasons-t875.svg" alt="Four Seasons" width="220" height="102" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-spacex" src="assets/logos/spacex-wordmark.svg?v=t729" alt="SpaceX" width="150" height="36" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-tesla" src="assets/logos/tesla-wordmark-t990.webp?v=t990" alt="Tesla" width="595" height="89" loading="eager" decoding="sync" draggable="false"></li>
+        </ul>
+        <ul class="logo-set" aria-hidden="true">
+          <li><img class="logo-pearls" src="assets/logos/pearls-t767.webp?v=t767" alt="" width="56" height="56" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-pinks" src="assets/logos/pinks.svg?v=t990" alt="" width="180" height="80" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-fourseasons" src="assets/logos/four-seasons-t875.svg" alt="" width="220" height="102" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-spacex" src="assets/logos/spacex-wordmark.svg?v=t729" alt="" width="150" height="36" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-tesla" src="assets/logos/tesla-wordmark-t990.webp?v=t990" alt="" width="595" height="89" loading="eager" decoding="sync" draggable="false"></li>
+        </ul>
+        <ul class="logo-set" aria-hidden="true">
+          <li><img class="logo-pearls" src="assets/logos/pearls-t767.webp?v=t767" alt="" width="56" height="56" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-pinks" src="assets/logos/pinks.svg?v=t990" alt="" width="180" height="80" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-fourseasons" src="assets/logos/four-seasons-t875.svg" alt="" width="220" height="102" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-spacex" src="assets/logos/spacex-wordmark.svg?v=t729" alt="" width="150" height="36" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-tesla" src="assets/logos/tesla-wordmark-t990.webp?v=t990" alt="" width="595" height="89" loading="eager" decoding="sync" draggable="false"></li>
+        </ul>
+        <ul class="logo-set" aria-hidden="true">
+          <li><img class="logo-pearls" src="assets/logos/pearls-t767.webp?v=t767" alt="" width="56" height="56" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-pinks" src="assets/logos/pinks.svg?v=t990" alt="" width="180" height="80" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-fourseasons" src="assets/logos/four-seasons-t875.svg" alt="" width="220" height="102" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-spacex" src="assets/logos/spacex-wordmark.svg?v=t729" alt="" width="150" height="36" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-tesla" src="assets/logos/tesla-wordmark-t990.webp?v=t990" alt="" width="595" height="89" loading="eager" decoding="sync" draggable="false"></li>
+        </ul>
+      </div>
+    </section>    </section>
+    </div>
+    <div class="work-bridge">
+      <p class="work-bridge-lead">See our</p>
+      <figure class="jobs-products-feature">
+        <video class="jobs-products-loop" data-showreel-loop muted loop playsinline preload="metadata" width="360" height="640" poster="assets/media/bloom/approved/jobs-marketing-t787.webp" aria-label="Steve Jobs on making insanely great marketing">
+          <source src="assets/media/bloom/approved/jobs-marketing-t787.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="tier ink" aria-labelledby="tier1">
+    <p class="course">Appetizer</p>
+    <h2 id="tier1">Worth the Stop</h2>
+    <p class="price" id="t990-stop-price"><span class="p-cur">$</span><span class="p-num" data-base="7,500">7,500</span> <span class="price-mo">+ $1,500/mo</span><span class="t990-price-with" hidden> with Custom Film · $20,000 + $1,500/mo</span></p>
+    <p class="pkg-desc package-summary">Your business, beautifully shown. Website and Ongoing Local SEO included.</p>
+    <button type="button" class="stars tier-stars-u star-watch" data-film="assets/media/star1-t813v.mp4?v=t813v" data-poster="assets/media/star1-poster.webp?v=t788" aria-label="Watch the one-star film" aria-haspopup="dialog"><span class="sw-icons" aria-hidden="true"><i></i></span><span class="sw-lbl">Watch</span></button>
+    <figure class="tier-media tm-brand">
+      <div class="tm-frame tm-brand-frame">
+        <article class="brand-board deliver-board" aria-label="Website and on-location shoot">
+          <p class="bb-kicker">A bespoke website</p>
+          <div class="bb-merch bb-deliver">
+            <figure class="bb-wide bb-site-hero">
+              <div class="bb-site-stage">
+                <video class="bb-site-film" data-showreel-loop muted loop playsinline webkit-playsinline preload="metadata" poster="assets/media/pearls/pinks-site-scroll.jpg" width="720" height="450" aria-label="Pink’s website, scrolling from the hero to the footer">
+                  <source src="assets/media/pearls/pinks-site-scroll.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="bb-dl"><span class="bb-dl-k">Your website</span><span class="bb-dl-l">A bespoke site, built around your own photography</span></figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </figure>
+    <div class="t977-up">
+      <div class="t977-up-film-block">
+        <figure class="t977-up-film">
+          <video class="t977-up-video" data-showreel-loop muted loop playsinline webkit-playsinline preload="metadata" width="1280" height="720" poster="assets/media/boards/pinks-header-poster-t896.webp" aria-label="Pink’s cinematic film, a reference for the Custom Film upgrade">
+            <source src="assets/media/boards/pinks-header-t896.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <div class="t977-up-copy">
+          <p class="t977-up-offer">Custom Film upgrade · $12,500</p>
+          <p class="t977-up-caption">A cinematic film, shot at a luxury home that fits your brand.</p>
+          <button type="button" class="t990-add-film" id="t990-add-film" aria-pressed="false">
+            <span class="t990-add-off">+ Add Custom Film upgrade (+$12,500)</span>
+            <span class="t990-add-on">Added ✓ Custom Film upgrade</span>
+          </button>
+        </div>
+      </div>
+      <div class="t1006-seo" id="t1006-seo">
+        <figure class="t1014-grid">
+          <p class="t1014-seo-title">Be the first company homeowners call when they search <span class="t1034-search-pill"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="t1036-trade">solar</span><span>near me</span></span></p>
+          <div class="t1014-pair">
+            <div class="t1014-col is-before">
+              <p class="t1014-k">Before</p>
+              <img src="assets/media/seo/geogrid-before-t1021.webp?v=t1021" width="852" height="846" alt="Before: a Google Map covered in red ranking pins across the service area">
+            </div>
+            <div class="t1014-to" aria-hidden="true">→</div>
+            <div class="t1014-col is-after">
+              <p class="t1014-k">After</p>
+              <img src="assets/media/seo/geogrid-after-t1021.webp?v=t1021" width="852" height="846" alt="After: the same Google Map covered in green ranking pins across the service area">
+            </div>
+          </div>
+        </figure>
+        <div class="t1006-seo-copy">
+          <p class="t1006-seo-included">Included with Worth the Stop</p>
+          <p class="t1006-seo-offer">Ongoing Local SEO · $1,500/month</p>
+          <ul class="t1014-seo-list">
+            <li>Show up at the top of Google Maps in every city you serve</li>
+            <li>More 5-star reviews, collected for you, so you beat the competitor down the street</li>
+            <li>Monthly report with calls, leads, and where you rank</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="inc-dd" id="package-1-included">
+<div class="inc-layout">
+<details class="inc-all"><summary class="inc-all-sum"><span>Everything included</span><span class="inc-n">5</span></summary>
+<ul class="inc-labels">
+<li><details name="stop-inc"><summary>On-location photo shoot</summary><p>Your crew, trucks and work, photographed on site. No stock photos.</p></details></li>
+<li><details name="stop-inc"><summary>A bespoke website</summary><p>Designed around your own footage. Hosting and care included.</p></details></li>
+<li><details name="stop-inc"><summary>Art direction &amp; copy</summary><p>We set the look and write every word.</p></details></li>
+<li><details name="stop-inc"><summary>Revisions</summary><p>Rounds of refinement before launch.</p></details></li>
+<li><details name="stop-inc"><summary>Ongoing Local SEO</summary><p>$1,500/month, included. We help you show up at the top of Google Maps in every city you serve. Cancel anytime before the next billing cycle.</p></details></li>
+</ul>
+</details>
+</div></div>
+  </section>
+
+  <section class="tier ink" aria-labelledby="tier3">
+    <p class="tier-favorite">The house favorite</p>
+    <p class="course">Main Course</p>
+    <h2 id="tier3">Worth the Detour</h2>
+    <p class="price"><span class="p-cur">$</span><span class="p-num">25,000</span> <span class="cur">USD</span></p>
+    <p class="pkg-desc package-summary">Your site, plus the film that tells your story.</p>
+    <button type="button" class="stars tier-stars-u star-watch" data-film="assets/media/star2-t813v.mp4?v=t813v" data-poster="assets/media/star2-poster-t848.webp?v=t848" aria-label="Watch the two-star film" aria-haspopup="dialog"><span class="sw-icons" aria-hidden="true"><i></i><i></i></span><span class="sw-lbl">Watch</span></button>
+    <figure class="tier-media tm-brand">
+      <div class="tm-frame tm-brand-frame">
+        <article class="brand-board deliver-board" aria-label="Founder film">
+          <p class="bb-kicker">You get</p>
+          <ul class="bb-youget">
+            <li>Everything in Stop</li>
+            <li>A founder film</li>
+          </ul>
+          <div class="bb-merch bb-deliver bb-film bb-film-only">
+            <figure class="bb-wide bb-vsl">
+              <div class="bb-vsl-frame">
+                <video class="bb-detour-vsl" poster="assets/media/pearls/pearls-poster-t898.webp" muted playsinline webkit-playsinline preload="metadata" width="1280" height="720" aria-label="The Short Story of Pearl’s, a founder film">
+                  <source src="assets/media/pearls/pearls-film-t962.mp4?v=t962" type="video/mp4">
+                </video>
+                <button type="button" class="bb-vsl-play" aria-label="Play the Pearl’s founder film">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                  <span>Play film</span>
+                </button>
+              </div>
+              <figcaption class="bb-dl"><span class="bb-dl-k">Founder film</span><span class="bb-dl-l">The short film that tells your story</span></figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </figure>
+<div class="inc-dd" id="package-2-included">
+<div class="inc-layout">
+<details class="inc-all"><summary class="inc-all-sum"><span>Everything included</span><span class="inc-n">5</span></summary>
+<ul class="inc-labels">
+<li><details name="detour-inc"><summary>Everything in Stop</summary><p>The on-location shoot, a bespoke website, art direction, copy and revisions.</p></details></li>
+<li><details name="detour-inc"><summary>Storyboard &amp; shot list</summary><p>Every shot planned before the camera rolls.</p></details></li>
+<li><details name="detour-inc"><summary>Founder film shoot</summary><p>A film about you and your company, shot on location.</p></details></li>
+<li><details name="detour-inc"><summary>Edit, color &amp; sound</summary><p>A finished edit with color grade and a clean sound mix.</p></details></li>
+<li><details name="detour-inc"><summary>Script &amp; interview prep</summary><p>We write it and prepare you for the interview.</p></details></li>
+</ul>
+</details>
+</div></div>
+  </section>
+
+  <hr class="tier-divider" aria-hidden="true">
+
+<section class="tier ink" aria-labelledby="tier2">
+    <p class="course">Dessert</p>
+    <h2 id="tier2">Worth the Journey</h2>
+    <p class="price"><span class="p-cur">$</span><span class="p-num">150,000</span></p>
+    <p class="pkg-lead">Become the company everyone in town knows.</p>
+    <p class="pkg-desc package-summary">We rebuild your whole brand: the name on your van, your website, your uniforms, your story. Customers stop comparing prices and start asking for you.</p>
+    <p class="tier-scarcity">Only 2 per trade, per city.</p>
+    <p class="tier-terms">Paid in milestones as your brand is built.</p>
+    <button type="button" class="stars tier-stars-u star-watch" data-film="assets/media/star3-t813v.mp4?v=t813v" data-poster="assets/media/star3-poster.webp" aria-label="Watch the three-star film" aria-haspopup="dialog"><span class="sw-icons" aria-hidden="true"><i></i><i></i><i></i></span><span class="sw-lbl">Watch</span></button>
+    <figure class="tier-media tm-brand">
+      <div class="tm-frame tm-brand-frame">
+        <article class="brand-board bb-lookbook" id="journey-pearl" aria-label="A done-for-you brand, shown through Pearl’s">
+          <p class="bb-kicker">A done-for-you brand</p>
+          <header class="bb-ident">
+            <img class="bb-badge" src="assets/media/pearls/brand/badge.png" width="512" height="512" alt="Pearl’s circular emblem, cream shell on Pearl Navy">
+            <img class="bb-ident-mark" src="assets/media/pearls/brand/wordmark-ivory.png" width="1200" height="265" alt="Pearl’s wordmark, Ivory Pearl on Pearl Navy">
+          </header>
+          <p class="bb-ident-line">A completely new brand for your company</p>
+          <figure class="bb-site">
+            <div class="bb-site-stage">
+              <video class="bb-site-film" data-showreel-loop muted loop playsinline webkit-playsinline preload="metadata" poster="assets/media/pearls/pearls-site-scroll.jpg" width="720" height="450" aria-label="Pearl’s website, scrolling from the hero to the footer">
+                <source src="assets/media/pearls/pearls-site-scroll.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption>Your website needs to be your best salesperson, working 24/7</figcaption>
+          </figure>
+          <figure class="bb-showcase-van">
+            <img src="assets/media/pearls/brand/van-wrap-t906.webp" width="1280" height="720" alt="Pearl’s van, full wrap in Coastal Blue" loading="lazy" decoding="async">
+            <figcaption>A billboard that drives itself around town</figcaption>
+          </figure>
+          <figure class="bb-showcase-crew">
+            <div class="bb-crew-grid">
+              <img src="assets/media/pearls/brand/cap-mockup-t906.webp" width="1024" height="1024" alt="Pearl’s cap, with the embroidered mark" loading="lazy" decoding="async">
+              <img src="assets/media/pearls/brand/polo-mockup-t906.webp" width="1024" height="1024" alt="Pearl’s polo, with badge and name" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Your crew, looking like a team</figcaption>
+          </figure>
+        </article>
+      </div>
+    </figure>
+    <div class="inc-dd" id="package-3-included"><div class="inc-layout">
+<details class="inc-all"><summary class="inc-all-sum"><span>What you get</span><span class="inc-n">5</span></summary>
+<ul class="inc-labels inc-punchy">
+<li>A logo and identity that looks like a $50M company</li>
+<li>A website that makes the phone ring</li>
+<li>Vans, hats, and polos your crew is proud to wear</li>
+<li>Films that put your face behind the name</li>
+<li>12 months of us in your corner</li>
+</ul>
+</details>
+</div></div>
+  </section>
+
+  <hr class="tier-divider" aria-hidden="true">
+
+  <section class="block" id="contact" aria-labelledby="contact-h" data-unlock="inspection">
+
+    <h2 id="contact-h" class="ink" tabindex="-1">Reserve your table.</h2>
+    <p class="serving-line">Now serving across Disneyland</p>
+    <ol class="t867-steps" id="t867-steps" aria-label="Your progress"><li data-s="1"><span>Industry</span></li><li data-s="2"><span>Tier</span></li><li data-s="3"><span>Reserve</span></li></ol>
+    <form class="contact-form book-form" id="book-form" autocomplete="off" aria-label="Your project: choose Industry, Package, and Timeline to book">
+      <fieldset class="chip-group">
+        <legend><span class="legend-text">Industry<span class="group-tick legend-rosettes" aria-hidden="true"><i></i></span></span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="trade" value="General Contractor"><span>General Contractor</span></label>
+<label class="chip"><input type="radio" name="trade" value="Roofing"><span>Roofing</span></label>
+<label class="chip"><input type="radio" name="trade" value="HVAC"><span>HVAC</span></label>
+<label class="chip"><input type="radio" name="trade" value="Plumbing"><span>Plumbing</span></label>
+<label class="chip"><input type="radio" name="trade" value="Electrical"><span>Electrical</span></label>
+<label class="chip"><input type="radio" name="trade" value="Landscaping"><span>Landscaping</span></label>
+<label class="chip"><input type="radio" name="trade" value="Solar"><span>Solar</span></label>
+          <label class="chip"><input type="radio" name="trade" value="Other"><span>Other</span></label>
+        </div>
+        <div class="other-field" id="trade-other-wrap" aria-hidden="true">
+          <label class="sr-only" for="trade-other">Your industry</label>
+          <input type="text" id="trade-other" name="trade_other" autocomplete="organization-title" maxlength="80" placeholder="Your industry" tabindex="-1">
+        </div>
+      </fieldset>
+      <fieldset class="chip-group">
+        <legend><span class="legend-text">Package</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="package" required value="Worth the Stop · $7,500 + $1,500/mo"><span>Worth the Stop · $7,500 + $1,500/mo</span></label>
+          <label class="chip"><input type="radio" name="package" id="pkg-detour" value="Worth the Detour · $25,000"><span>Worth the Detour · $25,000</span></label>
+          <label class="chip"><input type="radio" name="package" value="Worth the Journey · $150,000"><span>Worth the Journey · $150,000</span></label>
+          <label class="chip chip-tesla"><input type="checkbox" name="tesla_installer" id="pkg-tesla" value="Tesla Energy Certified Installer"><span>Tesla Energy Certified Installer</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="chip-group t977-addon" id="addon-wrap" hidden>
+        <legend><span class="legend-text">Add-on</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="addon" id="addon-custom-film" value="Custom Film upgrade · $12,500"><span>Custom Film upgrade · $12,500</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="chip-group chip-group-timing">
+        <legend><span class="legend-text">Timeline</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="timeline" value="ASAP"><span>ASAP</span></label>
+          <label class="chip"><input type="radio" name="timeline" value="This month"><span>This month</span></label>
+        </div>
+      </fieldset>
+      <div class="rush-wrap" id="rush-wrap" hidden style="display:none"><p class="rush-q">Need it faster?</p><label class="chip rush-chip"><input type="checkbox" name="rush" id="rush" value="yes" aria-label="Rush Delivery"><span><b class="rc-mark" aria-hidden="true"></b>Rush Delivery</span></label></div>
+    </form>
+    <div class="cta-stack" id="cta-stack">
+      <!-- Default unlock (UNLOCK_STYLE="inspection"): the inspector's notes card writes each pick in ink,
+           then the rosette seal presses on. Fallbacks: ?celebrate=stamp (74decdd) / ?celebrate=legacy (52bc58d). -->
+      <div class="inspect" id="inspect">
+        <div class="inspect-card" id="inspect-card">
+          <p class="inspect-head">Inspector’s Notes</p>
+          <dl class="inspect-lines">
+            <div class="inspect-line"><dt>Industry</dt><dd><span class="inspect-ink" id="ink-trade"></span></dd></div>
+            <div class="inspect-line"><dt>Package</dt><dd><span class="inspect-ink" id="ink-package"></span></dd></div>
+            <div class="inspect-line"><dt>Timeline</dt><dd><span class="inspect-ink" id="ink-timeline"></span></dd></div>
+            <div class="inspect-line inspect-rush" id="ink-rush-row" hidden><dt>Rush</dt><dd><span class="inspect-ink" id="ink-rush"></span></dd></div>
+            <div class="inspect-line inspect-seo" id="ink-seo-row" hidden><dt>Included</dt><dd><span class="inspect-ink" id="ink-seo"></span></dd></div>
+          </dl>
+          <span class="inspect-dent" aria-hidden="true"></span>
+          <div class="inspect-stamp" id="inspect-stamp" aria-hidden="true">
+            <svg viewBox="0 0 140 140" focusable="false">
+              <defs>
+                <path id="inspect-arc-top" d="M22,70 A48,48 0 0 1 118,70"/>
+                <path id="inspect-arc-bottom" d="M13,70 A57,57 0 0 0 127,70"/>
+                <filter id="inspect-stamp-ink" x="-6%" y="-6%" width="112%" height="112%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+                  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+                  <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="3" result="b"/>
+                  <feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.62" result="m"/>
+                  <feComposite in="d" in2="m" operator="in"/>
+                </filter>
+              </defs>
+              <g filter="url(#inspect-stamp-ink)" fill="currentColor" stroke="currentColor">
+                <circle cx="70" cy="70" r="67" fill="none" stroke-width="2.6"/>
+                <circle cx="70" cy="70" r="62" fill="none" stroke-width="0.9"/>
+                <circle cx="70" cy="70" r="43" fill="none" stroke-width="0.9"/>
+                <text class="inspect-ring inspect-ring-top" stroke="none" text-anchor="middle"><textPath href="#inspect-arc-top" startOffset="50%">INSPECTED</textPath></text>
+                <text class="inspect-ring inspect-ring-bottom" stroke="none" text-anchor="middle"><textPath href="#inspect-arc-bottom" startOffset="50%">OC LIGHT AND MAGIC</textPath></text>
+                <circle cx="17.5" cy="70" r="1.9" stroke="none"/>
+                <circle cx="122.5" cy="70" r="1.9" stroke="none"/>
+                <path stroke="none" fill-rule="evenodd" transform="translate(48.2 38.5) scale(0.34)" d="M53.8,107.9C50.1,106.2 48.6,104.8 47.0,101.5C45.8,99.0 45.1,96.2 45.5,94.8C45.8,93.6 45.6,91.9 45.1,91.1C44.3,89.9 43.5,89.9 39.8,91.3C37.4,92.2 34.4,93.0 33.2,93.0C29.4,93.0 23.7,90.1 19.7,86.2C12.3,79.0 12.7,69.8 20.6,62.4C23.0,60.1 25.0,57.5 25.0,56.7C25.0,55.8 23.4,53.8 21.3,52.3C17.4,49.3 14.1,43.1 14.0,38.7C13.9,28.0 27.2,20.0 38.0,24.4C44.5,27.0 45.0,26.7 45.0,20.6C45.0,15.6 45.3,15.0 49.3,11.3C56.7,4.5 65.3,3.2 72.0,8.0C75.6,10.5 79.0,16.7 79.0,20.7C79.0,22.2 79.5,24.2 80.0,25.0C80.8,26.3 81.3,26.3 84.2,25.0C95.5,20.1 109.0,27.5 109.0,38.6C109.0,44.9 106.9,49.9 102.8,53.4C100.7,55.2 99.0,57.3 99.0,58.0C99.0,58.7 101.0,61.0 103.5,63.2C113.2,71.7 111.9,82.9 100.4,89.6C96.0,92.2 92.7,92.4 82.5,90.8C80.8,90.5 80.4,91.2 80.0,95.9C79.5,100.4 78.9,101.7 75.8,104.5C73.5,106.7 70.5,108.2 67.1,108.9C60.2,110.4 59.3,110.3 53.8,107.9ZM68.9,100.3C71.3,98.7 71.3,98.6 70.7,84.8C70.2,71.8 70.3,71.0 72.0,71.0C73.1,71.0 74.7,72.2 75.7,73.7C79.3,79.1 84.8,83.7 88.4,84.4C95.5,85.7 103.1,79.5 101.6,73.5C100.5,69.0 89.2,61.4 81.7,60.2C74.4,58.9 75.8,53.0 83.4,53.0C94.6,52.8 103.9,44.9 100.9,37.9C98.4,31.8 91.2,29.3 85.2,32.4C83.7,33.2 80.3,36.1 77.7,38.9C70.1,46.9 66.3,45.5 70.0,36.1C71.2,32.9 72.0,28.6 72.0,24.9C72.0,19.3 71.7,18.5 68.6,15.4C64.3,11.1 60.3,10.9 56.0,14.8C53.2,17.3 52.9,18.2 52.4,25.0C52.1,30.5 52.4,33.7 53.7,37.2C54.9,40.7 55.1,42.3 54.3,43.1C52.6,44.8 49.7,43.3 47.3,39.5C43.2,33.2 34.9,29.9 28.4,32.0C21.4,34.4 20.2,40.0 25.5,45.8C28.8,49.5 31.8,51.2 40.5,54.2C43.2,55.1 44.6,56.2 44.8,57.6C45.1,59.7 42.0,61.3 34.0,63.5C26.6,65.5 20.5,73.3 22.8,77.7C25.0,81.7 28.8,84.2 32.7,84.2C37.8,84.1 45.2,79.8 47.5,75.7C49.7,71.6 52.8,69.4 54.3,70.9C55.0,71.6 54.9,73.7 54.2,77.7C53.0,83.6 52.5,90.0 52.8,95.7C53.0,98.1 53.7,99.3 55.8,100.4C59.4,102.4 66.0,102.4 68.9,100.3Z"/>
+                <text class="inspect-date" id="inspect-date" x="70" y="95" stroke="none" text-anchor="middle"></text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <p class="inspect-next" id="inspect-next" aria-hidden="true">Inspection complete. Choose your next step.</p>
+        <span class="sr-only" id="inspect-sr" aria-live="polite"></span>
+      </div>
+      <div class="cleared-stamp" id="cleared-stamp" aria-live="polite" aria-hidden="true">
+        <span class="cleared-stamp-rosette" aria-hidden="true"></span>
+        <span class="cleared-stamp-word">Cleared.</span>
+      </div>
+      <p class="unlock-line" id="unlock-line" aria-live="polite" aria-hidden="true">Your call is ready to book.</p>
+      <div class="cta-confetti" id="cta-confetti" aria-hidden="true"></div>
+      <p class="quote-link book-link" hidden><a id="buy-now" href="#book-form" data-progress="0" aria-disabled="true" class="is-disabled">Reserve My Package</a></p>
+      <div class="t866-deposit" id="t866-deposit" aria-hidden="true"><a class="t866-dep-btn" href="https://buy.stripe.com/aFaeVc13Q9Gj55E00oc7u0H" target="_blank" rel="noopener" tabindex="-1">Reserve with $2,000 deposit</a><p class="t866-dep-note">Credited to your total. Non-refundable.</p></div>
+      <p class="cta-or t866-dep-or" aria-hidden="true"><span class="stars"><i></i></span> or <span class="stars"><i></i></span></p>
+      <p class="quote-link book-link book-link-secondary"><a id="book-call" href="https://cal.com/data-story/oc-light-and-magic" target="_blank" rel="noopener" data-progress="0" aria-disabled="true" class="is-disabled">Book a Call</a></p>
+      <p class="checkout-consent">By booking, you agree to our <a href="terms.html">Terms of Service</a>, <a href="refund.html">Refund &amp; Cancellation Policy</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+  </section>
+
+
+  <footer class="colophon ink">
+    <hr class="rule rule-red">
+    <div class="faq-block ink" aria-labelledby="faq">
+      <h2 id="faq">FAQs</h2>
+      <details class="faq"><summary><span class="num">1.</span> Will this actually get me more customers?</summary>
+        <p>We don’t chase more customers for you. We filter for better ones.</p>
+        <p class="gap">The bargainer. The one who asks for a discount and then wants more for free.</p>
+        <p class="gap">That’s not a customer. That’s a cost. And premium work keeps him out.</p>
+        <p class="gap">Fewer leads. Better customers. That’s the trade-off.</p>
+      </details>
+      <details class="faq"><summary><span class="num">2.</span> What makes you different?</summary>
+        <p>Someone once asked Walt Disney what made his studio different from every other animation studio.</p>
+        <p>He said it wasn’t preparation. It wasn’t specialization. It was expectation.</p>
+        <p>Disney built an environment where excellence was expected.</p>
+        <p class="gap">When you hire us, you’re not buying a video. You’re hiring a standard.</p>
+      </details>
+      <details class="faq"><summary><span class="num">3.</span> How long does it take?</summary>
+        <p>Each project is scheduled around its shoot. We set the shoot date and the delivery plan together on your first call, so you know every milestone before we begin.</p>
+      </details>
+      <details class="faq"><summary><span class="num">4.</span> Are there any guarantees?</summary>
+        <p>We guarantee our process: every stage we agree to, the revision rounds in your proposal, and a clear update at each milestone. We don’t promise leads or rankings. Your $2,000 deposit is credited to your total and is non-refundable. The full terms are in our <a href="refund.html">Refund Policy</a>.</p>
+      </details>
+      <hr class="tier-divider faq-divider" aria-hidden="true">
+    </div>
+
+    <p class="imprint">© <span id="year">2026</span> OC Light and Magic</p>
+    <p class="footer-contact">Questions? <a href="mailto:sales@oclightandmagic.com">sales@oclightandmagic.com</a> or call/text <a href="tel:+19493938142">949-393-8142</a></p>
+    <p class="footer-note">Prices in USD. Every package starts with an application call.</p>
+    <nav class="footer-links" aria-label="Policies"><a href="refund.html">Refund &amp; Cancellation Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · <a href="cookies.html">Cookie Policy</a></nav>
+  </footer>
+</main>
+
+<script src="js/form.js?v=t1038" defer></script>
+<script src="js/play.js?v=t813v" defer></script>
+<script src="js/media-exclusive.js?v=t794" defer></script>
+<script src="js/starclips.js?v=t813v" defer></script>
+<script src="js/pearls-autoplay.js?v=t898" defer></script>
+<div class="t863-modal film-lightbox" id="star-lightbox" role="dialog" aria-modal="true" aria-label="Star film" hidden>
+<div class="t863-backdrop" data-close></div>
+<div class="t863-lb-card"><button type="button" class="t863-x" data-close aria-label="Close">&times;</button><video playsinline webkit-playsinline controls preload="none" width="1080" height="1920"></video></div>
+</div>
+<script src="js/t848-tiers.js?v=t848" defer></script>
+<script src="js/experience.js?v=t1038" defer></script>
+<script src="js/t863.js?v=t1038" defer></script>
+<script src="js/contractor-media.js?v=t898" defer></script>
+<script src="js/taste.js?v=21466ee6" defer></script>
+<script src="js/pricing.js?v=517c664f" defer></script>
+<script src="js/magic.js?v=351e13c2" defer></script>
+<script>
+/* Policy pages: remember the spot before leaving, restore it when the visitor comes back (no book intro). */
+(function(){var SK='nylm-sub-return';
+  function els(){return Array.prototype.slice.call(document.querySelectorAll('main section, section, footer'));}
+  function snap(){var L=els(),best=-1,rel=0;for(var i=0;i<L.length;i++){var t=L[i].getBoundingClientRect().top;if(t<=10){best=i;rel=t;}}
+    try{sessionStorage.setItem(SK,JSON.stringify({t:Date.now(),i:best,rel:Math.round(rel)}));}catch(e){}}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    if(/(^|\/)(terms|refund|privacy|cookies)\.html(\?|#|$)/i.test(a.getAttribute('href')))snap();},true);
+  var hold=null;
+  function go(){var m=hold;if(!m)return;var L=els(),el=m.i>=0?L[m.i]:null,st=document.documentElement.style,p=st.scrollBehavior;st.scrollBehavior='auto';
+    try{window.scrollTo(0,el?Math.max(0,el.getBoundingClientRect().top+window.scrollY-(m.rel||0)):0);}finally{st.scrollBehavior=p;}}
+  function restore(m){if(!m)return;hold=m;go();requestAnimationFrame(go);setTimeout(go,50);setTimeout(go,300);
+    addEventListener('load',go,{once:true});try{document.fonts.ready.then(go);}catch(e){}setTimeout(function(){hold=null;},3000);}
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(t){addEventListener(t,function(){hold=null;},{passive:true,capture:true});});
+  restore(window.__nylmSub);
+  addEventListener('pageshow',function(ev){if(!ev.persisted)return;var m=null;try{m=JSON.parse(sessionStorage.getItem(SK)||'null');}catch(e){}
+    try{sessionStorage.removeItem('nylm-returning');}catch(e){}
+    if(m&&Date.now()-(m.t||0)<72e5){document.documentElement.classList.remove('intro-on');var o=document.getElementById('intro');if(o)o.remove();restore(m);}});
+})();
+</script>
+<script>
+(function(){var buy=document.getElementById('buy-now'),pop=document.getElementById('rushpop'),rush=document.getElementById('rush'),pass=false;if(!buy||!pop)return;
+function pkg(){var i=document.querySelector('input[name="package"]:checked');return i?i.value:'';}
+function open(kb){var p=pkg();document.getElementById('rp-line').textContent='We set your delivery plan together on the first call.';
+  pop.hidden=false;requestAnimationFrame(function(){pop.classList.add('is-on');});if(kb)pop.querySelector('.rp-add').focus({preventScroll:true});else pop.querySelector('.rp-card').focus({preventScroll:true});}
+function close(){pop.classList.remove('is-on');pop.hidden=true;}
+function go(){close();pass=true;buy.click();pass=false;}
+buy.addEventListener('click',function(e){if(pass||buy.classList.contains('is-disabled'))return;var p=pkg();
+  if(!p||/Detour|Journey/.test(p)||(rush&&rush.checked))return;e.preventDefault();e.stopImmediatePropagation();open(e.detail===0);},true);
+pop.querySelector('.rp-add').onclick=function(){if(rush&&!rush.checked){rush.checked=true;rush.dispatchEvent(new Event('change',{bubbles:true}));}
+  setTimeout(go,60);};
+pop.querySelector('.rp-no').onclick=go;pop.querySelector('.rp-x').onclick=close;
+pop.addEventListener('click',function(e){if(e.target===pop)close();});addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});
+})();
+</script>
+<script type="module" src="js/intro.js?v=t1052"></script>
+<script src="js/t990.js?v=t1038" defer></script>
+<script src="js/candy.js?v=ord1" defer></script>
+<script src="js/beforeafter.js?v=swset3" defer></script>
+<script src="js/jq.js?v=bloom-sides3" defer></script>
+<script src="js/comparisons.js?v=tabs4" defer></script>
+<script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)');
+document.addEventListener('click',function(e){var a=e.target.closest('.tier-cta a');if(!a||a.hasAttribute('data-apply'))return;e.preventDefault();var sec=a.closest('section.tier'),pm={tier1:'Worth the Stop',tier3:'Worth the Detour',tier2:'Worth the Journey'},pre=sec&&pm[sec.getAttribute('aria-labelledby')];
+if(pre){var r=[].slice.call(document.querySelectorAll('input[name="package"]')).filter(function(x){return x.value.indexOf(pre)===0})[0];if(r&&!r.checked)r.click();}
+var t=document.getElementById('contact');if(t)t.scrollIntoView({behavior:rm.matches?'auto':'smooth',block:'start'});});})();</script>
+<script src="js/audio-controls.js?v=t813v" defer></script>
+
+<div id="t990-up-pop" class="t990-up-pop" hidden role="dialog" aria-modal="true" aria-labelledby="t990-up-pop-h">
+  <div class="t990-up-pop-backdrop" data-t990-pop-dismiss></div>
+  <div class="t990-up-pop-card" role="document">
+    <h2 id="t990-up-pop-h">Add a Custom Film?</h2>
+    <div class="t990-up-film" id="t990-up-film">
+      <video class="t990-up-film-video" id="t990-up-film-video" muted loop playsinline webkit-playsinline preload="metadata" width="1280" height="720" poster="assets/media/boards/pinks-header-poster-t896.webp" aria-label="Pink’s cinematic film, a reference for the Custom Film upgrade">
+        <source src="assets/media/boards/pinks-header-t896.mp4" type="video/mp4">
+      </video>
+      <p class="t990-up-film-line">A cinematic film for your brand. Custom Film · $12,500</p>
+    </div>
+    <button type="button" class="t990-film-pop-yes" id="t990-up-yes">Add Custom Film &amp; continue</button>
+    <button type="button" class="t990-film-pop-no" id="t990-up-no">Continue without Custom Film</button>
+  </div>
+</div>
+</body>
+</html>

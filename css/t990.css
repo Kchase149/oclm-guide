@@ -1,0 +1,792 @@
+/* t990: Custom Film upgrade toggle, totals, pre-checkout popup, and
+   punchy tier kickers. (Parchment-gap + intro-pin live in jq.css / intro.css.) */
+
+/* Ink/paper texture must not sit on the Custom Film video (or any video).
+   .t977-up is a direct child of section.tier.ink, so it inherited
+   filter:url(#ink) and mix-blend-mode:multiply. */
+html body section.tier.ink > .t977-up,
+html body .t977-up,
+html body .t977-up-film,
+html body .t977-up-video,
+html body video{
+  filter:none!important;
+  mix-blend-mode:normal!important;
+}
+html body .t977-up,
+html body .t977-up-film{
+  isolation:isolate;
+}
+
+#t990-stop-price .price-mo{margin-left:.15em}
+#t990-stop-price .t990-price-with{
+
+  display:block;
+  margin-top:.2em;
+  font:italic 400 clamp(.95rem,2vw,1.25rem)/1.3 Schola,Georgia,serif;
+  color:#6b1e17;
+  letter-spacing:0;
+  text-transform:none;
+}
+#t990-stop-price .t990-price-with[hidden]{display:none!important}
+
+.t990-add-film{
+  display:inline-block;margin:1rem 0 0;padding:12px 18px;
+  background:#BD2333;color:#f8efdc;border:1px solid #7d1520;
+  font:400 13px/1 Schola,Georgia,serif;letter-spacing:.08em;
+  text-transform:uppercase;cursor:pointer;
+  transition:background .2s ease,color .2s ease;
+}
+.t990-add-film:hover,.t990-add-film:focus-visible{background:#7d1520;color:#fff}
+.t990-add-film .t990-add-on{display:none}
+.t990-add-film[aria-pressed="true"]{
+  background:#fbf6ea;color:#6b1e17;border-color:#b08a3e;
+}
+.t990-add-film[aria-pressed="true"] .t990-add-off{display:none}
+.t990-add-film[aria-pressed="true"] .t990-add-on{display:inline}
+.t990-add-total{margin:.7rem 0 0;font:italic 400 1rem/1.4 Schola,Georgia,serif;color:#4a382c}
+.t990-add-total strong{font-style:normal;color:#2b1c10}
+
+.t990-stop-cta{margin:28px auto 0;text-align:center}
+.t990-stop-cta a{
+  display:inline-block;background:#BD2333;color:#f8efdc;
+  border:1px solid #7d1520;padding:14px 30px;
+  font:400 13px/1 Schola,Georgia,serif;letter-spacing:.26em;
+  text-transform:uppercase;text-decoration:none;
+  box-shadow:0 0 0 4px rgba(255,251,240,.9),0 0 0 5px rgba(176,138,62,.55);
+}
+.t990-stop-cta a:hover,.t990-stop-cta a:focus-visible{background:#7d1520;color:#fff}
+
+.t990-film-pop[hidden]{display:none!important}
+.t990-film-pop{
+  position:fixed;inset:0;z-index:200;display:flex;
+  align-items:center;justify-content:center;padding:24px;
+}
+.t990-film-pop-backdrop{
+  position:absolute;inset:0;background:rgba(20,14,8,.62);
+}
+.t990-film-pop-card{
+  position:relative;z-index:1;width:min(34rem,100%);
+  background:#fbf6ea;color:#2b1c10;
+  border-top:2px solid #BD2333;border-bottom:2px solid #BD2333;
+  padding:clamp(1.4rem,4vw,2.2rem) clamp(1.3rem,4vw,2rem);
+  box-shadow:0 18px 50px rgba(20,10,4,.35);
+  text-align:center;
+}
+.t990-film-pop-card h2{
+  margin:0 0 .7rem;font:italic 400 clamp(1.5rem,3vw,2.1rem)/1.15 Schola,Georgia,serif;
+}
+.t990-film-pop-card p{
+  margin:0 0 1.3rem;font:italic 400 1.02rem/1.45 Schola,Georgia,serif;color:#4a382c;
+}
+.t990-film-pop-yes,.t990-film-pop-no{
+  display:block;width:100%;box-sizing:border-box;cursor:pointer;
+  font:400 13px/1 Schola,Georgia,serif;letter-spacing:.08em;text-transform:uppercase;
+  padding:14px 18px;margin:0 0 10px;
+}
+.t990-film-pop-yes{background:#BD2333;color:#f8efdc;border:1px solid #7d1520}
+.t990-film-pop-yes:hover,.t990-film-pop-yes:focus-visible{background:#7d1520}
+.t990-film-pop-no{background:transparent;color:#6b1e17;border:1px solid #b08a3e}
+.t990-film-pop-no:hover,.t990-film-pop-no:focus-visible{background:#f3ead8}
+
+/* Carousel: Pink's + Tesla, monochrome like the others */
+#jq .north-stars .logo-set .logo-pinks{width:132px!important;height:40px!important;object-fit:contain}
+#jq .north-stars .logo-set .logo-tesla{width:128px!important;height:28px!important;object-fit:contain}
+@media (max-width:600px){
+  #jq .north-stars .logo-set .logo-pinks{width:114px!important;height:34px!important}
+  #jq .north-stars .logo-set .logo-tesla{width:108px!important;height:24px!important}
+}
+
+/* t1001: slimmer lockup, marketing-films beat, blank-to-branded reveals. */
+html body section.tier.ink[aria-labelledby="tier2"] > .tier-media.tm-brand,
+html body section.tier.ink[aria-labelledby="tier2"] > .tier-media.tm-brand .tm-brand-frame{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:0!important;max-width:min(920px,100%)!important;margin-left:auto!important;margin-right:auto!important;
+  filter:none!important;mix-blend-mode:normal!important;isolation:isolate;overflow:visible!important;
+}
+html body section.tier.ink .brand-board.bb-lookbook{
+  background:transparent!important;padding:0!important;color:#20325A;text-align:left;
+  filter:none!important;mix-blend-mode:normal!important;isolation:isolate;
+}
+html body section.tier.ink .bb-lookbook .bb-kicker{
+  margin:0 0 .7rem!important;text-align:center;
+  font:400 13px/1.15 Schola,Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#20325A;
+}
+
+/* Slim horizontal identity band — not a bulky navy block */
+.bb-lookbook .bb-ident{
+  display:flex!important;flex-direction:row;align-items:center;justify-content:center;
+  gap:clamp(10px,1.6vw,16px);
+  background:#20325A;color:#F9F5E7;
+  padding:10px 18px;margin:0 0 .55rem;
+}
+.bb-lookbook .bb-ident .bb-badge{
+  width:42px;max-width:42px;height:auto;display:block;margin:0;flex:0 0 42px;
+  animation:none!important;filter:none!important;
+}
+.bb-lookbook .bb-ident-mark{
+  display:block;width:auto;max-width:200px;max-height:28px;height:28px;object-fit:contain;object-position:left center;
+}
+.bb-lookbook .bb-ident-line{
+  margin:0 0 1.15rem;text-align:center;
+  font:italic 400 1.05rem/1.45 Schola,Georgia,serif;color:#5a4636;
+}
+
+.bb-lookbook .bb-type{
+  display:block!important;grid-template-columns:none!important;gap:0!important;
+  margin:0 0 .65rem;width:100%;
+}
+.bb-lookbook .bb-type img{display:block;width:100%;height:auto}
+.bb-lookbook .bb-type figcaption{
+  display:block;width:100%;text-align:center;text-wrap:balance;
+  margin:.5rem 0 0;font:italic 400 1.05rem/1.4 Schola,Georgia,serif;color:#5a4636;
+}
+.bb-lookbook .bb-palette{
+  list-style:none;display:flex;width:100%;margin:0 0 1.6rem;padding:0;gap:0;
+}
+.bb-lookbook .bb-palette li{flex:1;min-width:0;text-align:center}
+.bb-lookbook .bb-palette i{
+  display:block;height:10px;width:100%;
+  box-shadow:inset 0 0 0 1px rgba(32,50,90,.08);
+}
+.bb-lookbook .bb-palette li:nth-child(2) i{box-shadow:inset 0 0 0 1px rgba(32,50,90,.22)}
+.bb-lookbook .bb-palette span{
+  display:block;margin-top:6px;padding:0 2px;
+  font:400 11px/1.25 Schola,Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#20325A;
+}
+
+/* Marketing films — a clear visual beat, not a buried word */
+.bb-lookbook .bb-films{margin:0 0 1.7rem}
+.bb-lookbook .bb-films-frame{
+  position:relative;background:#111;overflow:hidden;
+  aspect-ratio:16/9;
+}
+.bb-lookbook .bb-films-video,
+.bb-lookbook .bb-films-frame video{
+  display:block;width:100%;height:100%;object-fit:cover;filter:none!important;mix-blend-mode:normal!important;
+}
+.bb-lookbook .bb-films-play{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  margin:0;padding:0;border:0;background:rgba(16,20,32,.28);color:#F9F5E7;cursor:pointer;
+  font:400 13px/1 Schola,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;
+}
+.bb-lookbook .bb-films-play svg{width:64px;height:64px;fill:#F9F5E7;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+.bb-lookbook .bb-films-play:hover,
+.bb-lookbook .bb-films-play:focus-visible{background:rgba(16,20,32,.4)}
+.bb-lookbook .bb-films-frame.is-playing .bb-films-play{display:none}
+.bb-lookbook .bb-films figcaption{margin:.7rem 0 0;text-align:center}
+.bb-lookbook .bb-films-k{
+  display:block;font:400 13px/1.15 Schola,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#20325A;
+}
+.bb-lookbook .bb-films-l{
+  display:block;margin-top:.4rem;font:italic 400 1.05rem/1.45 Schola,Georgia,serif;color:#5a4636;
+}
+
+/* Before → After reveals */
+.bb-lookbook .bb-reveal{margin:0 0 1.55rem}
+.bb-lookbook .bb-reveal-h,
+.bb-lookbook .bb-worn figcaption{
+  margin:0 0 .7rem;text-align:center;
+  font:italic 400 1.05rem/1.4 Schola,Georgia,serif;color:#5a4636;letter-spacing:.02em;
+}
+.bb-lookbook .bb-worn figcaption{margin:.55rem 0 0;letter-spacing:.06em}
+.bb-lookbook .bb-pair{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(8px,1.4vw,14px);align-items:center;
+}
+.bb-lookbook .bb-worn .bb-pair{grid-template-columns:1fr 1fr;gap:8px}
+.bb-lookbook .bb-to{
+  font:italic 400 1.35rem/1 Schola,Georgia,serif;color:#20325A;padding:0 2px;
+}
+.bb-lookbook .bb-before,
+.bb-lookbook .bb-after{min-width:0}
+.bb-lookbook .bb-before img,
+.bb-lookbook .bb-after img{
+  display:block;width:100%;height:auto;background:#f4ecdc;
+}
+.bb-lookbook .bb-before span,
+.bb-lookbook .bb-after span{
+  display:block;margin-top:6px;text-align:center;
+  font:400 11px/1.2 Schola,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#7a6a58;
+}
+.bb-lookbook .bb-after span{color:#20325A}
+.bb-lookbook .bb-worn{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(12px,2vw,22px);margin:0;
+}
+.bb-lookbook .bb-worn figure{margin:0}
+.bb-lookbook .bb-worn .bb-before img,
+.bb-lookbook .bb-worn .bb-after img{
+  aspect-ratio:1/1;object-fit:contain;padding:8%;background:#ece3cf;
+  box-shadow:inset 0 0 0 1px rgba(32,50,90,.1);
+}
+
+@media (max-width:700px){
+  .bb-lookbook .bb-ident{padding:8px 14px;gap:10px}
+  .bb-lookbook .bb-ident .bb-badge{width:36px;max-width:36px;flex-basis:36px}
+  .bb-lookbook .bb-ident-mark{max-width:168px;max-height:24px;height:24px}
+  .bb-lookbook .bb-palette span{font-size:10px;letter-spacing:.06em}
+  .bb-lookbook .bb-reveal-van .bb-pair{grid-template-columns:1fr;gap:12px}
+  .bb-lookbook .bb-reveal-van .bb-to{
+    display:block;text-align:center;transform:rotate(90deg);padding:0;
+  }
+  .bb-lookbook .bb-worn{grid-template-columns:1fr;gap:1.25rem}
+  .bb-lookbook .bb-films-play svg{width:56px;height:56px}
+}
+
+/* t1002: Detour — a single Pearl’s founder-film VSL, no stills. */
+.bb-film-only{display:block!important;grid-template-columns:none!important}
+.bb-film-only .bb-vsl{margin:0}
+.bb-vsl-frame{position:relative;background:#111;overflow:hidden;aspect-ratio:16/9}
+.bb-vsl-frame video,
+.bb-detour-vsl{display:block;width:100%;height:100%;object-fit:cover;filter:none!important;mix-blend-mode:normal!important}
+.bb-vsl-play{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  margin:0;padding:0;border:0;background:rgba(16,20,32,.28);color:#F9F5E7;cursor:pointer;
+  font:400 13px/1 Schola,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;
+}
+.bb-vsl-play svg{width:64px;height:64px;fill:#F9F5E7;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+.bb-vsl-play:hover,.bb-vsl-play:focus-visible{background:rgba(16,20,32,.4)}
+.bb-vsl-frame.is-playing .bb-vsl-play{display:none}
+html body section.tier.ink .bb-film-only,
+html body section.tier.ink .bb-vsl-frame,
+html body section.tier.ink .bb-detour-vsl{filter:none!important;mix-blend-mode:normal!important;isolation:isolate}
+
+/* t1002: Journey lookbook — Pearl’s site scrolling in a clean frame */
+.bb-lookbook .bb-site{margin:0 0 1.6rem}
+.bb-lookbook .bb-site-stage{
+  position:relative;background:#111;overflow:hidden;aspect-ratio:16/10;
+  box-shadow:0 10px 28px rgba(32,50,90,.14);
+}
+.bb-lookbook .bb-site-film,
+.bb-lookbook .bb-site-stage video{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:top center;
+  filter:none!important;mix-blend-mode:normal!important;
+}
+.bb-lookbook .bb-site figcaption{
+  margin:.65rem 0 0;text-align:center;
+  font:italic 400 1.05rem/1.45 Schola,Georgia,serif;color:#5a4636;
+}
+
+/* t1006: hide the sticky Reserve bar completely (markup is also removed). */
+.t867-bar, #t867-bar{display:none!important}
+
+/* t1006: Tesla Energy as a native full-bleed editorial section — not a popup card. */
+html body #jq.jq .jq-enter.jq-tesla,
+html body .jq-enter.jq-tesla{
+  display:block!important;flex-direction:row!important;
+  background:transparent!important;min-height:0!important;height:auto!important;
+  aspect-ratio:auto!important;padding:0!important;
+  width:100vw!important;max-width:100vw!important;
+  margin:0 0 1.15rem!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:calc(50% - 50vw)!important;
+  overflow:visible!important;filter:none!important;mix-blend-mode:normal!important;
+  isolation:isolate;border:0!important;box-shadow:none!important;
+}
+html body .jq-enter.jq-tesla .jq-enter-sky,
+html body .jq-enter.jq-tesla .contractor-masthead{display:none!important}
+html body .jq-enter.jq-tesla .jq-tesla-callout,
+html body .jq-enter.jq-tesla .tesla-callout{
+  position:relative;left:auto;margin:0;padding:0;width:100%;max-width:none;
+  text-align:center;filter:none!important;mix-blend-mode:normal!important;
+  isolation:isolate;border:0!important;box-shadow:none!important;background:transparent!important;
+}
+html body .jq-enter.jq-tesla .tc-frame{
+  display:flex;flex-direction:column;align-items:stretch;
+  width:100%!important;max-width:none!important;margin:0;padding:0;gap:0;
+  background:transparent!important;border:0!important;outline:none!important;
+  box-shadow:none!important;overflow:visible!important;box-sizing:border-box;
+}
+html body .jq-enter.jq-tesla .tc-photo{
+  margin:0;padding:0;width:100%;background:transparent;border:0;box-shadow:none;overflow:hidden;
+}
+html body .jq-enter.jq-tesla .tc-photo img{
+  display:block;width:100%;height:auto;max-height:none;
+  aspect-ratio:1200/799;object-fit:cover;object-position:center bottom;
+  border:0;outline:none;box-shadow:none;background:transparent;
+}
+html body .jq-enter.jq-tesla .tc-copy{
+  padding:clamp(1.25rem,3vw,2.1rem) clamp(1rem,4vw,2rem) clamp(1.6rem,3.2vw,2.4rem);
+  background:transparent;max-width:44rem;margin:0 auto;width:100%;box-sizing:border-box;
+}
+html body .jq-enter.jq-tesla .tc-logo{
+  width:min(62vw, 300px);height:auto;margin:0 auto;display:block;
+}
+html body .jq-enter.jq-tesla .tc-cert{
+  margin:8px 0 0;font-size:clamp(13px,1.5vw,16px);letter-spacing:.16em;
+}
+html body .jq-enter.jq-tesla .tc-h{
+  font-size:clamp(26px,6.2vw,32px)!important;line-height:1.18!important;
+  max-width:22ch!important;margin:0 auto 10px!important;
+}
+html body .jq-enter.jq-tesla .tc-line{
+  font-size:clamp(17px,3.8vw,20px)!important;line-height:1.4!important;
+  max-width:34em!important;
+}
+html body .jq-enter.jq-tesla .tc-cta a{
+  font-size:15px!important;padding:12px 26px!important;
+}
+@media (min-width:801px){
+  html body .jq-enter.jq-tesla .tc-logo{width:min(36vw, 390px)}
+  html body .jq-enter.jq-tesla .tc-cert{font-size:clamp(14px,1.3vw,17px);letter-spacing:.16em;margin:10px 0 0}
+  html body .jq-enter.jq-tesla .tc-h{
+    font-size:clamp(32px,3vw,44px)!important;line-height:1.15!important;
+    max-width:22ch!important;margin:0 auto 14px!important;
+  }
+  html body .jq-enter.jq-tesla .tc-line{
+    font-size:clamp(19px,1.5vw,23px)!important;line-height:1.45!important;
+    max-width:34em!important;
+  }
+  html body .jq-enter.jq-tesla .tc-cta{margin:28px 0 0}
+  html body .jq-enter.jq-tesla .tc-cta a{font-size:16px!important;padding:15px 34px!important;letter-spacing:1.6px}
+  html body .jq-enter.jq-tesla .tc-copy{
+    padding:clamp(2.1rem,4.2vw,3.2rem) clamp(1.25rem,4vw,2.4rem) clamp(2.4rem,4.6vw,3.6rem);
+    max-width:46rem;
+  }
+  /* t1049: full-bleed like the grass section above — no parchment side strips. */
+  html body .jq-enter.jq-tesla .tc-photo{max-width:none;width:100%;margin:0}
+  html body .jq-enter.jq-tesla .tc-photo img{
+    object-fit:cover;object-position:center 75%;max-height:min(100svh, 1100px)
+  }
+}
+
+/* t1006: Stop — Pink’s website scroll uses the same clean stage as Pearl’s in Journey. */
+.deliver-board .bb-site-hero .bb-site-stage{
+  position:relative;background:#111;overflow:hidden;aspect-ratio:16/10;
+  box-shadow:0 10px 28px rgba(32,50,90,.14);
+}
+.deliver-board .bb-site-hero .bb-site-stage::before{content:none!important;display:none!important}
+.deliver-board .bb-site-hero .bb-site-film,
+.deliver-board .bb-site-hero .bb-site-stage video{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:top center;
+  filter:none!important;mix-blend-mode:normal!important;
+}
+
+/* t1006: real Pearl’s calling card front & back, under After */
+.bb-lookbook .bb-worn figure.bb-card-reveal{grid-column:1 / -1}
+.bb-lookbook .bb-card-reveal .bb-pair{grid-template-columns:1fr 2fr;gap:12px;align-items:stretch}
+.bb-lookbook .bb-card-faces{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.bb-lookbook .bb-worn .bb-card-after img,
+.bb-lookbook .bb-card-faces img{
+  aspect-ratio:4/3!important;object-fit:cover!important;padding:0!important;
+  background:#c4a574!important;box-shadow:none;
+}
+.bb-lookbook .bb-card-face-lbls{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;
+}
+.bb-lookbook .bb-card-face-lbls span{
+  display:block;text-align:center;margin:0;
+  font:400 11px/1.2 Schola,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#7a6a58;
+}
+@media (max-width:700px){
+  .bb-lookbook .bb-card-reveal .bb-pair{grid-template-columns:1fr;gap:12px}
+}
+
+/* t1038: Ongoing Local SEO is included with Worth the Stop, under Custom Film */
+.t1006-seo{margin:1.35rem 0 0;padding:1.1rem 0 0;border-top:1px solid rgba(32,50,90,.14)}
+.t1006-seo-included{
+  display:inline-block;margin:0 0 .45rem;padding:5px 11px;
+  border:1px solid #b08a3e;background:#fbf6ea;color:#6b1e17;
+  font:400 11px/1 Schola,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;
+}
+.t1006-seo-offer{margin:0 0 .45rem;font:italic 600 clamp(1.05rem,2vw,1.35rem)/1.3 Schola,Georgia,serif;color:#BD2333}
+.t1006-seo-desc{margin:0;font:italic 400 clamp(.95rem,1.7vw,1.15rem)/1.45 Schola,Georgia,serif;color:#4a382c}
+.t990-add-seo{display:block}
+.t990-add-total .t990-seo-note{display:block;margin-top:.25em;font-style:italic;color:#5a4636}
+
+/* t1006: Tesla installer chip highlight when pre-selected from Book a Call */
+#book-form .chip:has(#pkg-tesla:checked),
+#book-form .chip.is-tesla-hi{
+  box-shadow:0 0 0 2px #BD2333, 0 0 0 6px rgba(189,35,51,.2);
+}
+
+
+/* t1010: Custom Film video lives WITH the film offer; SEO is its own block (no video under it). */
+html body .t977-up{
+  display:flex!important;flex-direction:column!important;
+  grid-template-columns:none!important;
+  gap:clamp(1.15rem,2.4vw,1.7rem);
+  align-items:stretch;
+}
+.t977-up-film-block{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(14px,2.4vw,28px);
+  align-items:center;
+}
+.t977-up-film-block .t977-up-copy{min-width:0}
+.t977-up-caption{
+  margin:0 0 .85rem;font:italic 400 clamp(.95rem,1.7vw,1.15rem)/1.4 Schola,Georgia,serif;color:#4a382c;
+}
+.t977-up .t990-add-total{margin:.15rem 0 0;text-align:center}
+@media (max-width:700px){
+  .t977-up-film-block{grid-template-columns:1fr;gap:14px}
+}
+
+/* t1010: SEO is a self-contained card — visual + scannable deliverables, no Pink’s video. */
+html body .t1006-seo{
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2.2vw,22px);
+  align-items:center;
+  margin:0;padding:clamp(1rem,2vw,1.35rem) 0 0;
+  border-top:1px solid rgba(32,50,90,.16);
+}
+.t1006-seo-copy{min-width:0}
+.t1006-seo-offer{margin:0 0 .55rem;font:italic 600 clamp(1.05rem,2vw,1.35rem)/1.3 Schola,Georgia,serif;color:#BD2333}
+.t1006-seo-list{
+  list-style:none;margin:0 0 1rem;padding:0;
+}
+.t1006-seo-list li{
+  position:relative;margin:0 0 .45rem;padding:0 0 0 1.15em;
+  font:400 clamp(.92rem,1.6vw,1.05rem)/1.4 Schola,Georgia,serif;color:#2b1c10;
+}
+.t1006-seo-list li::before{
+  content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;
+  background:#BD2333;border-radius:1px;
+}
+.t1010-seo-visual{flex:none}
+.t1010-seo-map{
+  width:132px;background:#fffdf7;border:1px solid rgba(32,50,90,.14);
+  box-shadow:0 6px 16px rgba(32,50,90,.08);padding:10px 10px 12px;text-align:center;
+}
+.t1010-seo-pin{
+  display:inline-block;width:18px;height:18px;margin:2px auto 6px;
+  background:#BD2333;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  box-shadow:0 0 0 3px rgba(189,35,51,.16);
+  position:relative;
+}
+.t1010-seo-pin::after{
+  content:"";position:absolute;inset:5px;background:#fbf6ea;border-radius:50%;
+}
+.t1010-seo-kicker{
+  margin:0 0 8px;font:400 8px/1 Schola,Georgia,serif;
+  letter-spacing:.16em;text-transform:uppercase;color:#6b1e17;
+}
+.t1010-seo-pack{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.t1010-seo-pack li{
+  display:grid;grid-template-columns:14px 1fr;grid-template-rows:5px 4px;gap:2px 6px;
+  align-items:center;padding:0;
+}
+.t1010-seo-pack li::before{content:none}
+.t1010-seo-pack i{
+  grid-row:1 / span 2;width:14px;height:14px;border-radius:50%;
+  font:700 8px/14px Schola,Georgia,serif;color:#fbf6ea;background:#8a7460;text-align:center;
+}
+.t1010-seo-pack b{display:block;height:4px;background:#e6dcc8;border-radius:2px}
+.t1010-seo-pack b:last-child{width:62%;height:3px}
+.t1010-seo-pack li.is-top i{background:#BD2333}
+.t1010-seo-pack li.is-top b:first-of-type{background:#c9a24a}
+@media (max-width:700px){
+  html body .t1006-seo{grid-template-columns:1fr;justify-items:center;text-align:left}
+  .t1006-seo-copy{width:100%}
+}
+
+/* t1010: visual pre-checkout upsell — product first, no text wall */
+.t990-up-pop[hidden]{display:none!important}
+.t990-up-pop{
+  position:fixed;inset:0;z-index:200;display:flex;
+  align-items:flex-start;justify-content:center;padding:18px;
+  overflow:auto;
+}
+.t990-up-pop-backdrop{position:absolute;inset:0;background:rgba(20,14,8,.62)}
+.t990-up-pop-card{
+  position:relative;z-index:1;width:min(28.5rem,100%);
+  margin-top:auto;margin-bottom:auto;
+  max-height:min(92vh, 46rem);overflow:auto;
+  background:#fbf6ea;color:#2b1c10;
+  border-top:2px solid #BD2333;border-bottom:2px solid #BD2333;
+  padding:clamp(1.15rem,3vw,1.7rem) clamp(1.1rem,3.4vw,1.7rem) 1.25rem;
+  box-shadow:0 18px 50px rgba(20,10,4,.35);
+  text-align:center;
+}
+.t990-up-pop-card h2{
+  margin:0 0 .85rem;font:italic 400 clamp(1.35rem,3vw,1.85rem)/1.15 Schola,Georgia,serif;
+}
+.t990-up-seo .t1010-seo-visual{display:flex;justify-content:center;margin:0 0 .7rem}
+.t990-up-offer{
+  margin:0 0 .55rem;font:italic 600 clamp(1.05rem,2vw,1.25rem)/1.3 Schola,Georgia,serif;color:#BD2333;
+}
+.t990-up-pop .t1006-seo-list{text-align:left;margin:0 auto 1rem;max-width:26em}
+.t990-up-film{margin:0 0 1.1rem;padding:0}
+.t990-up-film-video{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
+  background:#14110f;margin:0 0 .6rem;
+}
+.t990-up-film-line{
+  margin:0 0 .7rem;font:italic 400 .98rem/1.35 Schola,Georgia,serif;color:#4a382c;
+}
+.t990-up-film .t990-add-film{margin:0 auto}
+.t990-up-pop .t990-film-pop-yes,
+.t990-up-pop .t990-film-pop-no{max-width:24rem;margin-left:auto;margin-right:auto}
+
+/* t1010: “Now serving across Disneyland” reads clearly and confidently */
+html body #contact .serving-line,
+html body .serving-line{
+  font-size:clamp(1.35rem, 2.8vw, 2.1rem)!important;
+  font-weight:600!important;
+  font-variant:small-caps;
+  letter-spacing:.07em;
+  line-height:1.25;
+  margin:0 auto clamp(1rem, 2.2vw, 1.5rem);
+  max-width:22em;
+  color:var(--ink);
+}
+@media (max-width:600px){
+  html body #contact .serving-line,
+  html body .serving-line{
+    font-size:clamp(1.28rem, 6.2vw, 1.6rem)!important;
+    letter-spacing:.05em;
+  }
+}
+
+html.intro-ceremony #intro{z-index:400!important}
+
+
+/* t1012: Google Map Pack Before → After — illustrative example, not a client claim */
+html body .t1006-seo{
+  display:flex!important;flex-direction:column!important;
+  grid-template-columns:none!important;
+  align-items:stretch!important;
+  gap:clamp(12px,2vw,18px);
+  text-align:left;
+}
+.t1006-seo-copy{width:100%}
+.t990-up-seo .t1012-pack{margin:0 0 .85rem}
+
+.t1012-pack{
+  margin:0;padding:0;width:100%;
+  background:#fffdf7;border:1px solid rgba(32,50,90,.14);
+  box-shadow:0 8px 20px rgba(32,50,90,.07);
+}
+.t1012-ex{
+  margin:0;padding:8px 10px 0;
+  font:400 8px/1 Schola,Georgia,serif;letter-spacing:.16em;
+  text-transform:uppercase;color:#8a7460;text-align:center;
+}
+.t1012-search{
+  display:flex;align-items:center;gap:8px;
+  margin:8px 10px 10px;padding:7px 10px;
+  background:#fff;border:1px solid rgba(32,50,90,.16);
+  border-radius:20px;
+  font:italic 400 11px/1.2 Schola,Georgia,serif;color:#2b1c10;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.t1012-mag{
+  flex:none;width:12px;height:12px;border:1.6px solid #6b1e17;border-radius:50%;
+  position:relative;
+}
+.t1012-mag::after{
+  content:"";position:absolute;width:6px;height:1.6px;background:#6b1e17;
+  right:-5px;bottom:-1px;transform:rotate(40deg);border-radius:1px;
+}
+.t1012-pair{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch;
+  padding:0 8px 10px;
+}
+.t1012-to{
+  align-self:center;font:italic 400 1.15rem/1 Schola,Georgia,serif;color:#20325A;
+  padding:14px 0 0;
+}
+.t1012-k{
+  margin:0 0 5px;text-align:center;
+  font:400 8px/1 Schola,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#7a6a58;
+}
+.t1012-col.is-after .t1012-k{color:#20325A}
+.t1012-ui{
+  background:#f4eee0;border:1px solid rgba(32,50,90,.1);overflow:hidden;
+}
+.t1012-map{
+  position:relative;height:62px;
+  background:
+    linear-gradient(90deg, transparent 18%, rgba(180,190,170,.35) 18.5%, transparent 19.5%),
+    linear-gradient(0deg, transparent 40%, rgba(160,170,155,.3) 41%, transparent 43%),
+    linear-gradient(115deg, #d7e0d2 0%, #e4e4d6 45%, #d3ddd8 100%);
+}
+.t1012-col.is-before .t1012-map{filter:grayscale(.45) brightness(.96)}
+.t1012-ghost-pin{
+  position:absolute;left:28%;top:36%;width:9px;height:9px;
+  background:#9aa196;border-radius:50% 50% 50% 0;transform:rotate(-45deg);opacity:.55;
+}
+.t1012-ghost-pin.is-b{left:64%;top:48%;width:8px;height:8px;opacity:.4}
+.t1012-you-pin{
+  position:absolute;left:50%;top:38%;width:18px;height:18px;
+  margin:-12px 0 0 -9px;
+  background:#BD2333;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  box-shadow:0 0 0 3px rgba(189,35,51,.2);
+  font-size:0;
+}
+.t1012-you-pin::after{
+  content:"1";display:block;font:700 9px/18px Schola,Georgia,serif;color:#fbf6ea;
+  text-align:center;transform:rotate(45deg);
+}
+.t1012-buried{
+  padding:8px 8px 9px;text-align:center;background:#ece4d2;
+  border-top:1px dashed rgba(32,50,90,.16);
+}
+.t1012-buried strong{
+  display:block;font:700 11px/1.2 Schola,Georgia,serif;color:#6b1e17;letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.t1012-buried span{
+  display:block;margin-top:3px;font:italic 400 9px/1.3 Schola,Georgia,serif;color:#5a4636;
+}
+.t1012-listing{
+  padding:7px 8px 8px;background:#fff;border-top:2px solid #BD2333;text-align:left;
+}
+.t1012-badge{
+  display:inline-block;margin:0 0 3px;padding:1px 5px;
+  background:#BD2333;color:#fbf6ea;
+  font:400 7px/1.2 Schola,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;
+}
+.t1012-listing strong{
+  display:block;font:700 11px/1.25 Schola,Georgia,serif;color:#1a1a1a;
+}
+.t1012-stars{
+  display:block;margin:1px 0 5px;color:#c9a24a;font-size:9px;letter-spacing:.08em;line-height:1;
+}
+.t1012-btns{display:flex;gap:5px}
+.t1012-btns i{
+  flex:1;display:block;font:400 8px/1 Schola,Georgia,serif;font-style:normal;
+  letter-spacing:.08em;text-transform:uppercase;text-align:center;
+  padding:5px 0;border:1px solid #20325A;color:#20325A;background:#fbf6ea;
+}
+.t1012-btns i:first-child{background:#20325A;color:#fbf6ea;border-color:#20325A}
+
+@media (max-width:420px){
+  .t1012-search{font-size:10px}
+  .t1012-pair{gap:4px;padding:0 6px 8px}
+  .t1012-to{font-size:1rem}
+}
+
+.t990-up-pop .t1012-map{height:52px}
+.t990-up-pop .t1012-search{margin:6px 8px 8px;padding:6px 9px}
+.t990-up-pop .t1012-pair{padding:0 6px 8px}
+.t990-up-pop-card{scroll-margin:0}
+
+
+/* t1014: Local Rank Grid Before → After — illustrative, not a client claim */
+.t990-up-seo .t1014-grid{margin:0 0 .85rem}
+.t1014-grid{
+  margin:0;padding:0;width:100%;
+  background:#fffdf7;border:1px solid rgba(32,50,90,.14);
+  box-shadow:0 8px 20px rgba(32,50,90,.07);
+}
+.t1014-ex{
+  margin:0;padding:9px 10px 8px;
+  font:400 8px/1.4 Schola,Georgia,serif;letter-spacing:.12em;
+  text-transform:uppercase;color:#8a7460;text-align:center;
+}
+.t1014-pair{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:end;
+  padding:0 8px 10px;
+}
+.t1014-to{
+  align-self:center;padding:16px 2px 0;
+  font:italic 400 1.2rem/1 Schola,Georgia,serif;color:#20325A;
+}
+.t1014-k{
+  margin:0 0 5px;text-align:center;
+  font:400 8px/1 Schola,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#7a6a58;
+}
+.t1014-col.is-after .t1014-k{color:#1A8F40}
+.t1014-col img{
+  display:block;width:100%;height:auto;aspect-ratio:1/1;
+  background:#EDE7D8;border:1px solid rgba(32,50,90,.12);
+}
+.t1014-seo-lead{
+  margin:0 0 .7rem;
+  font:italic 400 clamp(1.02rem,1.9vw,1.2rem)/1.4 Schola,Georgia,serif;
+  color:#2b1c10;max-width:34em;
+}
+.t1014-seo-list{
+  list-style:none;margin:0 0 1rem;padding:0;text-align:left;max-width:34em;
+}
+.t1014-seo-list li{
+  position:relative;margin:0 0 .48rem;padding:0 0 0 1.15em;
+  font:400 clamp(.95rem,1.6vw,1.08rem)/1.4 Schola,Georgia,serif;color:#2b1c10;
+}
+.t1014-seo-list li::before{
+  content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;
+  background:#BD2333;border-radius:1px;
+}
+.t990-up-pop .t1014-seo-lead,
+.t990-up-pop .t1014-seo-list{margin-left:auto;margin-right:auto;text-align:left}
+.t990-up-pop .t1014-seo-lead{text-align:center;margin-bottom:.75rem}
+@media (max-width:420px){
+  .t1014-pair{gap:4px;padding:0 6px 8px}
+  .t1014-to{font-size:1rem;padding-top:14px}
+}
+
+/* t1021: title sits above the Before/After maps (no “illustrative example” caption) */
+.t1014-seo-title{
+  margin:0;padding:12px 12px 8px;
+  font:italic 400 clamp(1.05rem,2.2vw,1.28rem)/1.35 Schola,Georgia,serif;
+  color:#2b1c10;text-align:center;max-width:28em;margin-left:auto;margin-right:auto;
+}
+.t1014-ex{display:none}
+.t990-up-pop .t1014-seo-title{padding:0 4px 8px;max-width:22em}
+
+/* t1026: Worth the Journey outcome-led copy + clean showcase (no Befores) */
+.pkg-lead{
+  margin:.65rem auto .35rem;max-width:30ch;
+  font:italic 400 clamp(1.15rem,2.4vw,1.4rem)/1.3 Schola,Georgia,serif;
+  color:#2b2118;
+}
+.bb-lookbook .bb-showcase-van{margin:0 0 1.55rem}
+.bb-lookbook .bb-showcase-van img{
+  display:block;width:100%;height:auto;background:#f4ecdc;
+}
+.bb-lookbook .bb-showcase-van figcaption,
+.bb-lookbook .bb-showcase-crew figcaption{
+  margin:.65rem 0 0;text-align:center;
+  font:italic 400 1.05rem/1.4 Schola,Georgia,serif;color:#5a4636;letter-spacing:.02em;
+}
+.bb-lookbook .bb-showcase-crew{margin:0}
+.bb-lookbook .bb-crew-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,18px);
+}
+.bb-lookbook .bb-crew-grid img{
+  display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;
+  padding:8%;background:#ece3cf;box-shadow:inset 0 0 0 1px rgba(32,50,90,.1);
+}
+.inc-labels.inc-punchy li{
+  padding:11px 4px;border-bottom:1px solid rgba(43,33,24,.12);
+  font:400 .96rem/1.45 Schola,Georgia,serif;color:#2b2118;text-align:left;
+}
+.inc-labels.inc-punchy li:last-child{border-bottom:none}
+
+/* t1034: Punchy SEO headline with inline Google-style "near me" search pill */
+.t1014-seo-title{
+  font:700 clamp(1.18rem,2.7vw,1.42rem)/1.35 Schola,Georgia,serif!important;
+  color:#18120c!important;letter-spacing:-.01em!important;
+  max-width:28ch;margin:0 auto .95rem!important;text-align:center;
+}
+.t1034-search-pill{
+  display:inline-flex;align-items:center;gap:6px;vertical-align:baseline;
+  padding:2px 12px 3px 9px;margin:2px 0 0 2px;
+  background:#fff;color:#18120c;
+  border:1.5px solid rgba(24,18,12,.22);border-radius:999px;
+  box-shadow:0 2px 8px rgba(24,18,12,.12),inset 0 1px 0 rgba(255,255,255,.9);
+  font:600 .88em/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  letter-spacing:0;white-space:nowrap;
+}
+.t1034-search-pill svg{color:#BD2333;flex:none;transform:translateY(1px)}
+
+/* t1035: High-contrast dark ink header band so the "near me" pill pops off the card */
+.t1014-seo-title{
+  background:#18120c!important;color:#faf4e6!important;
+  padding:16px 18px 18px!important;margin:-14px -14px 16px!important;
+  max-width:none!important;border-radius:4px 4px 0 0;
+  font:700 clamp(1.16rem,2.7vw,1.38rem)/1.4 Schola,Georgia,serif!important;
+  box-shadow:0 4px 14px rgba(24,18,12,.14);
+}
+.t1034-search-pill{
+  background:#ffffff!important;color:#18120c!important;
+  border:none!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.35)!important;
+  padding:3px 13px 4px 10px!important;
+}
+
+/* t1036: Cycling trade word inside the "near me" search pill */
+.t1036-trade{
+  color:#BD2333;font-weight:700;display:inline-block;
+  transition:opacity .22s ease,transform .22s ease;
+}
+.t1036-trade.is-swap{opacity:0;transform:translateY(-3px)}

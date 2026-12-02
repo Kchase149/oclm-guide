@@ -1,0 +1,431 @@
+/* 3D guidebook intro (js/intro.js). Hidden unless the inline gate adds .intro-on to <html>.
+   t980: #intro is a normal first viewport section; it scrolls away to grass. */
+#intro{display:none}
+/* t980: the book is a normal first viewport section in document flow. It scrolls
+   away to grass. Never a fixed overlay (except the brief Reserve ceremony). */
+.intro-on #intro,html.intro-ceremony #intro{
+  display:block;position:relative;z-index:50;
+  height:100vh;height:100svh;height:100dvh;height:var(--oclm-vh,100dvh);
+  min-height:var(--oclm-vh,100svh);max-height:var(--oclm-vh,100dvh);
+  margin:0;pointer-events:auto;overflow:visible;touch-action:pan-y;background:#000}
+/* t986: overflow lives on the inner stage so a full-viewport #intro cannot
+   trap iOS Chrome touch-scroll of the page before Press play. */
+#intro .intro-stage{pointer-events:auto;touch-action:pan-y}
+#intro .intro-stage.is-cover-closed{cursor:pointer}
+#intro .intro-stage{position:relative;top:0;height:100%;width:100%;overflow:hidden;touch-action:pan-y;
+  background:radial-gradient(120% 95% at 46% 42%,#3d2b1c 0%,#24180f 42%,#110b07 78%,#080504 100%)}
+/* Static poster of the closed book, rendered from the real WebGL first frame at common viewports.
+   It is pixel-identical to the canvas at those sizes; once WebGL is ready the poster fades out over 300ms
+   while the canvas sits at opacity 1 underneath. Served per breakpoint (and 2x via image-set). */
+#intro .intro-stage::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  transition:opacity .3s cubic-bezier(.65,0,.35,1);
+  background-position:50% 50%;background-size:cover;background-repeat:no-repeat;
+  background-image:url(../assets/intro-poster-1100x900.webp?v=t840);
+  background-image:image-set(url(../assets/intro-poster-1100x900.webp?v=t840) 1x,url(../assets/intro-poster-1100x900@2x.webp?v=t840) 2x)}
+@media (max-aspect-ratio:4/5){#intro .intro-stage::before{
+  background-image:url(../assets/intro-poster-390x844.webp?v=t840);
+  background-image:image-set(url(../assets/intro-poster-390x844.webp?v=t840) 1x,url(../assets/intro-poster-390x844@2x.webp?v=t840) 2x)}}
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio:7/5){#intro .intro-stage::before{
+  background-image:url(../assets/intro-poster-1100x900.webp?v=t840);
+  background-image:image-set(url(../assets/intro-poster-1100x900.webp?v=t840) 1x,url(../assets/intro-poster-1100x900@2x.webp?v=t840) 2x)}}
+@media (min-aspect-ratio:7/5) and (max-aspect-ratio:17/10){#intro .intro-stage::before{
+  background-image:url(../assets/intro-poster-1440x900.webp?v=t840);
+  background-image:image-set(url(../assets/intro-poster-1440x900.webp?v=t840) 1x,url(../assets/intro-poster-1440x900@2x.webp?v=t840) 2x)}}
+@media (min-aspect-ratio:17/10){#intro .intro-stage::before{
+  background-image:url(../assets/intro-poster-1920x1080.webp?v=t840);
+  background-image:image-set(url(../assets/intro-poster-1920x1080.webp?v=t840) 1x,url(../assets/intro-poster-1920x1080@2x.webp?v=t840) 2x)}}
+#intro .intro-stage.gl-ready::before{opacity:0}
+
+/* t1038: a real <img>/<picture> of the closed red book, in the document from
+   first paint (does not depend on CSS image-set). A CSS-only silhouette sits
+   behind it so a failed or slow poster image never leaves a blank brown stage.
+   Both stay up until .intro-cover-live confirms a painted WebGL frame. */
+#intro .intro-cover-fallback{
+  position:absolute;left:50%;top:48%;z-index:1;pointer-events:none;
+  width:min(68vw,340px);aspect-ratio:1/1.55;transform:translate(-50%,-50%);
+  background:linear-gradient(160deg,#c93140 0%,#a11c29 55%,#7d1520 100%);
+  border-radius:2px 5px 5px 2px;
+  box-shadow:0 22px 54px -16px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,220,180,.08);
+}
+#intro .intro-cover-fallback::after{
+  content:"GUIDE";position:absolute;left:0;right:0;top:16%;
+  text-align:center;color:#1a1714;
+  font:700 clamp(18px,7vw,36px)/1 Schola,Georgia,serif;letter-spacing:.1em;
+}
+#intro .intro-cover-poster-wrap{
+  position:absolute;inset:0;z-index:2;pointer-events:none;display:block;margin:0;
+}
+#intro .intro-cover-poster{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  object-fit:cover;object-position:50% 50%;pointer-events:none;
+  transition:opacity .3s cubic-bezier(.65,0,.35,1);
+}
+#intro .intro-stage:has(.intro-cover-poster)::before{opacity:0;background-image:none}
+#intro .intro-stage.gl-ready.intro-cover-live .intro-cover-poster,
+#intro .intro-stage.gl-ready.intro-cover-live .intro-cover-poster-wrap,
+#intro .intro-stage.gl-ready.intro-cover-live .intro-cover-fallback,
+#intro .intro-stage.gl-ready.intro-cover-live::before{
+  opacity:0;visibility:hidden
+}
+
+#intro canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;opacity:0}
+/* Subtle load settle: small scale + translate on the whole stage (poster and canvas move together,
+   so the handoff stays locked). Ease-out, no rotation or bounce. Disabled for reduced motion and QA capture. */
+@keyframes intro-settle{from{transform:scale(1.025) translateY(6px)}to{transform:scale(1) translateY(0)}}
+.intro-on #intro .intro-stage.intro-settle{transform-origin:50% 48%;
+  animation:intro-settle 1.8s cubic-bezier(.33,0,.2,1) both}
+#intro .intro-stage.intro-no-settle{animation:none}
+/* parallax light layers (moved by JS at different rates from the book) */
+#intro .intro-light{position:absolute;left:-20%;top:-15%;width:140%;height:130%;pointer-events:none;z-index:0;will-change:transform;
+  background:radial-gradient(38% 34% at 42% 46%,rgba(255,196,120,.16) 0%,rgba(255,170,90,.06) 45%,rgba(0,0,0,0) 72%)}
+#intro .intro-shaft{position:absolute;left:-30%;top:-40%;width:90%;height:170%;pointer-events:none;z-index:0;will-change:transform;
+  mix-blend-mode:screen;transform-origin:30% 0;
+  background:linear-gradient(90deg,rgba(255,220,170,0) 0%,rgba(255,220,170,.055) 35%,rgba(255,226,180,.09) 50%,rgba(255,220,170,.05) 65%,rgba(255,220,170,0) 100%)}
+#intro .intro-vignette{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 75% 70% at 50% 46%,rgba(0,0,0,0) 50%,rgba(5,3,2,.6) 100%)}
+#intro .intro-hint{position:absolute;left:0;right:0;bottom:max(5.5vh,40px);z-index:3;margin:0;text-align:center;pointer-events:none;opacity:0;
+  font:italic 400 clamp(17px,2.1vw,21px)/1.2 Schola,Georgia,serif;letter-spacing:.04em;color:#efe1c4;-webkit-text-stroke:0;
+  text-shadow:0 1px 10px rgba(0,0,0,.6)}
+/* t767: fade the hint in from first paint (0.6–1.4s, same curve as the WebGL clock) so LCP
+   does not wait for three.js. JS still fades it out as the book starts to open. */
+.intro-on #intro .intro-hint{animation:intro-hint-in .8s ease .6s forwards}
+#intro .intro-hint.is-leaving{animation:none}
+@keyframes intro-hint-in{to{opacity:1}}
+#intro .intro-hint span{display:inline-block;animation:intro-bob 2.4s ease-in-out infinite}
+#intro .intro-hint span::after{content:"";display:block;width:9px;height:9px;margin:10px auto 0;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.8}
+@keyframes intro-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+#intro .intro-skip{position:absolute;top:max(20px,env(safe-area-inset-top,0px));right:max(22px,env(safe-area-inset-right,0px));bottom:auto;z-index:6;pointer-events:auto;
+  background:none;border:0;padding:13px 24px;margin:0;font:italic 17px/1 Schola,Georgia,serif;letter-spacing:.05em;
+  color:rgba(240,226,200,.6);cursor:pointer;-webkit-text-stroke:0;text-shadow:none}
+#intro .intro-skip:hover,#intro .intro-skip:focus-visible{color:rgba(252,243,224,.95)}
+#intro .intro-skip:focus-visible{outline:2px solid rgba(252,243,224,.8);outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  .intro-on #intro .intro-hint{opacity:1;animation:none}
+  #intro .intro-hint span{animation:none}
+  .intro-on #intro .intro-stage.intro-settle{animation:none}
+}
+/* t837: storybook staging: warmer candle-lit vignette and a golden bloom that breathes out as the cover opens */
+#intro .intro-vignette{background:radial-gradient(ellipse 72% 68% at 50% 48%,rgba(0,0,0,0) 46%,rgba(24,10,3,.55) 82%,rgba(8,3,1,.82) 100%)}
+#intro .intro-openglow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;will-change:opacity;
+  background:radial-gradient(34% 40% at 50% 50%,rgba(255,206,130,.30) 0%,rgba(255,176,90,.12) 45%,rgba(255,150,60,0) 75%)}
+@media (prefers-reduced-motion:reduce){#intro .intro-openglow{display:none}}
+/* t989: keep html/body freely scrollable only while the closed book is
+   waiting for a swipe. Once the book is opening / Press play is up /
+   the 8s hold is running (intro-pin), do not force overflow:visible or
+   position:static — those rules were letting the lawn scroll in under
+   the SpaceX poster and fighting the hold lock on mobile Chrome. */
+html.intro-on:not(.intro-hold):not(.intro-ceremony):not(.intro-pin):not(.intro-await),
+html.intro-on:not(.intro-hold):not(.intro-ceremony):not(.intro-pin):not(.intro-await) body{
+  overflow:visible!important;overscroll-behavior:auto;touch-action:pan-y;
+  position:static}
+html.intro-ceremony #intro{position:fixed;inset:0;width:100%;height:100%;height:100dvh;margin:0!important;z-index:80}
+html.intro-ceremony #intro .intro-stage{position:absolute;inset:0;height:100%;width:100%}
+#intro .intro-stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#intro .intro-hint .ih-touch{display:none}
+.intro-touch #intro .intro-hint .ih-fine{display:none}
+.intro-touch #intro .intro-hint .ih-touch{display:inline-block}
+/* t848: phones: no screen-blended light shaft composited under the WebGL canvas every frame */
+.intro-touch #intro .intro-shaft{display:none}
+.intro-touch #intro .intro-light{will-change:auto}
+
+/* t980: after Skip, the intro section is hidden; the page stays in normal flow. */
+html.intro-on.intro-handed #intro{pointer-events:none;visibility:hidden;height:0!important;margin:0!important;overflow:hidden}
+html.intro-on.intro-handed #intro .intro-stage{pointer-events:none;visibility:hidden;touch-action:auto}
+.intro-watch{display:none!important}
+/* t1049: Skip lives on the hardcover only. Hidden on the SpaceX pre-play
+   screen and while the film plays. Scroll-back to the cover shows it again. */
+#intro .intro-skip{display:none}
+html.intro-on:not(.intro-handed):not(.intro-hold):not(.intro-vsl):not(.intro-await):not(.intro-page-ready) #intro .intro-skip{display:block;
+  top:max(20px,env(safe-area-inset-top,0px));right:max(22px,env(safe-area-inset-right,0px));bottom:auto;
+  background:rgba(20,12,8,.55);border:1px solid rgba(240,226,200,.45);border-radius:999px;padding:13px 24px;
+  font:italic 18px/1 Schola,Georgia,serif;letter-spacing:.05em;color:rgba(252,243,224,.95);
+  animation:intro-skip-in .5s ease .8s both;z-index:22}
+@keyframes intro-skip-in{from{opacity:0}to{opacity:1}}
+
+/* t875: no instructional hint copy or chevrons on the book */
+#intro .intro-hint{display:none!important;animation:none!important}
+
+/* t980: Press play is centered ON the open SpaceX page, not a pill under the book.
+   Shown only after the cover has opened onto the poster / first frame. */
+#intro .intro-play{display:none;position:absolute;left:50%;top:50%;right:auto;bottom:auto;
+  z-index:20;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transform:translate(-50%,-50%);flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  margin:0;padding:18px 22px;min-height:88px;min-width:132px;box-sizing:border-box;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  color:#f6ecd6;cursor:pointer}
+html.intro-on.intro-await:not(.intro-handed):not(.intro-vsl) #intro .intro-play{display:flex;
+  animation:intro-skip-in .6s ease both}
+#intro .intro-play-icon{width:72px;height:72px;flex:0 0 72px;border-radius:50%;
+  background:rgba(14,8,4,.62);border:1.5px solid rgba(240,226,200,.7);
+  box-shadow:0 10px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,248,230,.14);
+  position:relative}
+#intro .intro-play-icon::after{content:"";position:absolute;left:52%;top:50%;
+  width:0;height:0;border-style:solid;border-width:12px 0 12px 20px;
+  border-color:transparent transparent transparent #f7eedc;
+  transform:translate(-30%,-50%)}
+#intro .intro-play-label{font:italic 18px/1 Schola,Georgia,serif;letter-spacing:.12em;
+  text-transform:none;color:#fff8ea;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+#intro .intro-play:hover .intro-play-icon,
+#intro .intro-play:focus-visible .intro-play-icon{border-color:rgba(255,244,220,.95);background:rgba(20,12,8,.8)}
+#intro .intro-play:focus-visible{outline:2px solid rgba(252,243,224,.85);outline-offset:6px}
+@media (max-width:600px){
+  #intro .intro-play-icon{width:64px;height:64px;flex-basis:64px}
+  #intro .intro-play-label{font-size:16px}
+  html.intro-on:not(.intro-handed) #intro .intro-skip,
+  html.intro-on:not(.intro-handed):not(.intro-hold):not(.intro-vsl):not(.intro-await):not(.intro-page-ready) #intro .intro-skip{
+    top:max(20px,env(safe-area-inset-top,0px));
+    right:max(22px,env(safe-area-inset-right,0px));
+    bottom:auto;
+    padding:11px 20px;
+    font-size:16px;
+  }
+}
+
+
+/* t981: after Press play the SpaceX VSL fills the viewport (object-fit:cover,
+   100svh). A short scroll hold (var --intro-hold, default 8s) keeps the film
+   on screen, then the page unlocks so the visitor can scroll down to grass. */
+#intro .intro-film-bleed{display:none;position:absolute;inset:0;width:100%;height:100%;
+  background:transparent;z-index:30;pointer-events:none;overflow:hidden}
+html.intro-vsl:not(.intro-handed) #intro .intro-film-bleed{display:block;z-index:72;background:transparent}
+html.intro-vsl:not(.intro-handed) #intro .intro-film-el{z-index:70}
+html.intro-vsl:not(.intro-handed) #intro{
+  height:100vh;height:100svh;height:100dvh;height:var(--oclm-vh,100dvh);
+  min-height:var(--oclm-vh,100svh);max-height:var(--oclm-vh,100dvh)}
+html.intro-vsl:not(.intro-handed) #intro .intro-stage{height:100%;background:#000}
+html.intro-vsl:not(.intro-handed) #intro .intro-stage::before,
+html.intro-vsl:not(.intro-handed) #intro .intro-stage canvas:not(.intro-film-wash):not(.intro-wash-canvas),
+html.intro-vsl:not(.intro-handed) #intro .intro-light,
+html.intro-vsl:not(.intro-handed) #intro .intro-shaft,
+html.intro-vsl:not(.intro-handed) #intro .intro-vignette,
+html.intro-vsl:not(.intro-handed) #intro .intro-openglow{opacity:0!important;visibility:hidden}
+#intro .intro-film-el{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;background:#000;opacity:1;z-index:1;
+  pointer-events:none;margin:0;padding:0;border:0;max-width:none;max-height:none}
+/* During the hold, pin the film over the viewport so nothing (grass, book chrome)
+   can peek — even if the visitor had scrolled before pressing play. */
+html.intro-hold,html.intro-hold body{
+  overflow:hidden!important;overscroll-behavior:none;touch-action:none}
+html.intro-hold #intro .intro-film-el{
+  position:fixed;inset:0;width:100%;height:100%;height:100svh;height:100dvh;height:var(--oclm-vh,100dvh);
+  z-index:70;object-fit:cover;background:#000}
+html.intro-hold #intro .intro-film-bleed{
+  position:fixed;inset:0;width:100%;height:100%;height:100svh;height:100dvh;height:var(--oclm-vh,100dvh);
+  z-index:72;display:block;background:transparent;pointer-events:none}
+html.intro-hold #intro .intro-hold-ui{position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none}
+html.intro-vsl #intro .intro-skip,
+html.intro-on.intro-vsl #intro .intro-skip,
+html.intro-hold #intro .intro-skip,
+html.intro-on.intro-hold #intro .intro-skip{
+  display:none!important;visibility:hidden;pointer-events:none}
+#intro .intro-hold-ui{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;
+  padding:0 0 max(10px, env(safe-area-inset-bottom,0px))}
+#intro .intro-hold-bar{height:3px;width:100%;background:rgba(255,248,230,.16);overflow:hidden}
+#intro .intro-hold-bar > i{display:block;height:100%;width:0;background:rgba(246,236,214,.9);
+  transform-origin:left center}
+html.intro-hold #intro .intro-hold-bar > i{
+  animation:intro-hold-fill var(--intro-hold,8s) linear forwards}
+@keyframes intro-hold-fill{from{width:0}to{width:100%}}
+html.intro-vsl:not(.intro-hold) #intro .intro-hold-ui{opacity:0;transition:opacity .4s ease}
+@media (prefers-reduced-motion:reduce){
+  html.intro-hold #intro .intro-hold-bar > i{animation-duration:var(--intro-hold,8s)}
+}
+
+/* t983: before Press play AND during playback, the SpaceX VSL fills the
+   visible viewport edge to edge. No book frame, cover sliver, or gaps. */
+.intro-await-poster{display:none;position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;background:#000;z-index:40;pointer-events:none;
+  margin:0;padding:0;border:0;max-width:none;max-height:none}
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-await-poster,
+html.intro-on.intro-page-ready:not(.intro-handed):not(.intro-vsl) #intro .intro-await-poster{display:block}
+html.intro-on.intro-vsl:not(.intro-handed) #intro .intro-await-poster{display:none}
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-stage,
+html.intro-on.intro-page-ready:not(.intro-handed) #intro .intro-stage,
+html.intro-on.intro-vsl:not(.intro-handed) #intro .intro-stage{background:#000}
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-stage::before,
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-stage canvas:not(.intro-film-wash):not(.intro-wash-canvas),
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-light,
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-shaft,
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-vignette,
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-openglow,
+html.intro-on.intro-page-ready:not(.intro-handed) #intro .intro-stage::before,
+html.intro-on.intro-page-ready:not(.intro-handed) #intro .intro-stage canvas:not(.intro-film-wash):not(.intro-wash-canvas),
+html.intro-on.intro-vsl:not(.intro-handed) #intro .intro-stage::before,
+html.intro-on.intro-vsl:not(.intro-handed) #intro .intro-stage canvas:not(.intro-film-wash):not(.intro-wash-canvas){opacity:0!important;visibility:hidden}
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-play,
+html.intro-on.intro-page-ready:not(.intro-handed):not(.intro-vsl) #intro .intro-play{z-index:80!important}
+html.intro-on.intro-await:not(.intro-handed):not(.intro-vsl) #intro .intro-await-poster,
+html.intro-on.intro-page-ready:not(.intro-handed):not(.intro-vsl) #intro .intro-await-poster{
+  z-index:50!important;visibility:visible!important;display:block!important}
+html.intro-on.intro-await.intro-await-grow:not(.intro-handed):not(.intro-vsl) #intro .intro-await-poster,
+html.intro-on.intro-await-settled:not(.intro-handed):not(.intro-vsl) #intro .intro-await-poster,
+html.intro-on.intro-page-ready.intro-await-grow:not(.intro-handed):not(.intro-vsl) #intro .intro-await-poster{
+  opacity:1!important;visibility:visible!important;z-index:50!important;display:block!important}
+html.intro-on.intro-await.intro-await-grow:not(.intro-handed):not(.intro-vsl) #intro .intro-play,
+html.intro-on.intro-await-settled:not(.intro-handed):not(.intro-vsl) #intro .intro-play,
+html.intro-on.intro-page-ready:not(.intro-handed):not(.intro-vsl) #intro .intro-play{
+  z-index:80!important}
+/* After scroll-back to the hardcover, the 3D book canvas must be visible and
+   the closed-cover poster must be able to show if WebGL has not painted. */
+html.intro-on:not(.intro-await):not(.intro-page-ready):not(.intro-vsl):not(.intro-handed) #intro .intro-stage canvas:not(.intro-film-wash):not(.intro-wash-canvas){
+  opacity:1!important;visibility:visible!important}
+/* Pin scroll on the hardcover (as well as await / hold) so wheel cannot leak into the site. */
+html.intro-on:not(.intro-handed):not(.intro-vsl):not(.book-seen),
+html.intro-on:not(.intro-handed):not(.intro-vsl):not(.book-seen) body{
+  overflow:hidden!important;overscroll-behavior:none!important}
+
+/* t988: iOS-robust hold lock. The fullscreen film overlay takes touches and
+   swallows them; html/body cannot scroll or rubber-band. */
+html.intro-hold,html.intro-hold body{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+html.intro-hold #intro .intro-film-bleed{pointer-events:auto!important;touch-action:none!important}
+html.intro-hold #intro,html.intro-hold #intro .intro-stage{touch-action:none!important}
+
+/* t989: after the book opens, the SpaceX Press play screen (and the 8s
+   hold after Press play) is a true viewport-pinned overlay. position:fixed
+   + inset:0 fills the visual viewport even if book-open swipe momentum
+   moved scrollY, or if --oclm-vh / 100dvh is shorter than the screen
+   (Android Chrome toolbar / PiP). A sibling sizer holds the document
+   slot so release does not jump. */
+html.intro-pin #intro,
+html.intro-on.intro-await:not(.intro-handed) #intro,
+html.intro-hold #intro{
+  position:fixed!important;inset:0!important;left:0!important;top:0!important;
+  width:100%!important;width:100dvw!important;
+  height:100%!important;height:100svh!important;height:100dvh!important;
+  min-height:100%!important;min-height:100dvh!important;max-height:none!important;
+  margin:0!important;z-index:80;overflow:hidden!important;touch-action:none!important;
+  background:#000}
+html.intro-pin #intro .intro-stage,
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-stage,
+html.intro-hold #intro .intro-stage{
+  position:absolute!important;inset:0!important;height:100%!important;width:100%!important;
+  overflow:hidden!important;touch-action:none!important}
+html.intro-pin #intro .intro-await-poster,
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-await-poster{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+html.intro-pin,html.intro-pin body,
+html.intro-on.intro-await:not(.intro-handed),
+html.intro-on.intro-await:not(.intro-handed) body,
+html.intro-hold,html.intro-hold body{
+  overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+html.intro-pin #intro .intro-play,
+html.intro-pin #intro .intro-skip,
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-play,
+html.intro-on.intro-await:not(.intro-handed) #intro .intro-skip{touch-action:manipulation!important}
+#intro-pin-sizer{display:none;width:100%;height:0;margin:0;padding:0;pointer-events:none;visibility:hidden}
+html.intro-pin #intro-pin-sizer,
+html.intro-on.intro-await:not(.intro-handed) #intro-pin-sizer,
+html.intro-hold #intro-pin-sizer{
+  display:block;height:100vh;height:100svh;height:100dvh;height:var(--oclm-vh,100dvh);
+  min-height:100dvh}
+
+/* t990: the SpaceX Press play frame zooms in from the open book page
+   instead of popping on after the cover lands. Pin/lock stay in force
+   from the opening swipe so the lawn cannot peek through. */
+html.intro-on.intro-await:not(.intro-handed):not(.intro-vsl) #intro .intro-await-poster,
+html.intro-on.intro-page-ready:not(.intro-handed):not(.intro-vsl) #intro .intro-await-poster{
+  display:block;opacity:0;transform:scale(.78);transform-origin:center center;
+  transition:opacity .8s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+html.intro-on.intro-await.intro-await-grow:not(.intro-handed):not(.intro-vsl) #intro .intro-await-poster{
+  opacity:1;transform:scale(1)}
+html.intro-on.intro-await:not(.intro-await-settled):not(.intro-handed):not(.intro-vsl) #intro .intro-stage canvas:not(.intro-film-wash):not(.intro-wash-canvas),
+html.intro-on.intro-page-ready:not(.intro-await-settled):not(.intro-handed):not(.intro-vsl) #intro .intro-stage canvas:not(.intro-film-wash):not(.intro-wash-canvas){
+  opacity:1!important;visibility:visible!important;transition:opacity .8s ease}
+html.intro-on.intro-await-settled:not(.intro-handed) #intro .intro-stage canvas:not(.intro-film-wash):not(.intro-wash-canvas),
+html.intro-on.intro-await-settled:not(.intro-handed) #intro .intro-stage::before{
+  opacity:0!important;visibility:hidden}
+html.intro-on.intro-await:not(.intro-handed):not(.intro-vsl) #intro .intro-play{
+  opacity:0;transition:opacity .45s ease .55s}
+html.intro-on.intro-await.intro-await-grow:not(.intro-handed):not(.intro-vsl) #intro .intro-play{
+  opacity:1}
+@media (prefers-reduced-motion:reduce){
+  html.intro-on.intro-await:not(.intro-handed):not(.intro-vsl) #intro .intro-await-poster,
+  html.intro-on.intro-await.intro-await-grow:not(.intro-handed):not(.intro-vsl) #intro .intro-await-poster{
+    opacity:1;transform:none;transition:none}
+  html.intro-on.intro-await:not(.intro-handed):not(.intro-vsl) #intro .intro-play{opacity:1;transition:none}
+}
+
+/* t1049: on landscape desktop, contain the vertical SpaceX frame and fill
+   the left/right with a blurred, darkened ambient wash so there are no
+   hard black bars. Portrait mobile stays full-bleed cover. */
+.intro-await-wash, #intro .intro-film-wash{display:none;pointer-events:none}
+@media (min-width: 768px) and (min-aspect-ratio: 4/3) {
+  #intro .intro-film-el,
+  html.intro-hold #intro .intro-film-el,
+  html.intro-vsl:not(.intro-handed) #intro .intro-film-el,
+  html.intro-vsl:not(.intro-hold):not(.intro-handed) #intro .intro-film-el,
+  .intro-await-poster,
+  #intro .intro-await-poster,
+  html.intro-pin #intro .intro-await-poster,
+  html.intro-on.intro-await:not(.intro-handed) #intro .intro-await-poster,
+  html.intro-on.intro-page-ready:not(.intro-handed):not(.intro-vsl) #intro .intro-await-poster {
+    object-fit: contain;
+    object-position: center center;
+    background: transparent !important;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+  /* Poster wash stays up during playback too, so sides never flash black
+     if the live canvas is a frame late. Live canvas sits above it. */
+  /* Pre-play: wash stays BEHIND the crisp SpaceX poster (z 50) and Press play (z 80). */
+  html.intro-on.intro-await:not(.intro-handed):not(.intro-vsl) #intro .intro-await-wash,
+  html.intro-on.intro-page-ready:not(.intro-handed):not(.intro-vsl) #intro .intro-await-wash{
+    display:block!important;position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center;z-index:39!important;
+    filter:blur(36px) brightness(0.65) saturate(1.15);
+    transform:scale(1.15);transform-origin:center center;
+    background:#111;pointer-events:none;margin:0;padding:0;border:0;
+    opacity:1!important;visibility:visible!important;
+  }
+  /* Playback: the poster is hidden; wash sits behind the sharp film (z 70). */
+  html.intro-vsl:not(.intro-handed) #intro .intro-await-wash,
+  html.intro-hold #intro .intro-await-wash{
+    display:block!important;position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center;z-index:68!important;
+    filter:blur(36px) brightness(0.65) saturate(1.15);
+    transform:scale(1.15);transform-origin:center center;
+    background:#111;pointer-events:none;margin:0;padding:0;border:0;
+    opacity:1!important;visibility:visible!important;
+  }
+  html.intro-vsl:not(.intro-handed) #intro .intro-film-wash,
+  html.intro-hold #intro .intro-film-wash,
+  html.intro-vsl:not(.intro-hold):not(.intro-handed) #intro .intro-film-wash{
+    display:block!important;position:absolute;inset:0;width:100%;height:100%;
+    z-index:69;object-fit:cover;
+    filter:blur(36px) brightness(0.65) saturate(1.15);
+    transform:scale(1.15);transform-origin:center center;
+    background:#111;pointer-events:none;margin:0;padding:0;border:0;
+    opacity:1!important;visibility:visible!important;
+  }
+  html.intro-hold #intro .intro-film-wash,
+  html.intro-vsl.intro-hold:not(.intro-handed) #intro .intro-film-wash,
+  html.intro-hold #intro .intro-await-wash,
+  html.intro-vsl.intro-hold:not(.intro-handed) #intro .intro-await-wash{
+    position:fixed!important;inset:0;width:100%;height:100%;height:100svh;height:100dvh;
+    z-index:69;
+  }
+  html.intro-hold #intro .intro-await-wash,
+  html.intro-vsl.intro-hold:not(.intro-handed) #intro .intro-await-wash{z-index:68}
+  html.intro-vsl:not(.intro-handed) #intro .intro-film-el,
+  html.intro-hold #intro .intro-film-el,
+  html.intro-vsl:not(.intro-hold):not(.intro-handed) #intro .intro-film-el{
+    z-index:70;background:transparent!important
+  }
+  html.intro-on.intro-await:not(.intro-handed) #intro .intro-stage,
+  html.intro-on.intro-page-ready:not(.intro-handed) #intro .intro-stage,
+  html.intro-on.intro-vsl:not(.intro-handed) #intro .intro-stage,
+  html.intro-hold #intro .intro-stage{background:#111}
+}
+@media (prefers-reduced-motion:reduce) and (min-width: 768px) and (min-aspect-ratio: 4/3) {
+  html.intro-on.intro-await:not(.intro-handed) #intro .intro-await-wash,
+  html.intro-vsl:not(.intro-handed) #intro .intro-await-wash,
+  html.intro-hold #intro .intro-await-wash,
+  html.intro-vsl:not(.intro-handed) #intro .intro-film-wash,
+  html.intro-hold #intro .intro-film-wash,
+  html.intro-vsl:not(.intro-hold):not(.intro-handed) #intro .intro-film-wash{
+    filter:blur(24px) brightness(0.6) saturate(1.05);
+    transform:scale(1.08);
+  }
+}

@@ -1,0 +1,320 @@
+.selected-heading,.main-film{filter:none!important;mix-blend-mode:normal!important}
+.jq{position:relative;z-index:3;width:min(1140px,94vw);margin:45px 0 36px calc(50% - min(570px,47vw));isolation:isolate;--open:0}
+.jq-track{height:auto;position:relative}.jq-stage{position:relative;height:auto;min-height:0;overflow:visible}
+.jq-quote{position:relative;width:min(850px,92%);margin:0 auto 22px;text-align:center;z-index:5;opacity:1}
+.jq-quote p{font:italic 400 clamp(26px,3.2vw,44px)/1.2 "EB Garamond",Georgia,serif;color:#2d241c;margin:0;text-wrap:balance}
+.jq-quote p span{border-bottom:2px solid #BD2333}.jq-quote cite{display:block;margin:14px auto;font:400 15px/1.2 Georgia,serif;letter-spacing:.16em;color:#795a40;font-style:normal}
+.jq-work{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:18px;width:82%;margin:0 auto;padding:60px 0 30px;opacity:1;transform:translateY(calc((1 - var(--open))*16px))}
+.jq-tile{position:relative;margin:0;transform:rotate(-2deg)}.jq-tile:nth-child(even){transform:rotate(2deg)}
+.jq-tile .fr{background:#14110f;padding:0;box-shadow:0 12px 24px -12px #422b1f;overflow:hidden;border:5px solid #faf6ec}
+.jq-tile video{display:block;width:100%;height:auto;opacity:1!important;filter:none!important;mix-blend-mode:normal!important;object-fit:contain;background:#14110f}
+.jq-tile figcaption{font:italic 12px/1.4 Georgia,serif;text-align:center;color:#634a37;margin-top:9px}
+.jq-pile{position:absolute;inset:120px 0 0;z-index:4;pointer-events:none}
+.jq-frag{position:absolute;margin:0;padding:6px;background:#faf6ec;box-shadow:0 8px 18px -8px #35291e;width:18%;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r)) translate(calc(var(--shift)*var(--open)),0);opacity:calc(.9 - var(--open)*.65)}
+.jq-frag img{width:100%;display:block;height:auto}
+.jq-frag:nth-child(1){--x:18%;--y:55%;--shift:-65px;--r:-8deg}.jq-frag:nth-child(2){--x:37%;--y:45%;--shift:-95px;--r:5deg}.jq-frag:nth-child(3){--x:65%;--y:45%;--shift:95px;--r:-5deg}.jq-frag:nth-child(4){--x:85%;--y:65%;--shift:65px;--r:8deg}.jq-frag:nth-child(n+5){display:none}
+.selected-heading{display:flex;align-items:center;gap:14px;width:min(740px,100%);margin:30px auto 0}
+.selected-heading .pf-break{flex:1;width:auto;margin:0!important;font-size:13px}
+.selected-heading button{font:14px/1.3 Georgia,serif;color:#79382b;border:0;border-bottom:1px solid #a18569;background:none;padding:10px 2px;cursor:pointer;white-space:nowrap;min-height:44px}
+.inclusion-references{margin:25px auto 18px;border-top:1px solid #b69c7e;padding-top:18px;filter:none!important;mix-blend-mode:normal!important}
+.inclusion-references>h3{font:italic 400 24px/1.3 Georgia,serif;text-align:center;margin:0 0 10px}
+.inclusion-references>p,.reference-note{font:14px/1.5 Georgia,serif;text-align:center;color:#604c39}
+.reference-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin:20px 0}
+.reference-pair figure{margin:0;min-width:0}.reference-pair img{display:block;width:100%;height:auto;background:#fbf7ee;filter:none!important;mix-blend-mode:normal!important}
+.reference-pair video{display:block;width:100%;max-height:360px;background:#13110f;object-fit:contain;filter:none!important;mix-blend-mode:normal!important;opacity:1!important}
+.reference-pair figcaption{font:13px/1.5 Georgia,serif;text-align:center;margin:10px 0;color:#654d37;filter:none!important}
+.reference-pair a{color:#85392c;text-underline-offset:3px;font-size:14px}.source-card{background:#f9f4e9;border:1px solid #ab9277;padding:18px;box-sizing:border-box;min-height:220px;text-align:center;isolation:isolate}
+.source-card strong{font:italic 400 20px/1.3 Georgia,serif}.source-card p{font:14px/1.5 Georgia,serif}.source-card button{display:block;margin:14px auto 0;padding:10px;font:13px/1.3 Georgia,serif;background:#71372c;color:#fff9ef;border:0;cursor:pointer;min-height:44px}
+.source-card iframe{display:block;width:100%;height:390px;margin-top:12px;border:0;background:#fff;filter:none!important;mix-blend-mode:normal!important;opacity:1!important}
+.source-card .embed-status{font-size:12px}.main-film{max-width:520px;margin:38px auto;text-align:center}.main-film summary{cursor:pointer;font:italic 26px/1.3 Georgia,serif;color:#71372c;padding:14px;border-top:1px solid #b8a18a;border-bottom:1px solid #b8a18a}.main-film p{font:14px/1.5 Georgia,serif}.main-film-player{max-width:320px;margin:20px auto;background:#14110e}.main-film video{width:100%;display:block;aspect-ratio:9/16}
+.selected-heading button:focus-visible,.source-card button:focus-visible{outline:3px solid #a12837;outline-offset:4px}
+@media(max-width:760px){.jq-work{width:90%;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:35px 0 15px}.jq-pile{inset:115px 0 35%}.jq-frag{width:28%;padding:4px}.jq-quote p{font-size:28px}.reference-pair{grid-template-columns:1fr}.reference-pair video{max-height:380px}.selected-heading .pf-break{font-size:11px;letter-spacing:.06em}.selected-heading button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.jq{--open:1!important}.jq-work{transform:none}.jq-frag{transition:none}}
+/* Package text and work are genuinely separate views. Original inclusion palette stays intact. */
+.tier.ink>.package-tabs{filter:none!important;mix-blend-mode:normal!important}
+.package-tabs{width:min(860px,100%);margin:32px auto 0}
+.package-tablist{display:flex;justify-content:center;gap:0;border-bottom:1px solid #BD2333;margin:0 auto 18px}
+.package-tablist [role=tab]{flex:1;cursor:pointer;min-height:48px;padding:12px 14px;font:400 18px/1.3 Georgia,serif;color:#2d241c;background:#e6d4aa;border:1px solid #BD2333;border-bottom:0}
+.package-tablist [role=tab][aria-selected=true]{background:#BD2333;color:#f3ead4}
+.package-tablist [role=tab]:focus-visible,.package-panel:focus-visible{outline:3px solid #BD2333;outline-offset:4px}
+.package-panel[hidden]{display:none!important}.package-panel,.package-panel .inc-dd{background:transparent;color:var(--ink)}.package-panel .inc-dd{margin-top:0!important}
+.package-panel .dt-num{color:#BD2333}.package-panel .dt-grid li{background:rgba(255,255,255,.18);border-top-color:#BD2333}
+.masthead>.media-slot,.vsl-block .media-slot{filter:none!important;mix-blend-mode:normal!important;isolation:isolate}
+@media(max-width:600px){.package-tablist [role=tab]{font-size:16px;padding:12px 8px}}
+/* Approved 1800 × 1500 composition, translated directly from the two supplied mock states. */
+.card>.jq,.jq,.jq *{filter:none!important;mix-blend-mode:normal!important}
+.jq{--bloom:0;position:relative;z-index:3;isolation:isolate;width:min(1440px,98vw);margin:40px 0 0 calc(50% - min(720px,49vw));color:#302921}
+.jq-track{height:auto;position:relative}.jq-stage{position:relative;aspect-ratio:1800/1370;overflow:visible}
+/* Coordinates retain the approved 1500-high canvas; final Menu is ordinary live markup below. */
+.bloom-brand{position:absolute;left:5.3%;right:5.3%;top:2.8%;padding:0 0 1.8%;margin:0;border-bottom:1px solid #ccbea2;text-align:center;text-transform:uppercase;font:10px/1.4 system-ui,sans-serif;letter-spacing:.02em;color:#867a65}
+.jq-quote{position:absolute;left:11%;top:8.2%;width:78%;margin:0;text-align:center;z-index:6}.jq-quote p{font:italic 400 clamp(24px,2.72vw,43px)/1.24 Schola,Georgia,serif;margin:0;text-wrap:balance}.jq-quote cite{display:block;font:10px/1.3 system-ui,sans-serif;color:#867a65;font-style:normal;margin-top:2.5%;text-transform:uppercase}
+.bloom-work{position:absolute;inset:0 0 -9.49%;z-index:3;opacity:1;transition:opacity .2s ease;display:flex;align-items:center;justify-content:center;pointer-events:none}.bloom-work .site-head{pointer-events:auto;margin:0;position:relative;z-index:5}
+.bloom-story{position:absolute;width:35%;text-align:center}.bloom-story.sunglasses{left:14.89%;top:26.4%}.bloom-story.bezos{left:50.39%;top:29.1%}.bloom-story h3{font:italic 400 clamp(18px,2.05vw,30px)/1.2 Schola,Georgia,serif;margin:0}.bloom-story p{font:400 clamp(10px,1vw,15px)/1.4 Schola,Georgia,serif;color:#867a65;margin:7px 0 0}
+.bloom-cards{position:absolute;inset:0}.bloom-media{position:absolute;left:var(--cx);top:var(--cy);width:18.2%;margin:0;padding:.5556%;box-sizing:border-box;background:#fffdf7;transform:translate(-50%,-50%) rotate(var(--angle));box-shadow:0 11px 23px -9px #66543a}
+.bloom-player{position:relative;width:100%;aspect-ratio:244/434;background:#161410;overflow:hidden}.bloom-player video,.bloom-player iframe{display:block;width:100%;height:100%;object-fit:cover;opacity:1!important;border:0;background:#161410}
+.bloom-load{position:relative;display:block;border:0;padding:0;width:100%;height:100%;cursor:pointer;background:#161410;color:#fff}.bloom-load img{width:100%;height:100%;display:block;object-fit:cover}.bloom-load[hidden]{display:none!important}
+.bloom-play-icon{display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:35px;height:35px;border:1px solid #f9f5e9;border-radius:50%;background:#191713a6;color:white;font:16px/1 Georgia,serif;padding-left:2px}
+.bloom-media figcaption{display:flex;flex-direction:column;gap:6px;margin:10px -4px 5px;text-align:center}.bloom-media figcaption strong{font:400 clamp(12px,1.17vw,17px)/1.25 Schola,Georgia,serif;color:#302921;white-space:nowrap}.bloom-media figcaption span,.bloom-media figcaption a{font:400 clamp(9px,.73vw,11px)/1.35 system-ui,sans-serif;color:#867a65;text-decoration:none}.bloom-media a:hover{text-decoration:underline}
+.bloom-credit{position:absolute;left:20%;top:87.2%;width:60%;text-align:center;font:italic clamp(10px,.89vw,13px)/1.4 Schola,Georgia,serif;color:#867a65;margin:0}.bloom-embed-note{position:absolute;top:90%;left:20%;width:60%;text-align:center;font:10px/1.4 Georgia,serif;color:#73553a;margin:0}
+.jq-pile{position:absolute;inset:0 0 -9.49%;z-index:4;pointer-events:none;clip-path:inset(21% -600px 0)}
+.bloom-print{position:absolute;left:calc(var(--x0) + var(--xd)*var(--bloom));top:calc(var(--y0) + var(--yd)*var(--bloom));width:calc(var(--w0) + var(--wd)*var(--bloom));height:calc(var(--h0) + var(--hd)*var(--bloom));transform:translate(-50%,-50%) rotate(calc(var(--r0) + var(--rd)*var(--bloom)));box-sizing:border-box;padding:.5556% .5556% 1.8%;margin:0;background:#fcf8ed;box-shadow:0 12px 23px -11px #493b28}
+.bloom-print img{display:block;width:100%;height:100%;object-fit:cover}.print-7,.print-8{opacity:var(--bloom)}
+.bloom-open{position:absolute;left:50%;top:87.8%;transform:translateX(-50%);z-index:7;border:0;background:none;color:#867a65;cursor:pointer;font:italic clamp(14px,1.22vw,18px)/1.5 Schola,Georgia,serif;padding:10px}.bloom-open span{display:block;color:#a04c38;font-size:26px;font-style:normal;line-height:1.8}
+.jq.has-bloom-js:not(.is-open) .bloom-work{visibility:hidden;opacity:0;pointer-events:none}.jq.is-open .bloom-open{display:none}.jq.is-open .jq-pile{z-index:1}
+.jq+.tier{margin-top:24px!important;position:relative;z-index:4}
+.bloom-load:focus-visible,.bloom-open:focus-visible,.bloom-media a:focus-visible{outline:3px solid #a04c38;outline-offset:4px}
+.jq:not(.has-bloom-js) .jq-pile,.jq:not(.has-bloom-js) .bloom-open{display:none}
+@media(max-width:760px){
+ .jq{width:94vw;margin-left:calc(50% - 47vw)}.jq-stage{aspect-ratio:auto;padding:20px 8px 0;min-height:0}.bloom-brand{position:relative;top:auto;left:auto;right:auto;margin-bottom:24px;padding-bottom:15px}
+ .jq-quote{position:relative;left:auto;top:auto;width:100%;margin:0 auto 24px}.jq-quote p{font-size:clamp(22px,5.3vw,32px)}.jq-quote p br{display:none}.jq-quote cite{margin-top:15px}
+ .bloom-work{position:relative;inset:auto;display:flex;align-items:center;justify-content:center;padding:12px 8px 28px;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+ .bloom-cards{display:contents}.bloom-media{position:relative;left:auto;top:auto;width:100%;padding:7px;transform:rotate(var(--angle));margin:0;box-shadow:0 7px 17px -9px #66543a}
+ .bloom-media figcaption{margin:10px 0 4px}.bloom-media figcaption strong{font-size:13px;white-space:normal}.bloom-media figcaption a,.bloom-media figcaption span{font-size:10px}.bloom-credit{position:relative;left:auto;top:auto;width:100%;grid-column:span 2;order:6;font-size:11px;margin:12px auto}.bloom-embed-note{position:relative;left:auto;top:auto;width:100%;grid-column:span 2;order:7}.jq-pile,.bloom-open{display:none}.jq+.tier{margin-top:24px!important}
+}
+@media(prefers-reduced-motion:reduce){.jq-pile,.bloom-open{display:none}.bloom-work{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transition:none}.bloom-print{transition:none}}
+/* Match the approved brand/quote baseline while keeping their readable area photo-free. */
+@media(min-width:761px){.bloom-brand{top:3.8%;padding-bottom:1.1%;font-size:clamp(10px,.98vw,14px)}.jq-quote{top:10.95%}}
+/* The approved edge prints sit outside the quote horizontally; retain their complete top frames. */
+.jq-pile{clip-path:inset(0 -600px 0)}
+
+
+/* ---- Menu bloom v2: title in flow, six Polaroids below it (3 left / 3 right), no center stack, no tall vacant stage. ---- */
+.jq{width:min(1440px,98vw);margin:28px 0 0 calc(50% - min(720px,49vw));--bloom:0}
+.jq-track{height:auto;position:relative;display:flex;flex-direction:column;align-items:center}
+.bloom-brand{position:relative;left:auto;right:auto;top:auto;width:min(850px,92%);margin:0 auto 14px;padding:0 0 12px;border-bottom:1px solid #ccbea2}
+.jq-quote{position:relative;left:auto;top:auto;width:min(850px,92%);margin:0 auto 18px;text-align:center;z-index:6}
+.jq-quote cite{margin-top:12px}
+.jq .site-head{position:relative;z-index:5;margin:0 auto 6px;width:min(850px,92%)}
+
+/* Polaroid band sits directly under the title. Short enough that packages follow without a jump. */
+.jq-stage{position:relative;aspect-ratio:auto;width:100%;height:min(390px,52vw);min-height:260px;margin:0 auto 0;overflow:visible}
+.jq-pile{position:absolute;inset:0;z-index:4;pointer-events:none;clip-path:none}
+.bloom-print{position:absolute;left:calc(var(--x0) + var(--xd)*var(--bloom));top:calc(var(--y0) + var(--yd)*var(--bloom));width:calc(var(--w0) + var(--wd)*var(--bloom));height:calc(var(--h0) + var(--hd)*var(--bloom));transform:translate(-50%,-50%) rotate(calc(var(--r0) + var(--rd)*var(--bloom)));box-sizing:border-box;padding:.5556% .5556% 1.8%;margin:0;background:#fcf8ed;box-shadow:0 12px 23px -11px #493b28;opacity:1}
+.bloom-print img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Closed: clustered on each side. Open: they butterfly farther out. Center ~34–66% stays clear the whole time. */
+.print-l1{--x0:24%;--xd:-9%;--y0:38%;--yd:-10%;--w0:15%;--wd:2%;--h0:46%;--hd:8%;--r0:-8deg;--rd:2deg}
+.print-l2{--x0:29%;--xd:-6%;--y0:56%;--yd:-2%;--w0:14%;--wd:2%;--h0:44%;--hd:6%;--r0:6deg;--rd:2deg}
+.print-l3{--x0:22%;--xd:-8%;--y0:74%;--yd:4%;--w0:15%;--wd:2%;--h0:48%;--hd:6%;--r0:-3deg;--rd:-2deg}
+.print-r1{--x0:76%;--xd:9%;--y0:36%;--yd:-10%;--w0:15%;--wd:2%;--h0:46%;--hd:8%;--r0:8deg;--rd:-2deg}
+.print-r2{--x0:71%;--xd:6%;--y0:56%;--yd:-2%;--w0:14%;--wd:2%;--h0:44%;--hd:6%;--r0:-6deg;--rd:-2deg}
+.print-r3{--x0:78%;--xd:8%;--y0:74%;--yd:4%;--w0:15%;--wd:2%;--h0:48%;--hd:6%;--r0:3deg;--rd:2deg}
+
+.bloom-open{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;border:0;background:none;color:#867a65;cursor:pointer;font:italic clamp(14px,1.22vw,18px)/1.5 Schola,Georgia,serif;padding:10px}
+.jq.has-bloom-js:not(.is-open) .bloom-work{visibility:visible;opacity:1} /* title is no longer in bloom-work */
+.jq.is-open .bloom-open{display:none}
+.jq.is-open .jq-pile{z-index:4}
+.jq+.tier{margin-top:8px!important;position:relative;z-index:4}
+
+/* Mobile and reduced motion: still show the 3-and-3 band, already open, below the title. Do not hide the pile. */
+@media(max-width:760px){
+  .jq{width:94vw;margin-left:calc(50% - 47vw)}
+  .jq-stage{height:min(300px,70vw);min-height:220px;aspect-ratio:auto;padding:0}
+  .bloom-brand{position:relative;top:auto;left:auto;right:auto;margin:0 auto 14px;padding-bottom:12px}
+  .jq-quote{position:relative;left:auto;top:auto;width:min(850px,92%);margin:0 auto 16px}
+  .jq-quote p{font-size:clamp(22px,5.3vw,32px)}
+  .jq-quote p br{display:none}
+  .jq-pile,.bloom-print{display:block}
+  .bloom-open{display:none}
+  .jq+.tier{margin-top:8px!important}
+  /* Slightly tighter side clusters on a narrow stage so they stay off the center. */
+  .print-l1{--x0:18%;--xd:0%;--y0:32%;--yd:0%;--w0:28%;--wd:0%;--h0:42%;--hd:0%;--r0:-8deg;--rd:0deg}
+  .print-l2{--x0:24%;--xd:0%;--y0:54%;--yd:0%;--w0:26%;--wd:0%;--h0:40%;--hd:0%;--r0:6deg;--rd:0deg}
+  .print-l3{--x0:16%;--xd:0%;--y0:76%;--yd:0%;--w0:28%;--wd:0%;--h0:44%;--hd:0%;--r0:-3deg;--rd:0deg}
+  .print-r1{--x0:82%;--xd:0%;--y0:30%;--yd:0%;--w0:28%;--wd:0%;--h0:42%;--hd:0%;--r0:8deg;--rd:0deg}
+  .print-r2{--x0:76%;--xd:0%;--y0:54%;--yd:0%;--w0:26%;--wd:0%;--h0:40%;--hd:0%;--r0:-6deg;--rd:0deg}
+  .print-r3{--x0:84%;--xd:0%;--y0:76%;--yd:0%;--w0:28%;--wd:0%;--h0:44%;--hd:0%;--r0:3deg;--rd:0deg}
+}
+@media(prefers-reduced-motion:reduce){
+  .jq-pile,.bloom-print{display:block}
+  .bloom-open{display:none}
+  .bloom-print{transition:none}
+}
+@media(min-width:761px){
+  .bloom-brand{top:auto;padding-bottom:12px;font-size:clamp(10px,.98vw,14px)}
+  .jq-quote{top:auto}
+}
+
+
+/* t686: Polaroid bloom stage removed. Title + latest-work film in flow. */
+.jq{width:min(920px,94vw);margin:24px auto 0;position:relative;left:auto;margin-left:auto;margin-right:auto}
+.jq-track{height:auto}
+.jq-quote,.bloom-brand,.jq .site-head{position:relative;left:auto;top:auto;width:min(850px,92%);margin-left:auto;margin-right:auto}
+
+
+/* t687: title + chevron optically centered in the card column; Polaroid band below, still 3-and-3. */
+.jq{width:100%;max-width:none;left:auto;margin:22px 0 0 0;position:relative}
+.jq-track{width:100%;display:flex;flex-direction:column;align-items:center}
+.bloom-brand,.jq-quote,.jq .site-head{position:relative;left:auto;right:auto;top:auto;width:100%;max-width:36em;margin-left:auto;margin-right:auto;text-align:center}
+.jq-stage{width:min(1440px,100vw);height:min(390px,52vw);min-height:260px;margin:0 auto;position:relative;left:50%;transform:translateX(-50%);aspect-ratio:auto;overflow:visible}
+.jq-pile,.bloom-print,.bloom-open{display:block}
+.jq.has-bloom-js:not(.is-open) .bloom-open{display:block}
+.jq.is-open .bloom-open{display:none}
+.jq+.tier{margin-top:8px!important}
+@media(max-width:760px){
+  .jq{width:100%;margin-left:0}
+  .jq-stage{width:100vw;left:50%;transform:translateX(-50%);height:min(300px,70vw)}
+}
+
+
+/* t691: VSL in the Polaroid center, title below the stage */
+.see-100x{
+  margin:0 auto 14px;
+  max-width:36em;
+  text-align:center;
+  font:400 clamp(16px,2vw,22px)/1.35 Schola,Georgia,serif;
+  color:#2d241c;
+  -webkit-text-stroke:0;
+  letter-spacing:.01em;
+}
+.jq-stage{
+  width:min(1440px,100vw);
+  height:min(560px,70vw);
+  min-height:320px;
+  margin:0 auto 8px;
+  position:relative;
+  left:50%;
+  transform:translateX(-50%);
+  overflow:visible;
+}
+.jq-vsl.media-slot{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:var(--hero-film-w);
+  height:auto;
+  aspect-ratio:9/16;
+  margin:0;
+  z-index:3;
+  pointer-events:auto;
+  background:#111;
+  border:max(3px,calc(5*var(--k,1px))) double #2d241c;
+  box-sizing:border-box;
+}
+.jq-vsl video{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background:#111;
+}
+.jq-pile{z-index:4;pointer-events:none}
+.jq .site-head{margin:8px auto 0;position:relative;z-index:5}
+.jq+.tier{margin-top:10px!important}
+@media (max-width:760px){
+  .jq-stage{width:100vw;height:min(440px,88vw);min-height:280px}
+  .jq-vsl.media-slot{width:var(--hero-film-w)}
+  .see-100x{font-size:clamp(15px,4.2vw,18px);margin-bottom:10px}
+}
+
+
+/* t694: the Orange Light & Magic line is removed; keep leftover nodes hidden */
+.bloom-brand{display:none!important}
+.menu-chevron{display:none!important}
+
+
+/* t695: room for the VSL progress bar inside the Polaroid-center film */
+.jq-vsl.media-slot{overflow:hidden}
+.jq-vsl .vsl-bar{z-index:6}
+
+/* t984: #jq entrance -- full-bleed Super Heavy engines + plume (no SPACEX
+   wordmark). Feathered dark headroom above the bells so the headline sits in
+   smoke, not on the fire. Black is only on .jq-enter; parchment shows through
+   for the philosophies line and logo carousel. Feathered into Pearl below. */
+#jq{overflow:visible;background:transparent}
+.jq-enter{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  width:100vw;max-width:100vw;left:auto;margin:0 0 0 calc(50% - 50vw);
+  padding:clamp(2.4rem,6.5vh,3.6rem) 1.25rem 0;
+  min-height:max(32rem,118vw);box-sizing:border-box;background:#050505;color:#fff;overflow:hidden;
+  scroll-margin-top:0}
+.jq-enter-sky{position:absolute;inset:0;pointer-events:none;z-index:0;background:#050505;overflow:hidden}
+.jq-enter-sky::after{content:"";position:absolute;left:0;right:0;top:0;height:8.5rem;
+  background:linear-gradient(to bottom,rgba(5,5,5,.45) 0%,rgba(5,5,5,.16) 55%,transparent 100%);pointer-events:none;z-index:1}
+.jq-enter-sky::before{content:"";position:absolute;left:0;right:0;bottom:0;height:7rem;
+  background:linear-gradient(to bottom,transparent 0%,#050505 92%);pointer-events:none;z-index:2}
+.jq-enter-hero{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 12%;
+  transform:none;filter:none}
+.jq-enter .contractor-masthead{position:relative;z-index:3;margin:0 auto;padding:0 .75rem;
+  text-align:center;width:100%}
+.jq-enter .contractor-masthead::before{background:rgba(255,210,140,.55)}
+.jq-enter .contractor-masthead p{color:rgba(255,236,210,.88)!important;letter-spacing:.16em;text-transform:uppercase;
+  font-size:clamp(.72rem,1.5vw,.92rem)}
+#jq .jq-enter .contractor-masthead h1 em,
+#jq .jq-enter .contractor-masthead h1 span{color:#fff!important;
+  text-shadow:0 0 28px rgba(255,140,40,.4),0 2px 22px rgba(0,0,0,.8)}
+#jq .jq-stage{background:transparent}
+/* t986: Pearl's film sits fully on the parchment, after the rocket's fade
+   to black — no negative-margin overlap. Even margin above and below. */
+html body #jq .jq-stage{
+  padding:clamp(1.75rem,5vw,2.75rem) 0!important;
+  margin:0!important}
+html body #jq #watch.jq-vsl-wide{margin:0 auto!important}
+/* t984: philosophies + carousel sit on the parchment page, dark ink, no black panel. */
+#jq .north-stars,
+#jq .north-stars .logo-carousel,
+#jq .logo-carousel,
+#jq .logo-carousel-heading{background:transparent}
+#jq .logo-carousel-heading{color:#392b20}
+@media (min-width:801px){
+  .jq-enter{min-height:min(92svh,58vw);margin-bottom:0}
+  .jq-enter-hero{object-position:center 6%}
+  .jq-enter-sky::after{height:9.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .jq-enter-hero{transform:none;filter:none}
+}
+
+/* t989: the t988 heroes had ~36% empty black above the engines (and a
+   7rem fade-to-black under the plume). New crops start in the smoke just
+   above the bells; tight padding + a short bottom feather into parchment. */
+.jq-enter{padding:clamp(.55rem,2.2vw,.9rem) 1.25rem 0!important;min-height:0!important;
+  aspect-ratio:1400/960;background:#050505}
+.jq-enter-hero{object-fit:cover!important;object-position:center top!important}
+.jq-enter-sky::after{height:4.25rem!important}
+.jq-enter-sky::before{height:1.65rem!important;
+  background:linear-gradient(to bottom,transparent 0%,#050505 42%,#f6eedb 100%)!important}
+@media (min-width:801px){
+  .jq-enter{aspect-ratio:2100/1420;min-height:0!important;padding-top:clamp(.7rem,1.8vw,1.15rem)!important}
+  .jq-enter-sky::after{height:5rem!important}
+  .jq-enter-sky::before{height:1.85rem!important}
+}
+
+/* t989b: headline is a compact black band ABOVE the rocket, not overlaid
+   on the bright white nozzles. Tight top pad above the rule; image is
+   in-flow under the type; keep the short parchment fade at the bottom. */
+.jq-enter{display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;padding:0!important;min-height:0!important;
+  aspect-ratio:auto!important;background:#050505}
+.jq-enter .contractor-masthead{position:relative!important;z-index:3;flex:0 0 auto;
+  width:100%!important;max-width:none!important;box-sizing:border-box;
+  margin:0 auto!important;
+  padding:28px 1.25rem 10px!important; /* 24–32px above the rule on mobile */
+  background:#050505;text-align:center}
+.jq-enter .contractor-masthead::before{margin:0 auto .7rem}
+.jq-enter-sky{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;
+  width:100%;flex:0 0 auto;height:auto;aspect-ratio:1400/960;overflow:hidden;background:#050505}
+.jq-enter-sky picture{position:absolute;inset:0;display:block;width:100%;height:100%}
+.jq-enter-hero{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center top!important}
+.jq-enter-sky::after{height:1rem!important;
+  background:linear-gradient(to bottom,#050505 0%,rgba(5,5,5,0) 100%)!important}
+.jq-enter-sky::before{height:1.65rem!important;
+  background:linear-gradient(to bottom,transparent 0%,#050505 42%,#f6eedb 100%)!important}
+@media (min-width:801px){
+  .jq-enter{aspect-ratio:auto!important;min-height:0!important;padding:0!important}
+  .jq-enter .contractor-masthead{padding:44px 1.5rem 14px!important} /* 40–48px above the rule */
+  .jq-enter-sky{aspect-ratio:2100/1420}
+  .jq-enter-sky::after{height:1.15rem!important}
+  .jq-enter-sky::before{height:1.85rem!important}
+}
+
+/* t990: kill the parchment strip between the green lawn and the black
+   #jq entrance. .grass-moment still had margin-bottom: clamp(8px,2vh,20px)
+   (later rules reset only left/right) and .jq had margin-top: 22px; the
+   two collapsed to a ~22px parchment gap. Zero both. Do not touch the
+   intro-pin lock or the t989b headline band / bottom parchment fade. */
+html body main.card > .grass-moment{margin-bottom:0!important}
+html body main.card > #jq,
+html body #jq.jq{margin-top:0!important;padding-top:0!important}
