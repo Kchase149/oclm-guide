@@ -1350,9 +1350,9 @@ async function build(THREE, paper, edgesP, canvas) {
   const camera = new THREE.PerspectiveCamera(30, 1, 0.03, 60);
 
   /* lights */
-  const hemi = new THREE.HemisphereLight(0xfff1de, 0x24160d, 0.8);
+  const hemi = new THREE.HemisphereLight(0xf3f1ee, 0x161618, 0.72);
   scene.add(hemi);
-  const key = new THREE.DirectionalLight(0xffe9cf, 2.75);
+  const key = new THREE.DirectionalLight(0xf5f3ef, 2.7);
   key.position.set(-1.6, 4.6, 2.1);
   key.target.position.set(0.3, 0, 0);
   key.castShadow = !MOBILE;
@@ -1362,16 +1362,16 @@ async function build(THREE, paper, edgesP, canvas) {
   key.shadow.bias = -0.0005;
   key.shadow.normalBias = 0.014;
   scene.add(key, key.target);
-  const rim = new THREE.DirectionalLight(0xffd2a8, 0.8);
+  const rim = new THREE.DirectionalLight(0xcfd4dc, 0.7);
   rim.position.set(2.5, 1.6, -2.8);
   scene.add(rim);
   // t837: a low warm candle light from the upper left gilds the board edges and page block
-  const candle = new THREE.PointLight(0xffb35c, 1.1, 6, 1.6);
+  const candle = new THREE.PointLight(0xf0eeea, 0, 6, 1.6);
   candle.position.set(-1.7, 0.55, -1.35);
   scene.add(candle);
   const K0 = { hemi: hemi.intensity, key: key.intensity, rim: rim.intensity, candle: candle.intensity };
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ color: 0x080402, opacity: 0.38 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ color: 0x000000, opacity: 0.42 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.001; ground.receiveShadow = true;
   ground.material.depthWrite = false;   // glow sprites may dip below the table plane without being clipped
   ground.visible = !MOBILE;
@@ -1402,7 +1402,7 @@ async function build(THREE, paper, edgesP, canvas) {
   const matCloth = clothMat(plainMap, plainBump);
   const matSpine = clothMat(spineMap, spineBump);
   /* a soft light that drifts over the closed cover (reads as moving light on matte cloth, follows the visitor's tilt) */
-  const glint = new THREE.PointLight(0xffe2a8, 0, 2.6, 2);
+  const glint = new THREE.PointLight(0xf2f0ea, 0, 2.6, 2);
   scene.add(glint);
   const matClothDark = new THREE.MeshStandardMaterial({ color: 0x5a1015, roughness: 0.9 });
 
@@ -1842,8 +1842,7 @@ async function build(THREE, paper, edgesP, canvas) {
   const shaft = stage.querySelector('.intro-shaft');
   const hint = stage.querySelector('.intro-hint');
   // t837: warm golden bloom behind the book while it opens (CSS, cheap, no hard sprite edges)
-  let openGlow = stage.querySelector('.intro-openglow');
-  if (!openGlow) { openGlow = document.createElement('div'); openGlow.className = 'intro-openglow'; openGlow.setAttribute('aria-hidden', 'true'); const cv = stage.querySelector('canvas'); stage.insertBefore(openGlow, cv); }
+  const openGlow = stage.querySelector('.intro-openglow');
   /* t962: keep the t840 first-load framing (the loading poster): almost straight
      above the book (80° desktop / 85° phone, no yaw), large and centered. The
      cover opens in place — no tilt to a 3/4 view, no dolly. */
@@ -2024,27 +2023,15 @@ async function build(THREE, paper, edgesP, canvas) {
     prt.fa.value = 0;
     prt.x.value = 9;
     prt.g.value = 0;
-    // stardust
-    starMat.uniforms.uTime.value = time + 40;
-    starMat.uniforms.uScale.value = L.vh * dpr * 0.036;
-    // t837: a faint breath of gold dust escapes the gutter only while the cover swings (never white, gone at rest)
-    const swing = coverAnim && coverAnim.open ? Math.sin(Math.PI * clamp(ce)) : 0;
-    starMat.uniforms.uOpacity.value = OFF.has('stars') ? 0 : 0.5 * swing;
-    stars.visible = swing > 0.002;
-    if (openGlow) setCss(openGlow, 'opacity', String((0.85 * swing + 0.25 * clamp(ce) * (1 - wv)).toFixed(2)));
-    // CSS layers at their own rates
-    const pc = Math.min(p, 1);
-    /* Fade the intro vignette and warm wash as the cover opens, so the grass
+    // no stardust, light shafts, or open-glow
+    starMat.uniforms.uOpacity.value = 0;
+    stars.visible = false;
+    if (openGlow) setCss(openGlow, 'opacity', '0');
+    if (lightLayer) setCss(lightLayer, 'opacity', '0');
+    if (shaft) setCss(shaft, 'opacity', '0');
+    /* Fade the intro vignette as the cover opens, so the grass
        page stays as bright as the full-bleed hero while parked at OPEN_T. */
     const coverBright = 1 - smooth(0.12, 0.92, ce);
-    if (lightLayer) {
-      setCss(lightLayer, 'transform', `translate3d(${(-ctl.tiltX * 16).toFixed(0)}px, ${(-pc * 90 - ctl.tiltY * 10).toFixed(0)}px, 0) scale(${(1 + pc * 0.35).toFixed(3)})`);
-      setCss(lightLayer, 'opacity', String((coverBright * (1 - un)).toFixed(2)));
-    }
-    if (shaft) {
-      setCss(shaft, 'transform', `translate3d(${(ctl.tiltX * 30 - pc * 70).toFixed(0)}px, ${(-pc * 220 + ctl.tiltY * 14).toFixed(0)}px, 0) rotate(${(-14 + ctl.tiltX * 2).toFixed(1)}deg)`);
-      setCss(shaft, 'opacity', String(((1 - smooth(0.45, 0.8, p)) * (1 - un)).toFixed(2)));
-    }
     if (vignette) setCss(vignette, 'opacity', String((coverBright * (1 - smooth(TL.vignetteStart, TL.vignetteEnd, t))).toFixed(2)));
     if (hint) {
       // Entrance is CSS (same 0.6–1.4s fade, independent of WebGL). Only take over to fade out on scroll.
@@ -2826,10 +2813,11 @@ async function build(THREE, paper, edgesP, canvas) {
     let last = 0;
     const tick = (t) => {
       if (!washOn) return;
+      const active = (root.classList.contains('intro-vsl') || root.classList.contains('intro-hold')) && !document.hidden;
+      if (!active) { washRaf = 0; return; }
       washRaf = requestAnimationFrame(tick);
       if (t - last < 50) return;
       last = t;
-      if (!root.classList.contains('intro-vsl') && !root.classList.contains('intro-hold')) return;
       const bf = window.__oclmBookFilm;
       if (bf && bf.readyState >= 2) {
         try { drawWashFrame(ctx, bf, washCanvas.width, washCanvas.height); } catch (e) {}
@@ -2839,7 +2827,10 @@ async function build(THREE, paper, edgesP, canvas) {
   };
   window.__oclmStopFilmWash = stopFilmWash;
   window.__oclmStartFilmWash = startFilmWash;
+  const onWashVis = () => { if (!document.hidden && washOn && !washRaf) startFilmWash(); };
+  document.addEventListener('visibilitychange', onWashVis);
   state.cleanup.push(stopFilmWash);
+  state.cleanup.push(() => document.removeEventListener('visibilitychange', onWashVis));
   const applyIntroPinStyles = () => {
     /* Always pin at scroll 0 so release cannot jump, and so a mid-open
        swipe cannot leave the lawn sitting under the overlay. */

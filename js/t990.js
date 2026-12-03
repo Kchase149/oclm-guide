@@ -254,14 +254,31 @@
   var i = 0;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) return;
-  setInterval(function () {
-    i = (i + 1) % trades.length;
-    els.forEach(function (el) { el.classList.add('is-swap'); });
-    setTimeout(function () {
-      els.forEach(function (el) {
-        el.textContent = trades[i];
-        el.classList.remove('is-swap');
-      });
-    }, 220);
-  }, 2100);
+  var timer = null, visible = false;
+  function start() {
+    if (timer || document.hidden || !visible) return;
+    timer = setInterval(function () {
+      i = (i + 1) % trades.length;
+      els.forEach(function (el) { el.classList.add('is-swap'); });
+      setTimeout(function () {
+        els.forEach(function (el) {
+          el.textContent = trades[i];
+          el.classList.remove('is-swap');
+        });
+      }, 220);
+    }, 2100);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      visible = es.some(function (e) { return e.isIntersecting; });
+      if (visible) start(); else stop();
+    }, { rootMargin: '80px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    visible = true; start();
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else start();
+  });
 })();

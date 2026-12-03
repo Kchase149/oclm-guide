@@ -7,45 +7,45 @@
   display:block;position:relative;z-index:50;
   height:100vh;height:100svh;height:100dvh;height:var(--oclm-vh,100dvh);
   min-height:var(--oclm-vh,100svh);max-height:var(--oclm-vh,100dvh);
-  margin:0;pointer-events:auto;overflow:visible;touch-action:pan-y;background:#000}
+  margin:0;pointer-events:auto;overflow:visible;touch-action:pan-y;background:#0e0e10}
 /* t986: overflow lives on the inner stage so a full-viewport #intro cannot
    trap iOS Chrome touch-scroll of the page before Press play. */
 #intro .intro-stage{pointer-events:auto;touch-action:pan-y}
 #intro .intro-stage.is-cover-closed{cursor:pointer}
 #intro .intro-stage{position:relative;top:0;height:100%;width:100%;overflow:hidden;touch-action:pan-y;
-  background:radial-gradient(120% 95% at 46% 42%,#3d2b1c 0%,#24180f 42%,#110b07 78%,#080504 100%)}
+  background:radial-gradient(90% 80% at 50% 46%,#161618 0%,#111113 45%,#0e0e10 75%,#0a0a0b 100%)}
 /* Static poster of the closed book, rendered from the real WebGL first frame at common viewports.
    It is pixel-identical to the canvas at those sizes; once WebGL is ready the poster fades out over 300ms
    while the canvas sits at opacity 1 underneath. Served per breakpoint (and 2x via image-set). */
 #intro .intro-stage::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   transition:opacity .3s cubic-bezier(.65,0,.35,1);
   background-position:50% 50%;background-size:cover;background-repeat:no-repeat;
-  background-image:url(../assets/intro-poster-1100x900.webp?v=t840);
-  background-image:image-set(url(../assets/intro-poster-1100x900.webp?v=t840) 1x,url(../assets/intro-poster-1100x900@2x.webp?v=t840) 2x)}
+  background-image:url(../assets/intro-poster-1100x900.webp?v=t1058);
+  background-image:image-set(url(../assets/intro-poster-1100x900.webp?v=t1058) 1x,url(../assets/intro-poster-1100x900@2x.webp?v=t1058) 2x)}
 @media (max-aspect-ratio:4/5){#intro .intro-stage::before{
-  background-image:url(../assets/intro-poster-390x844.webp?v=t840);
-  background-image:image-set(url(../assets/intro-poster-390x844.webp?v=t840) 1x,url(../assets/intro-poster-390x844@2x.webp?v=t840) 2x)}}
+  background-image:url(../assets/intro-poster-390x844.webp?v=t1058);
+  background-image:image-set(url(../assets/intro-poster-390x844.webp?v=t1058) 1x,url(../assets/intro-poster-390x844@2x.webp?v=t1058) 2x)}}
 @media (min-aspect-ratio:4/5) and (max-aspect-ratio:7/5){#intro .intro-stage::before{
-  background-image:url(../assets/intro-poster-1100x900.webp?v=t840);
-  background-image:image-set(url(../assets/intro-poster-1100x900.webp?v=t840) 1x,url(../assets/intro-poster-1100x900@2x.webp?v=t840) 2x)}}
+  background-image:url(../assets/intro-poster-1100x900.webp?v=t1058);
+  background-image:image-set(url(../assets/intro-poster-1100x900.webp?v=t1058) 1x,url(../assets/intro-poster-1100x900@2x.webp?v=t1058) 2x)}}
 @media (min-aspect-ratio:7/5) and (max-aspect-ratio:17/10){#intro .intro-stage::before{
-  background-image:url(../assets/intro-poster-1440x900.webp?v=t840);
-  background-image:image-set(url(../assets/intro-poster-1440x900.webp?v=t840) 1x,url(../assets/intro-poster-1440x900@2x.webp?v=t840) 2x)}}
+  background-image:url(../assets/intro-poster-1440x900.webp?v=t1058);
+  background-image:image-set(url(../assets/intro-poster-1440x900.webp?v=t1058) 1x,url(../assets/intro-poster-1440x900@2x.webp?v=t1058) 2x)}}
 @media (min-aspect-ratio:17/10){#intro .intro-stage::before{
-  background-image:url(../assets/intro-poster-1920x1080.webp?v=t840);
-  background-image:image-set(url(../assets/intro-poster-1920x1080.webp?v=t840) 1x,url(../assets/intro-poster-1920x1080@2x.webp?v=t840) 2x)}}
+  background-image:url(../assets/intro-poster-1920x1080.webp?v=t1058);
+  background-image:image-set(url(../assets/intro-poster-1920x1080.webp?v=t1058) 1x,url(../assets/intro-poster-1920x1080@2x.webp?v=t1058) 2x)}}
 #intro .intro-stage.gl-ready::before{opacity:0}
 
 /* t1038: a real <img>/<picture> of the closed red book, in the document from
    first paint (does not depend on CSS image-set). A CSS-only silhouette sits
-   behind it so a failed or slow poster image never leaves a blank brown stage.
+   behind it so a failed or slow poster image never leaves a blank stage.
    Both stay up until .intro-cover-live confirms a painted WebGL frame. */
 #intro .intro-cover-fallback{
   position:absolute;left:50%;top:48%;z-index:1;pointer-events:none;
   width:min(68vw,340px);aspect-ratio:1/1.55;transform:translate(-50%,-50%);
   background:linear-gradient(160deg,#c93140 0%,#a11c29 55%,#7d1520 100%);
   border-radius:2px 5px 5px 2px;
-  box-shadow:0 22px 54px -16px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,220,180,.08);
+  box-shadow:0 22px 54px -16px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.06);
 }
 #intro .intro-cover-fallback::after{
   content:"GUIDE";position:absolute;left:0;right:0;top:16%;
@@ -75,14 +75,10 @@
 .intro-on #intro .intro-stage.intro-settle{transform-origin:50% 48%;
   animation:intro-settle 1.8s cubic-bezier(.33,0,.2,1) both}
 #intro .intro-stage.intro-no-settle{animation:none}
-/* parallax light layers (moved by JS at different rates from the book) */
-#intro .intro-light{position:absolute;left:-20%;top:-15%;width:140%;height:130%;pointer-events:none;z-index:0;will-change:transform;
-  background:radial-gradient(38% 34% at 42% 46%,rgba(255,196,120,.16) 0%,rgba(255,170,90,.06) 45%,rgba(0,0,0,0) 72%)}
-#intro .intro-shaft{position:absolute;left:-30%;top:-40%;width:90%;height:170%;pointer-events:none;z-index:0;will-change:transform;
-  mix-blend-mode:screen;transform-origin:30% 0;
-  background:linear-gradient(90deg,rgba(255,220,170,0) 0%,rgba(255,220,170,.055) 35%,rgba(255,226,180,.09) 50%,rgba(255,220,170,.05) 65%,rgba(255,220,170,0) 100%)}
+/* Clean dark studio: no brown halo, light shafts, or open-glow */
+#intro .intro-light,#intro .intro-shaft,#intro .intro-openglow{display:none!important}
 #intro .intro-vignette{position:absolute;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse 75% 70% at 50% 46%,rgba(0,0,0,0) 50%,rgba(5,3,2,.6) 100%)}
+  background:radial-gradient(ellipse 78% 72% at 50% 46%,rgba(0,0,0,0) 52%,rgba(0,0,0,.35) 82%,rgba(0,0,0,.62) 100%)}
 #intro .intro-hint{position:absolute;left:0;right:0;bottom:max(5.5vh,40px);z-index:3;margin:0;text-align:center;pointer-events:none;opacity:0;
   font:italic 400 clamp(17px,2.1vw,21px)/1.2 Schola,Georgia,serif;letter-spacing:.04em;color:#efe1c4;-webkit-text-stroke:0;
   text-shadow:0 1px 10px rgba(0,0,0,.6)}
@@ -106,11 +102,6 @@
   #intro .intro-hint span{animation:none}
   .intro-on #intro .intro-stage.intro-settle{animation:none}
 }
-/* t837: storybook staging: warmer candle-lit vignette and a golden bloom that breathes out as the cover opens */
-#intro .intro-vignette{background:radial-gradient(ellipse 72% 68% at 50% 48%,rgba(0,0,0,0) 46%,rgba(24,10,3,.55) 82%,rgba(8,3,1,.82) 100%)}
-#intro .intro-openglow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;will-change:opacity;
-  background:radial-gradient(34% 40% at 50% 50%,rgba(255,206,130,.30) 0%,rgba(255,176,90,.12) 45%,rgba(255,150,60,0) 75%)}
-@media (prefers-reduced-motion:reduce){#intro .intro-openglow{display:none}}
 /* t989: keep html/body freely scrollable only while the closed book is
    waiting for a swipe. Once the book is opening / Press play is up /
    the 8s hold is running (intro-pin), do not force overflow:visible or
