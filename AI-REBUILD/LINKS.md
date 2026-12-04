@@ -1,0 +1,11 @@
+# LINKS
+- Live site: https://oclightandmagic.com/
+- Repo: https://github.com/Kchase149/oclm-guide (branch main) · zip: https://github.com/Kchase149/oclm-guide/archive/refs/heads/main.zip
+- Raw file base: https://raw.githubusercontent.com/Kchase149/oclm-guide/main/<path>
+- Stripe $2,000 deposit: https://buy.stripe.com/aFaeVc13Q9Gj55E00oc7u0H
+- Book a call (Cal.com): https://cal.com/data-story/oc-light-and-magic
+- Policies: https://oclightandmagic.com/terms.html · /refund.html · /privacy.html · /cookies.html · Partner: /partner.html
+- Contact: mailto:sales@oclightandmagic.com · tel:+19493938142
+- External: Google Fonts Epilogue https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,500;0,600;1,400&display=swap
+- Three.js: vendored locally at js/vendor/three.module.min.js (no CDN) — https://raw.githubusercontent.com/Kchase149/oclm-guide/main/js/vendor/three.module.min.js
+- OG image: https://oclightandmagic.com/assets/og/og-image-t767.jpg · Hosting: Vercel (vercel.json)
