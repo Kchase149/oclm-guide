@@ -91,9 +91,13 @@ html body .t977-up-film{
 /* Carousel: Pink's + Tesla, monochrome like the others */
 #jq .north-stars .logo-set .logo-pinks{width:132px!important;height:40px!important;object-fit:contain}
 #jq .north-stars .logo-set .logo-tesla{width:128px!important;height:28px!important;object-fit:contain}
+#jq .north-stars .logo-set .logo-meta{width:178px!important;height:36px!important;object-fit:contain}
+/* One more logo widened each set; keep the same px/s as the former 64s / 5-logo loop. */
+#jq .north-stars .logo-track{animation-duration:81s}
 @media (max-width:600px){
   #jq .north-stars .logo-set .logo-pinks{width:114px!important;height:34px!important}
   #jq .north-stars .logo-set .logo-tesla{width:108px!important;height:24px!important}
+  #jq .north-stars .logo-set .logo-meta{width:148px!important;height:30px!important}
 }
 
 /* t1001: slimmer lockup, marketing-films beat, blank-to-branded reveals. */

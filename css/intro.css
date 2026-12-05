@@ -125,14 +125,24 @@ html.intro-ceremony #intro .intro-stage{position:absolute;inset:0;height:100%;wi
 html.intro-on.intro-handed #intro{pointer-events:none;visibility:hidden;height:0!important;margin:0!important;overflow:hidden}
 html.intro-on.intro-handed #intro .intro-stage{pointer-events:none;visibility:hidden;touch-action:auto}
 .intro-watch{display:none!important}
-/* t1049: Skip lives on the hardcover only. Hidden on the SpaceX pre-play
-   screen and while the film plays. Scroll-back to the cover shows it again. */
+/* t1064: Skip stays on the hardcover AND the SpaceX pre-play screen.
+   Hidden only after Press play (intro-vsl / intro-hold) or after Skip
+   (intro-handed). z-index 90 sits above the pre-play poster (50) so it
+   remains visible and clickable. The entrance fade runs once on the
+   closed hardcover; intro-skip-lived prevents it from restarting when
+   the visitor scrolls between cover and pre-play. */
 #intro .intro-skip{display:none}
-html.intro-on:not(.intro-handed):not(.intro-hold):not(.intro-vsl):not(.intro-await):not(.intro-page-ready) #intro .intro-skip{display:block;
+html.intro-on:not(.intro-handed):not(.intro-hold):not(.intro-vsl) #intro .intro-skip{display:block;
   top:max(20px,env(safe-area-inset-top,0px));right:max(22px,env(safe-area-inset-right,0px));bottom:auto;
   background:rgba(20,12,8,.55);border:1px solid rgba(240,226,200,.45);border-radius:999px;padding:13px 24px;
   font:italic 18px/1 Schola,Georgia,serif;letter-spacing:.05em;color:rgba(252,243,224,.95);
-  animation:intro-skip-in .5s ease .8s both;z-index:22}
+  z-index:90;pointer-events:auto;visibility:visible;opacity:1}
+html.intro-on:not(.intro-handed):not(.intro-hold):not(.intro-vsl):not(.intro-await):not(.intro-page-ready):not(.intro-skip-lived) #intro .intro-skip{
+  animation:intro-skip-in .5s ease .8s both}
+html.intro-on.intro-await:not(.intro-handed):not(.intro-vsl) #intro .intro-skip,
+html.intro-on.intro-page-ready:not(.intro-handed):not(.intro-vsl) #intro .intro-skip,
+html.intro-skip-lived:not(.intro-handed):not(.intro-hold):not(.intro-vsl) #intro .intro-skip{
+  animation:none;opacity:1;visibility:visible;z-index:90}
 @keyframes intro-skip-in{from{opacity:0}to{opacity:1}}
 
 /* t875: no instructional hint copy or chevrons on the book */
@@ -165,7 +175,7 @@ html.intro-on.intro-await:not(.intro-handed):not(.intro-vsl) #intro .intro-play{
   #intro .intro-play-icon{width:64px;height:64px;flex-basis:64px}
   #intro .intro-play-label{font-size:16px}
   html.intro-on:not(.intro-handed) #intro .intro-skip,
-  html.intro-on:not(.intro-handed):not(.intro-hold):not(.intro-vsl):not(.intro-await):not(.intro-page-ready) #intro .intro-skip{
+  html.intro-on:not(.intro-handed):not(.intro-hold):not(.intro-vsl) #intro .intro-skip{
     top:max(20px,env(safe-area-inset-top,0px));
     right:max(22px,env(safe-area-inset-right,0px));
     bottom:auto;

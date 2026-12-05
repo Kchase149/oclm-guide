@@ -3256,8 +3256,9 @@ async function build(THREE, paper, edgesP, canvas) {
       root.style.overscrollBehavior = '';
     };
     const closeAwaitToCover = () => {
-      /* t1049: scroll/swipe back from the SpaceX pre-play screen closes the
-         book onto the hardcover and brings Skip back. Never after Press play. */
+      /* t1064: scroll/swipe back from the SpaceX pre-play screen closes the
+         book onto the hardcover. Skip stays visible on both screens until
+         Press play. Never after Press play. */
       if (closingAwait) return;
       if (state.done || (ctl && ctl.hidden)) return;
       if (root.classList.contains('intro-vsl') || root.classList.contains('intro-hold') || window.__oclmPlayTrusted) return;
@@ -3275,6 +3276,7 @@ async function build(THREE, paper, edgesP, canvas) {
       }
       if (playBtn) playBtn.setAttribute('hidden', '');
       if (skipBtn) skipBtn.removeAttribute('hidden');
+      root.classList.add('intro-skip-lived');
       try { stopFilmWash(); } catch (e) {}
       root.classList.remove('intro-await', 'intro-page-ready', 'intro-await-grow', 'intro-await-settled');
       /* Keep the intro pinned at scrollY=0 so close momentum cannot leak into the site. */
@@ -3370,13 +3372,13 @@ async function build(THREE, paper, edgesP, canvas) {
       window.__oclmIntroAwaitPlay = true;
       awaitOpenedAt = performance.now();
       try { window.scrollTo(0, 0); } catch (e) {}
-      /* t1052: stay pinned at scrollY=0 on the pre-play screen. Wheel/swipe
+      /* t1064: stay pinned at scrollY=0 on the pre-play screen. Wheel/swipe
          up still closes to the hardcover via closeAwaitToCover; wheel down
-         must not leak into the site. Skip stays on the hardcover only. */
-      root.classList.add('intro-await', 'intro-page-ready');
+         must not leak into the site. Skip stays visible on pre-play too. */
+      root.classList.add('intro-await', 'intro-page-ready', 'intro-skip-lived');
       if (!isIntroPinned() || !root.classList.contains('intro-pin')) startIntroPin();
       if (playBtn) playBtn.removeAttribute('hidden');
-      if (skipBtn) skipBtn.setAttribute('hidden', '');
+      if (skipBtn) skipBtn.removeAttribute('hidden');
       const grow = () => root.classList.add('intro-await-grow');
       try { requestAnimationFrame(() => requestAnimationFrame(grow)); } catch (e) { grow(); }
       const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3443,7 +3445,7 @@ async function build(THREE, paper, edgesP, canvas) {
       window.__oclmAutoIntro = true;
       if (playBtn) playBtn.setAttribute('hidden', '');
       root.classList.add('intro-vsl');
-      /* t984: keep Skip hidden until the 8s hold bar completes. */
+      /* t1064: hide Skip only after the visitor actually presses play. */
       if (skipBtn) skipBtn.setAttribute('hidden', '');
       showFullBleedFilm();
       startVslHold();
