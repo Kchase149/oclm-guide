@@ -715,7 +715,13 @@ html{scroll-behavior:smooth}
   padding-bottom:3px;
   display:flex;
   align-items:flex-end;
-  border-bottom:1.5px dotted rgba(36,28,20,.3);
+  /* t1081: dotted rule drawn as a repeating square-dot tile with background-repeat:space, so a whole dot
+     sits at each end and every gap (ends included) is equal at any width. */
+  border-bottom:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='2'%3E%3Crect x='1' y='0' width='2' height='2' fill='%23241c14' fill-opacity='.32'/%3E%3C/svg%3E");
+  background-repeat:space no-repeat;
+  background-position:left bottom;
+  background-size:4px 2px;
 }
 /* The visitor's own words, in iron-gall ink: clip-path "pen" reveal, then the ink dries darker */
 .inspect-ink{
@@ -1200,7 +1206,7 @@ html{scroll-behavior:smooth}
 .ledger-row{display:flex;align-items:baseline;gap:.4em;font-style:italic;font-size:max(15px,calc(25*var(--k)));line-height:1.6}
 .ledger-row span:first-child::after{content:"";flex:1}
 .ledger-row span:first-child{flex:1;display:flex;align-items:baseline;gap:.4em}
-.ledger-row span:first-child::after{border-bottom:1.5px dotted rgba(26,22,18,.55);transform:translateY(-.25em)}
+.ledger-row span:first-child::after{height:2px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='2'%3E%3Crect x='1' y='0' width='2' height='2' fill='%231a1612' fill-opacity='.55'/%3E%3C/svg%3E");background-repeat:space no-repeat;background-position:left bottom;background-size:4px 2px;transform:translateY(-.25em)}
 .ledger-row span:last-child{font-style:normal;font-variant-numeric:tabular-nums}
 .ledger-tot{border-top:1px solid var(--ink);margin-top:calc(6*var(--k))!important;padding-top:calc(4*var(--k))}
 .ledger-tot span:last-child{font-weight:700}
