@@ -68,7 +68,7 @@ function initPlayer(v, slot){
     sync(); paint();
   }
   if(b) b.addEventListener('click', function(e){ e.stopPropagation(); play(); });
-  if(tog) tog.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
+  if(tog) tog.addEventListener('click', function(e){ e.stopPropagation(); toggle(); if(tog.blur) tog.blur(); });
   slot.addEventListener('click', function(e){
     if(e.target.closest('.vsl-bar')) return;
     if(e.target.closest('.vsl-play')) return;
@@ -109,9 +109,9 @@ function initPlayer(v, slot){
   v.addEventListener('loadedmetadata', paint);
   v.addEventListener('durationchange', paint);
 
-  /* t788: fade the control bar after 3s of uninterrupted playback.
+  /* t788: fade the control bar after 0.5s of uninterrupted playback.
      Reappear on tap / hover / mouse move; stay visible while paused. */
-  var HIDE_MS=3000, hideTimer=null;
+  var HIDE_MS=500, hideTimer=null;
   function canHide(){
     if(v.paused || v.ended) return false;
     if(seek && seek._drag) return false;

@@ -25,6 +25,16 @@
     }
   }
 
+  /* t1132: the Journey scarcity pill is a button — pressing it (only it,
+     not the whole section) picks Journey and opens the red book. */
+  function pickJourneyPackage() {
+    var r = document.querySelector('input[name="package"][value^="Worth the Journey"]');
+    if (r && !r.checked) {
+      r.checked = true;
+      r.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+
   function setFilm(on) {
     if (!addon) return;
     syncing = true;
@@ -35,19 +45,86 @@
     paint();
   }
 
+  var confirm = document.getElementById('t990-add-confirm');
+  var confirmPrice = document.getElementById('t990-add-confirm-price');
+  var confirmHideTimer = null;
+  var countRaf = null;
+  var totalRaf = null;
+
+  /* t1128: count a number up/down over ~0.6s, formatted with commas. */
+  function countTo(el, from, to, prefix) {
+    if (!el) return;
+    var start = null;
+    var dur = 600;
+    function fmt(n) { return (prefix || '') + Math.round(n).toLocaleString('en-US'); }
+    if (countRaf) cancelAnimationFrame(countRaf);
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(from + (to - from) * eased);
+      if (p < 1) countRaf = requestAnimationFrame(step);
+      else countRaf = null;
+    }
+    countRaf = requestAnimationFrame(step);
+  }
+
+  function countTotal(from, to) {
+    var num = document.querySelector('#t990-stop-price .p-num');
+    if (!num) return;
+    var start = null;
+    var dur = 600;
+    if (totalRaf) cancelAnimationFrame(totalRaf);
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      num.textContent = Math.round(from + (to - from) * eased).toLocaleString('en-US');
+      if (p < 1) totalRaf = requestAnimationFrame(step);
+      else totalRaf = null;
+    }
+    totalRaf = requestAnimationFrame(step);
+  }
+
+  function showConfirm() {
+    if (!confirm) return;
+    if (confirmHideTimer) { clearTimeout(confirmHideTimer); confirmHideTimer = null; }
+    confirm.removeAttribute('hidden');
+    void confirm.offsetWidth;
+    confirm.classList.add('is-show');
+    countTo(confirmPrice, 0, 12500, '$');
+  }
+
+  function hideConfirm() {
+    if (!confirm) return;
+    confirm.classList.remove('is-show');
+    if (confirmHideTimer) clearTimeout(confirmHideTimer);
+    confirmHideTimer = setTimeout(function () {
+      confirm.setAttribute('hidden', '');
+      confirmHideTimer = null;
+    }, 260);
+  }
+
   function paint() {
     var on = filmOn();
     if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    var num = document.querySelector('#t990-stop-price .p-num');
-    if (num) num.textContent = on ? '20,000' : '7,500';
     if (sum) sum.textContent = on ? '$20,000 + $1,500/mo' : '$7,500 + $1,500/mo';
     if (priceNote) {
       if (on) {
-        priceNote.textContent = 'with Custom Film · $20,000 + $1,500/mo';
+        priceNote.textContent = 'with Custom Film';
         priceNote.removeAttribute('hidden');
       } else {
         priceNote.setAttribute('hidden', '');
       }
+    }
+    /* t1128: Stripe-style confirmation + count-ups. Total animates the
+       same way as the confirmation price (0.6s ease). */
+    if (on) {
+      countTotal(7500, 20000);
+      showConfirm();
+    } else {
+      countTotal(20000, 7500);
+      hideConfirm();
     }
   }
 
@@ -119,6 +196,19 @@
       e.preventDefault();
       e.stopPropagation();
       setFilm(!filmOn());
+    });
+  }
+  var scarcity = document.getElementById('t990-journey-scarcity');
+  if (scarcity) {
+    scarcity.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      pickJourneyPackage();
+      /* t1134: the pill opens the 3rd VSL film (star3), not Stripe.
+         Reuses the Journey tier's own Watch button, so the star-book
+         ceremony plays and then the film opens in the lightbox. */
+      var star3Btn = document.querySelector('.star-watch[data-film*="star3"]');
+      if (star3Btn) star3Btn.click();
     });
   }
   if (addon) {
@@ -281,4 +371,46 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stop(); else start();
   });
+
+  /* t1143: Tesla pill in the booking form's Industry section — picks the
+     Tesla package in the form. (It used to live at the bottom of the Stop
+     tier; the scroll-to-form step is a no-op there now.) */
+  var teslaPill = document.getElementById('t990-tesla-pill');
+  if (teslaPill) {
+    var teslaPromptShown = false;
+    teslaPill.addEventListener('click', function () {
+      var pkg = document.getElementById('pkg-tesla');
+      if (pkg) { pkg.checked = true; pkg.dispatchEvent(new Event('change', {bubbles: true})); }
+      teslaPill.classList.add('is-selected');
+      /* t1144: first press only — prompt them to Tesla once, then never again. */
+      if (!teslaPromptShown) {
+        teslaPromptShown = true;
+        var pr = document.getElementById('tesla-prompt');
+        if (pr) pr.hidden = false;
+      }
+      /* t1143n: tapping the pill only selects Tesla — it never scrolls/pulls the page anywhere. */
+    });
+    /* Keep the pill's selected look in sync if another package is picked. */
+    document.querySelectorAll('input[name="package"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (r.id !== 'pkg-tesla' && r.checked) teslaPill.classList.remove('is-selected');
+      });
+    });
+    var teslaPromptClose = document.getElementById('tesla-prompt-close');
+    if (teslaPromptClose) {
+      teslaPromptClose.addEventListener('click', function () {
+        var pr = document.getElementById('tesla-prompt');
+        if (pr) pr.hidden = true;
+      });
+    }
+    var teslaPrompt = document.getElementById('tesla-prompt');
+    if (teslaPrompt) {
+      teslaPrompt.addEventListener('click', function (e) {
+        if (e.target === teslaPrompt) teslaPrompt.hidden = true;
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !teslaPrompt.hidden) teslaPrompt.hidden = true;
+      });
+    }
+  }
 })();

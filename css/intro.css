@@ -49,8 +49,12 @@
 }
 #intro .intro-cover-fallback::after{
   content:"GUIDE";position:absolute;left:0;right:0;top:16%;
-  text-align:center;color:#1a1714;
+  text-align:center;
   font:700 clamp(18px,7vw,36px)/1 Schola,Georgia,serif;letter-spacing:.1em;
+  /* t1067: gilt lettering on the red cloth — gold foil with a pressed-in shadow. */
+  background:linear-gradient(180deg,#f6e7b8 0%,#d9bd7a 42%,#a5813a 68%,#e9d49c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));
 }
 #intro .intro-cover-poster-wrap{
   position:absolute;inset:0;z-index:2;pointer-events:none;display:block;margin:0;
@@ -107,10 +111,15 @@
    the 8s hold is running (intro-pin), do not force overflow:visible or
    position:static — those rules were letting the lawn scroll in under
    the SpaceX poster and fighting the hold lock on mobile Chrome. */
-html.intro-on:not(.intro-hold):not(.intro-ceremony):not(.intro-pin):not(.intro-await),
-html.intro-on:not(.intro-hold):not(.intro-ceremony):not(.intro-pin):not(.intro-await) body{
+html.intro-on:not(.intro-hold):not(.intro-ceremony):not(.intro-pin):not(.intro-await):not(.intro-early-lock),
+html.intro-on:not(.intro-hold):not(.intro-ceremony):not(.intro-pin):not(.intro-await):not(.intro-early-lock) body{
   overflow:visible!important;overscroll-behavior:auto;touch-action:pan-y;
   position:static}
+/* t1073: early scroll lock — on from first paint (inline gate script adds
+   the class) until intro.js takes over in startIntroPin. The t989 rule
+   above excludes this class, so its overflow:visible!important cannot
+   beat this lock. */
+html.intro-early-lock,html.intro-early-lock body{overflow:hidden!important;touch-action:none!important;overscroll-behavior:none!important}
 html.intro-ceremony #intro{position:fixed;inset:0;width:100%;height:100%;height:100dvh;margin:0!important;z-index:80}
 html.intro-ceremony #intro .intro-stage{position:absolute;inset:0;height:100%;width:100%}
 #intro .intro-stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -125,22 +134,22 @@ html.intro-ceremony #intro .intro-stage{position:absolute;inset:0;height:100%;wi
 html.intro-on.intro-handed #intro{pointer-events:none;visibility:hidden;height:0!important;margin:0!important;overflow:hidden}
 html.intro-on.intro-handed #intro .intro-stage{pointer-events:none;visibility:hidden;touch-action:auto}
 .intro-watch{display:none!important}
-/* t1064: Skip stays on the hardcover AND the SpaceX pre-play screen.
-   Hidden only after Press play (intro-vsl / intro-hold) or after Skip
-   (intro-handed). z-index 90 sits above the pre-play poster (50) so it
-   remains visible and clickable. The entrance fade runs once on the
-   closed hardcover; intro-skip-lived prevents it from restarting when
-   the visitor scrolls between cover and pre-play. */
+/* t1073: Skip is on the hardcover only. Once the visitor has scrolled in
+   (book open, pre-play screen up — intro-await / intro-page-ready) the
+   skip goes away: offering an exit after they already chose to engage
+   signals insecurity. Hidden after Press play (intro-vsl / intro-hold)
+   or after Skip (intro-handed) too. z-index 90 sits above the pre-play
+   poster (50). The entrance fade runs once on the closed hardcover;
+   intro-skip-lived prevents it from restarting when the visitor scrolls
+   between cover and pre-play. */
 #intro .intro-skip{display:none}
-html.intro-on:not(.intro-handed):not(.intro-hold):not(.intro-vsl) #intro .intro-skip{display:block;
+html.intro-on:not(.intro-handed):not(.intro-hold):not(.intro-vsl):not(.intro-await):not(.intro-page-ready) #intro .intro-skip{display:block;
   top:max(20px,env(safe-area-inset-top,0px));right:max(22px,env(safe-area-inset-right,0px));bottom:auto;
   background:rgba(20,12,8,.55);border:1px solid rgba(240,226,200,.45);border-radius:999px;padding:13px 24px;
   font:italic 18px/1 Schola,Georgia,serif;letter-spacing:.05em;color:rgba(252,243,224,.95);
   z-index:90;pointer-events:auto;visibility:visible;opacity:1}
 html.intro-on:not(.intro-handed):not(.intro-hold):not(.intro-vsl):not(.intro-await):not(.intro-page-ready):not(.intro-skip-lived) #intro .intro-skip{
   animation:intro-skip-in .5s ease .8s both}
-html.intro-on.intro-await:not(.intro-handed):not(.intro-vsl) #intro .intro-skip,
-html.intro-on.intro-page-ready:not(.intro-handed):not(.intro-vsl) #intro .intro-skip,
 html.intro-skip-lived:not(.intro-handed):not(.intro-hold):not(.intro-vsl) #intro .intro-skip{
   animation:none;opacity:1;visibility:visible;z-index:90}
 @keyframes intro-skip-in{from{opacity:0}to{opacity:1}}
@@ -268,6 +277,10 @@ html.intro-on.intro-await.intro-await-grow:not(.intro-handed):not(.intro-vsl) #i
 html.intro-on.intro-await-settled:not(.intro-handed):not(.intro-vsl) #intro .intro-play,
 html.intro-on.intro-page-ready:not(.intro-handed):not(.intro-vsl) #intro .intro-play{
   z-index:80!important}
+/* t1143g: Skip stays OFF during the SpaceX film and the hold (removed
+   2026-12-07 per user — the film plays clean, no exit button while it runs).
+   The earlier rule hiding it in intro-vsl/intro-hold governs now. Skip still
+   shows on the closed hardcover before Press play. */
 /* After scroll-back to the hardcover, the 3D book canvas must be visible and
    the closed-cover poster must be able to show if WebGL has not painted. */
 html.intro-on:not(.intro-await):not(.intro-page-ready):not(.intro-vsl):not(.intro-handed) #intro .intro-stage canvas:not(.intro-film-wash):not(.intro-wash-canvas){
@@ -294,8 +307,7 @@ html.intro-on.intro-await:not(.intro-handed) #intro,
 html.intro-hold #intro{
   position:fixed!important;inset:0!important;left:0!important;top:0!important;
   width:100%!important;width:100dvw!important;
-  height:100%!important;height:100svh!important;height:100dvh!important;
-  min-height:100%!important;min-height:100dvh!important;max-height:none!important;
+  max-height:none!important;
   margin:0!important;z-index:80;overflow:hidden!important;touch-action:none!important;
   background:#000}
 html.intro-pin #intro .intro-stage,
@@ -310,7 +322,8 @@ html.intro-pin,html.intro-pin body,
 html.intro-on.intro-await:not(.intro-handed),
 html.intro-on.intro-await:not(.intro-handed) body,
 html.intro-hold,html.intro-hold body{
-  overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+  overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important;
+  background:#000!important}
 html.intro-pin #intro .intro-play,
 html.intro-pin #intro .intro-skip,
 html.intro-on.intro-await:not(.intro-handed) #intro .intro-play,
@@ -352,6 +365,9 @@ html.intro-on.intro-await.intro-await-grow:not(.intro-handed):not(.intro-vsl) #i
    the left/right with a blurred, darkened ambient wash so there are no
    hard black bars. Portrait mobile stays full-bleed cover. */
 .intro-await-wash, #intro .intro-film-wash{display:none;pointer-events:none}
+/* t1077: film wash is desktop-only again — the phone wash made the film
+   inset with bars that looked wrong and flickered, so phones go back to
+   full-bleed cover. */
 @media (min-width: 768px) and (min-aspect-ratio: 4/3) {
   #intro .intro-film-el,
   html.intro-hold #intro .intro-film-el,

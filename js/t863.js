@@ -3,6 +3,10 @@
   var root = document.documentElement, lastFocus = null, openEl = null, scrollLockY = 0;
   function lockScroll() {
     scrollLockY = window.scrollY || window.pageYOffset || 0;
+    /* t1065c: the star book hands its position to the lightbox. While the
+       book holds the body fixed the document scroll reads 0, so inherit the
+       book's saved position instead of locking at the top. */
+    if (!scrollLockY && window.__oclmBookLockY) scrollLockY = window.__oclmBookLockY;
     var b = document.body;
     b.style.position = 'fixed';
     b.style.top = '-' + scrollLockY + 'px';
@@ -23,7 +27,29 @@
     b.style.overflow = '';
     root.style.overflow = '';
     root.classList.remove('t863-modal-open');
-    window.scrollTo(0, scrollLockY);
+    /* t1065b: force layout before restoring the scroll, so scrollTo sees the
+       document's real scrollable height (while the body was fixed the page
+       had no scrollable overflow and the offset clamps to 0). */
+    void b.offsetHeight;
+    var restoreY = scrollLockY;
+    /* t1135: html{scroll-behavior:smooth} makes this restore animate from the
+       top down to the tier. Force instant so open/close stays in place. */
+    try { window.scrollTo({ top: restoreY, behavior: 'instant' }); } catch (e) { window.scrollTo(0, restoreY); }
+    /* t1084: scroll guard — on phones the restore can land short (layout still
+       settling, URL bar shifting, scroll anchoring), so the page visibly sits
+       above the tier after the star film closes. Re-assert the position over
+       the next two frames and once more after a short delay; only fires while
+       the scroll is still off-target, and never while a new modal is open, so
+       a real user scroll right after close is never fought. */
+    var guard = function () {
+      if (openEl) return;
+      try { if (Math.abs(window.scrollY - restoreY) > 2) window.scrollTo({ top: restoreY, behavior: 'instant' }); } catch (e) {}
+    };
+    requestAnimationFrame(function () {
+      guard();
+      requestAnimationFrame(guard);
+    });
+    setTimeout(guard, 120);
   }
   document.addEventListener('touchmove', function (e) {
     if (!openEl) return;
@@ -39,9 +65,18 @@
   }
   function close(m) {
     m = m || openEl; if (!m) return;
-    m.classList.remove('is-open'); m.hidden = true; openEl = null; unlockScroll();
-    var v = m.querySelector('.film-lightbox video, video'); if (m.id === 'star-lightbox' && v) { try { v.pause(); } catch (e) {} v.removeAttribute('src'); try { v.load(); } catch (e) {} }
-    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    m.classList.remove('is-open'); openEl = null; unlockScroll();
+    /* t1073: hide the modal on the next frame, after the scroll restore has
+       applied — on mobile the restore lands a frame behind the paint, so
+       hiding first showed the page near the top and then visibly scrolled
+       it down to the tier. The guard keeps a rapid re-open from being
+       hidden by this frame's callback. */
+    requestAnimationFrame(function () {
+      if (openEl === m) return;
+      m.hidden = true;
+      var v = m.querySelector('.film-lightbox video, video'); if (m.id === 'star-lightbox' && v) { try { v.pause(); } catch (e) {} v.removeAttribute('src'); try { v.load(); } catch (e) {} }
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    });
   }
   document.addEventListener('click', function (e) {
     var c = e.target.closest && e.target.closest('.t863-modal [data-close]');
@@ -67,8 +102,8 @@
         open(lb);
         var p = lv.play(); if (p && p.catch) p.catch(function () { lv.muted = true; lv.play().catch(function () {}); });
       };
-      if (typeof window.__oclmPlayStarBook === 'function') window.__oclmPlayStarBook(n, startFilm);
-      else startFilm();
+      if (b.hasAttribute('data-no-book') || typeof window.__oclmPlayStarBook !== 'function') startFilm();
+      else window.__oclmPlayStarBook(n, startFilm, b);
     });
   }
 
@@ -131,7 +166,7 @@
   if (form && dep) {
     var depA = dep.querySelector('a');
     var syncDep = function () {
-      var t = form.querySelector('input[name="trade"]:checked'), p = form.querySelector('input[name="package"]:checked') || form.querySelector('input[name="tesla_installer"]:checked');
+      var t = form.querySelector('input[name="trade"]:checked'), p = form.querySelector('input[name="package"]:checked');
       var on = !!(t && p);
       dep.classList.toggle('is-open', on);
       dep.setAttribute('aria-hidden', on ? 'false' : 'true');
@@ -155,9 +190,9 @@
         var c = document.getElementById('contact') || form;
         c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       };
-      var n = /Journey/.test(name) ? 3 : /Detour/.test(name) ? 2 : 1;
-      if (typeof window.__oclmPlayStarBook === 'function') window.__oclmPlayStarBook(n, go);
-      else go();
+      /* t1143b: the red book opens only on the star Watch button — a tier-card
+         tap goes straight to the form, no ceremony. */
+      go();
     };
     Object.keys(map).forEach(function (id) {
       var h = document.getElementById(id); if (!h) return;
@@ -166,16 +201,21 @@
       h.setAttribute('role', 'link'); h.tabIndex = 0; h.setAttribute('title', 'Reserve ' + map[id]);
       h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(map[id]); } });
       sec.addEventListener('click', function (e) {
-        if (e.target.closest('a, button, input, label, summary, details, video, .package-tabs, .tier-media, .star-watch, .vsl-bar')) return;
+        if (e.target.closest('a, button, input, label, summary, details, video, .package-tabs, .tier-media, .star-watch, .vsl-bar, .t1006-seo')) return;
         if (window.getSelection && String(window.getSelection())) return;
         pick(map[id]);
       });
     });
+    /* t1143d: the SEO $1,500 dropdown must just open — never scroll to the
+       form. Stop its clicks reaching the tier-card handler outright, so a
+       tap on the maps, title or summary can never trigger pick(). */
+    var seo = document.getElementById('t1006-seo');
+    if (seo) seo.addEventListener('click', function (e) { e.stopPropagation(); });
     /* t867: Industry -> Tier -> Reserve progress */
     var steps = document.getElementById('t867-steps');
     var syncSteps = function () {
       if (!steps) return;
-      var t = !!form.querySelector('input[name="trade"]:checked'), p = !!(form.querySelector('input[name="package"]:checked') || form.querySelector('input[name="tesla_installer"]:checked'));
+      var t = !!form.querySelector('input[name="trade"]:checked'), p = !!form.querySelector('input[name="package"]:checked');
       var cur = !t ? 1 : (!p ? 2 : 3);
       [].forEach.call(steps.children, function (li) {
         var n = +li.getAttribute('data-s');
@@ -218,6 +258,24 @@
     syncBar();
   }
 
+  /* t1143f: the red Cal.com help bubble stays hidden until the visitor has
+     scrolled down to the tiers — it must not sit on the intro, the Tesla
+     hero, or the wheel. Shows once the first tier starts coming into view. */
+  (function () {
+    var bubble = document.querySelector('.t990-talk-float');
+    var firstTier = document.querySelector('section.tier');
+    if (!bubble || !firstTier) return;
+    var tick = 0;
+    var sync = function () {
+      tick = 0;
+      var vh = window.innerHeight || 800;
+      bubble.classList.toggle('is-on', firstTier.getBoundingClientRect().top < vh * 0.9);
+    };
+    window.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  })();
+
   /* t875: pause the north-star wheel while a finger is on it */
   var car = document.querySelector('#north-stars .logo-carousel');
   if (car) {
@@ -225,6 +283,39 @@
     var resume = function () { car.classList.remove('is-paused'); };
     car.addEventListener('pointerdown', pause);
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { car.addEventListener(ev, resume); });
+  }
+
+  /* t1065: Meta first. The marquee runs from page load, so by the time a
+     visitor scrolls down to the wheel Meta may be off screen. The first time
+     the wheel enters view, restart the loop from the frame where Meta sits
+     fully on screen, then let it keep moving. */
+  if (car && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var track = car.querySelector('.logo-track');
+    var metaSet = false;
+    var metaIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (metaSet || !e.isIntersecting) return;
+        metaSet = true;
+        metaIo.disconnect();
+        if (!track) return;
+        var set = track.querySelector('.logo-set');
+        var metaImg = set && set.querySelector('.logo-meta');
+        var metaLi = metaImg && metaImg.closest('li');
+        if (!set || !metaLi) return;
+        var W = car.clientWidth || 0, setW = set.offsetWidth || 0;
+        if (!W || !setW) return;
+        var metaRight = metaLi.offsetLeft + metaLi.offsetWidth;
+        var shift = Math.max(0, metaRight - W + 32);
+        if (shift <= 0) return;
+        var dur = parseFloat((window.getComputedStyle(track).animationDuration || '81s').replace('s', '')) || 81;
+        var frac = Math.min(0.999, shift / setW);
+        track.style.animationDelay = (-frac * dur).toFixed(2) + 's';
+        track.style.animationName = 'none';
+        void track.offsetWidth;
+        track.style.animationName = '';
+      });
+    }, { threshold: 0.25 });
+    metaIo.observe(car);
   }
 
   /* t895: luxury once-only scroll-ins (GPU transform/opacity, one stroke draw) */

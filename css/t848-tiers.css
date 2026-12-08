@@ -20,7 +20,7 @@ html body section.tier.ink > .course,html body section.tier.ink > h2,html body s
 html body section.tier.ink > .pkg-desc,html body section.tier.ink > .stars,html body section.tier.ink > .tier-scarcity,
 html body section.tier.ink > .package-tabs,html body section.tier.ink > .tier-cta{filter:none!important;mix-blend-mode:normal!important}
 
-/* course label: small caps between thin gold rules */
+
 html body section.tier.ink > .course{
   display:flex!important;align-items:center;justify-content:center;gap:14px;
   font:400 14px/1.2 Schola,Georgia,serif!important;font-style:normal!important;
@@ -32,19 +32,22 @@ html body section.tier.ink > .course::before,html body section.tier.ink > .cours
 }
 html body section.tier.ink > .course::after{background:linear-gradient(90deg,var(--t8-gold),transparent)}
 
-/* tier name */
+/* tier name — t1067: faint foil sheen + deboss lift on the Schola type. */
 html body section.tier.ink > h2{
   font-family:Schola,Georgia,serif!important;font-weight:400!important;font-style:normal!important;
   font-size:clamp(28px,4.2vw,42px)!important;line-height:1.1!important;letter-spacing:.005em!important;
-  color:var(--t8-ink)!important;margin:0 auto!important;-webkit-text-stroke:0!important
+  margin:0 auto!important;-webkit-text-stroke:0!important;
+  background:linear-gradient(180deg,#43301b 0%,#22170e 46%,#54402a 72%,#22170e 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.45))
 }
 
-/* price: the hero of the plate */
+/* price: t1067 quieter — smaller numerals, more air, "From" in small caps. */
 html body section.tier.ink > .price{
   display:flex!important;align-items:flex-start;justify-content:center;gap:2px;
-  margin:20px auto 0!important;padding:18px 0 16px;position:relative;
+  margin:26px auto 0!important;padding:22px 0 20px;position:relative;
   font-family:Schola,Georgia,serif!important;font-weight:400!important;
-  font-size:clamp(54px,9vw,88px)!important;line-height:1!important;letter-spacing:-.01em;
+  font-size:clamp(32px,4.5vw,40px)!important;line-height:1!important;letter-spacing:-.01em;
   color:var(--t8-red)!important;font-variant-numeric:lining-nums tabular-nums;-webkit-text-stroke:0!important;
   text-shadow:0 1px 0 rgba(255,255,255,.55)
 }
@@ -149,13 +152,18 @@ html body section.tier.ink > .tier-cta a{
 }
 html body section.tier.ink > .tier-cta a:hover,html body section.tier.ink > .tier-cta a:focus-visible{background:#6f121b!important}
 
-/* breathing room between plates */
-html body section.tier.ink + section.tier.ink,html body .tier-divider + section.tier.ink{margin-top:clamp(36px,6vw,72px)!important}
-html body .tier-divider{opacity:0;height:0;margin:0!important;border:0}
+/* breathing room between plates — t1067: the dividers are real hairlines now. */
+html body section.tier.ink + section.tier.ink{margin-top:clamp(56px,8vw,96px)!important}
+html body .tier-divider + section.tier.ink{margin-top:0!important}
+html body .tier-divider{
+  opacity:1;height:1px;margin:clamp(44px,6vw,76px) auto!important;border:0;
+  width:min(240px,62%);
+  background:linear-gradient(90deg,transparent,var(--t8-gold) 30%,var(--t8-gold) 70%,transparent)
+}
 
 @media (max-width:600px){
   html body section.tier.ink{width:calc(100% - 20px)}
-  html body section.tier.ink > .price{font-size:clamp(50px,15vw,64px)!important}
+  html body section.tier.ink > .price{font-size:clamp(28px,8vw,34px)!important}
   html body section.tier.ink > h2{font-size:30px!important}
   html body section.tier.ink .inc-all .inc-labels summary{font-size:16.5px!important}
   html body section.tier.ink .package-tablist button{font-size:12px!important;letter-spacing:.2em!important}

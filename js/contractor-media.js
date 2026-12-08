@@ -98,7 +98,9 @@
   if (film && 'IntersectionObserver' in window) {
     /* t897: autoplay WITH sound when scrolled into view; pause when leaving.
        If the browser blocks unmuted play, fall back muted and unmute on the first gesture.
-       Honor a visitor pause; after it ends, stay stopped. */
+       Autoplay-first: re-entering view restarts it even after a manual pause or an
+       ended play, so it always plays when on screen. A pause while in view holds
+       until the film leaves and re-enters. */
     let inView = false, userPaused = false, autoPausing = false, pendingUnmute = false, done = false;
     const slot = film.closest('#watch') || film;
     film.addEventListener('pause', () => {
@@ -141,7 +143,7 @@
       const enough = entry.isIntersecting && entry.intersectionRect.height >= visibleHeight * .55;
       const was = inView;
       inView = enough;
-      if (inView && !was) tryStart();
+      if (inView && !was) { userPaused = false; done = false; tryStart(); }
       if (!enough && !film.paused) { autoPausing = true; film.pause(); }
     }, { threshold: [0, .15, .25, .35, .45, .55, .7] });
     observer.observe(slot);

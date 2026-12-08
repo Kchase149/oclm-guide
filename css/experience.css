@@ -78,7 +78,6 @@
 /* ---------- 1. The guide closes on their card ---------- */
 .exp-book-ov{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
   background:rgba(18,12,7,0);transition:background .25s ease;perspective:1800px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-html.exp-book-open,html.exp-book-open body{overflow:hidden}
 .exp-book-ov.is-in{background:rgba(18,12,7,.84)}
 .exp-book{position:relative;width:min(84vw,620px);aspect-ratio:3/2;transform-style:preserve-3d;
   transform:rotateX(14deg) scale(.94);opacity:0;transition:opacity .25s ease,transform .5s ease}
@@ -105,8 +104,6 @@ html.exp-book-open,html.exp-book-open body{overflow:hidden}
 .exp-book-title{font-weight:700;font-size:clamp(24px,7vw,52px);letter-spacing:.08em;line-height:1}
 .exp-book-sub{font-weight:700;font-size:clamp(11px,2.4vw,18px);letter-spacing:.12em}
 .exp-book-ed{font-weight:700;font-size:clamp(10px,1.8vw,14px);letter-spacing:.1em;opacity:.85}
-.exp-book-skip{margin:0;color:rgba(240,230,210,.75);font-style:italic;font-size:15px;opacity:0;transition:opacity .3s ease .3s}
-.is-in .exp-book-skip{opacity:1}
 @media (max-width:600px){.exp-book{width:90vw}}
 
 @media (prefers-reduced-motion:reduce){

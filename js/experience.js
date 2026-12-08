@@ -326,16 +326,39 @@
      taps a tier / the 1-2-3 star control, and as a safe mid-page ceremony
      (never the full-screen 3D #intro overlay, which was a blank brown stage
      after the big book had already handed off). */
-  window.__oclmPlayStarBook = function (stars, onDone) {
+  window.__oclmPlayStarBook = function (stars, onDone, anchor) {
     stars = Math.max(1, Math.min(3, parseInt(stars, 10) || 1));
     var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
     if (reduce) { if (typeof onDone === "function") onDone(); return; }
+    /* t1143: anchor the book to the tapped star when one is given — the book
+       used to pop up at screen centre, nowhere near the star that was
+       pressed. Measured before the body lock below (the lock moves the
+       document, so the rect must be read while the page is still live). */
+    var anchorCx = null, anchorCy = null;
+    try {
+      var ar = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
+      if (ar && ar.width > 0) { anchorCx = ar.left + ar.width / 2; anchorCy = ar.top + ar.height / 2; }
+    } catch (e) {}
     if (window.__oclmStarBookPlaying) {
       var prev = window.__oclmStarBookFinish;
       window.__oclmStarBookFinish = function () { if (typeof prev === "function") prev(); if (typeof onDone === "function") onDone(); };
       return;
     }
     window.__oclmStarBookPlaying = true;
+    /* t1065: lock the page without moving it. The old exp-book-open overflow
+       rule jumped the page to the top while the book played, then the handoff
+       scrolled back down to the section. Fix the body in place and put the
+       scroll back exactly where it was, so the page never moves. */
+    var lockY = window.scrollY || window.pageYOffset || 0;
+    /* t1065c: the book's position is the lightbox's position too — the
+       lightbox lock reads this when the document scroll reads 0 (it does
+       while the body is fixed), so the handoff never drops the tier. */
+    window.__oclmBookLockY = lockY;
+    var lockBody = document.body;
+    var lockPos = lockBody.style.position, lockTop = lockBody.style.top, lockW = lockBody.style.width;
+    lockBody.style.position = "fixed";
+    lockBody.style.top = "-" + lockY + "px";
+    lockBody.style.width = "100%";
     var ov = document.createElement("div");
     ov.className = "exp-book-ov";
     ov.setAttribute("role", "dialog");
@@ -350,9 +373,27 @@
           '<div class="exp-book-leaf-in"><span class="exp-book-orns n' + stars + '">' + orns + '</span></div>' +
           '<div class="exp-book-leaf-out"><span class="exp-book-title">GUIDE</span><span class="exp-book-sub">OC LIGHT &amp; MAGIC</span><span class="exp-book-ed">ÉDITION 2026</span></div>' +
         '</div>' +
-      '</div>' +
-      '<p class="exp-book-skip">Tap to continue</p>';
+      '</div>';
     document.body.appendChild(ov);
+    /* t1143: put the book on the star (clamped inside the viewport). No
+       anchor — checkout ceremony, tier taps — keeps the centred default. */
+    if (anchorCx !== null) {
+      var bk = ov.querySelector(".exp-book");
+      if (bk) {
+        var bw = bk.offsetWidth || 0, bh = bk.offsetHeight || 0;
+        var vw = window.innerWidth || document.documentElement.clientWidth || bw;
+        var vh = window.innerHeight || document.documentElement.clientHeight || bh;
+        if (bw > 0 && bh > 0) {
+          var cx = Math.max(bw / 2 + 8, Math.min(vw - bw / 2 - 8, anchorCx));
+          var cy = Math.max(bh / 2 + 8, Math.min(vh - bh / 2 - 8, anchorCy));
+          bk.style.position = "absolute";
+          bk.style.left = cx + "px";
+          bk.style.top = cy + "px";
+          bk.style.marginLeft = (-bw / 2) + "px";
+          bk.style.marginTop = (-bh / 2) + "px";
+        }
+      }
+    }
     root.classList.add("exp-book-open");
     var done = false, timers = [];
     function finish() {
@@ -362,10 +403,28 @@
       window.removeEventListener("keydown", onKey, true);
       window.__oclmStarBookPlaying = false;
       window.__oclmStarBookFinish = null;
+      lockBody.style.position = lockPos;
+      lockBody.style.top = lockTop;
+      lockBody.style.width = lockW;
+      /* t1065b: force layout before restoring the scroll, so scrollTo sees the
+         document's real scrollable height (while the body was fixed the page
+         had no scrollable overflow and the offset clamps to 0). */
+      void lockBody.offsetHeight;
+      /* t1135: html{scroll-behavior:smooth} makes this restore animate from the
+         top down to the tier. Force instant so open/close stays in place. */
+      try { window.scrollTo({ top: lockY, behavior: 'instant' }); } catch (e) { try { window.scrollTo(0, lockY); } catch (e2) {} }
       root.classList.remove("exp-book-open");
       if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
       var cb = onDone;
       if (typeof cb === "function") cb();
+      window.__oclmBookLockY = 0;
+      if (typeof cb !== "function" && lockY > 0) {
+        /* Plain close with no handoff: re-assert the restore on the next
+           frame in case the immediate scrollTo was clamped. */
+        requestAnimationFrame(function () {
+          try { if (window.scrollY === 0) window.scrollTo({ top: lockY, behavior: 'instant' }); } catch (e) {}
+        });
+      }
     }
     window.__oclmStarBookFinish = finish;
     function onKey(e) { if (e.key === "Escape") { e.preventDefault(); finish(); } }
@@ -417,24 +476,8 @@
         document.body.appendChild(ov);
         root.classList.add("exp-book-open");
         var pressed = ov.querySelector(".exp-book-pressed");
-        var src = $("#inspect");
-        if (src && card && card.offsetWidth > 0) {          /* only when the notes card is on screen (inspection style) */
-          var snap = src.cloneNode(true);
-          $$(".inspect-next, #inspect-sr", snap).forEach(function (n) { n.parentNode.removeChild(n); });
-          snap.removeAttribute("id");
-          $$("[id]", snap).forEach(function (n) { n.removeAttribute("id"); });
-          snap.classList.remove("is-stamping", "is-lifting");
-          $$(".is-writing", snap).forEach(function (n) { n.classList.remove("is-writing"); });
-          snap.classList.add("exp-snap");
-          var w = card.offsetWidth, h = card.offsetHeight;
-          snap.style.width = w + "px";
-          pressed.appendChild(snap);
-          var pageEl = ov.querySelector(".exp-book-page-r");
-          var s = Math.min((pageEl.clientWidth * 0.8) / w, (pageEl.clientHeight * 0.78) / h);
-          snap.style.transform = "scale(" + s.toFixed(4) + ")";
-          pressed.style.width = (w * s).toFixed(1) + "px";
-          pressed.style.height = (h * s).toFixed(1) + "px";
-        }
+        /* t1075: no stamped card on the book page — the book closes clean,
+           then navigates to the Stripe / booking link. */
         ov.addEventListener("click", go);
         window.addEventListener("keydown", onKey, true);
         void ov.offsetWidth;

@@ -29,20 +29,86 @@ html body .t977-up-film{
 }
 #t990-stop-price .t990-price-with[hidden]{display:none!important}
 
+/* t1113: Four Seasons, not a sale banner. The red block read cheap — a big
+   saturated slab shouting the price. Four Seasons is quiet: ivory paper, a
+   gold hairline, dark ink type, no shadow. The offer is an invitation, not
+   a pitch. Off = ivory + gold hairline; on (Added) = deep ink. */
+/* t1119: Custom Film as a Meta-style option row — it was blending into the
+   cream paper. Now it's a solid card with a Meta toggle switch on the right:
+   grey track, white knob; tap it and the track goes Meta blue, the knob
+   slides, the card tints blue. Unmistakably a control. */
 .t990-add-film{
-  display:inline-block;margin:1rem 0 0;padding:12px 18px;
-  background:#BD2333;color:#f8efdc;border:1px solid #7d1520;
-  font:400 13px/1 Schola,Georgia,serif;letter-spacing:.08em;
-  text-transform:uppercase;cursor:pointer;
-  transition:background .2s ease,color .2s ease;
+  position:relative;
+  display:flex;align-items:center;gap:10px;
+  width:100%;max-width:520px;margin:.55rem auto 0;padding:16px 20px;
+  background:#fffdf8;border:1.5px solid #d8d2c4;border-radius:12px;
+  text-align:left;cursor:pointer;
+  box-shadow:0 1px 4px rgba(60,45,20,.08);
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease;
+  -webkit-tap-highlight-color:transparent;
 }
-.t990-add-film:hover,.t990-add-film:focus-visible{background:#7d1520;color:#fff}
-.t990-add-film .t990-add-on{display:none}
+/* t1139: the blue ring showed on every tap on phones. Two causes, both
+   missed the first time: Android Chrome applies :focus-visible to tapped
+   buttons, AND tap triggers :hover (sticky hover on touch) — so the blue
+   border + shadow fired on tap either way. Both are now inside
+   @media (hover:hover): touch never gets the blue ring. The button's ON
+   state (aria-pressed) still turns it blue when active. */
+@media (hover:hover){
+  .t990-add-film:hover{border-color:#0866FF;box-shadow:0 2px 10px rgba(8,102,255,.15)}
+  .t990-add-film:focus-visible{border-color:#0866FF;box-shadow:0 2px 10px rgba(8,102,255,.15)}
+}
+/* t1138: the Stop price overflowed on phones — .price has white-space:nowrap
+   (t840-mobile), so the "with Custom Film" line could not wrap and the
+   centered price clipped both ends ("000 ... $1"). Let that line wrap. */
+#t990-stop-price .t990-price-with{white-space:normal}
+.t990-add-text{flex:1;min-width:0}
+/* t1143: quiet the question — sentence case, dark ink, no letterspacing. The
+   all-caps red + the little text arrow read like a sales sticker; the big
+   rubber-hose arrow above already does the pointing. */
+.t990-add-film .t990-add-q{display:block;font:500 17px/1.4 Epilogue,system-ui,-apple-system,"Segoe UI",sans-serif;color:#2b1c10;letter-spacing:-.01em}
+/* t1140: the "flash" was the ON state itself — the whole card went light blue
+   with a blue border the moment it was tapped. Keep the card cream and the
+   text dark ink when ON; only the small toggle goes Meta blue. */
 .t990-add-film[aria-pressed="true"]{
-  background:#fbf6ea;color:#6b1e17;border-color:#b08a3e;
+  background:#fffdf8;border-color:#d8d2c4;
 }
-.t990-add-film[aria-pressed="true"] .t990-add-off{display:none}
-.t990-add-film[aria-pressed="true"] .t990-add-on{display:inline}
+.t990-add-film[aria-pressed="true"] .t990-add-q{color:#2b1c10}
+/* t1128: Stripe-style confirmation row below the toggle. Fades + slides up
+   8px on entry. The green check draws itself (ring, then mark) with a tiny
+   scale bounce. No confetti, no toggle bounce. */
+.t990-add-confirm{
+  display:flex;align-items:center;gap:10px;
+  width:100%;max-width:520px;margin:.7rem auto 0;padding:12px 16px;
+  background:#f6fef9;border:1px solid #bfe8cd;border-radius:10px;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .25s ease,transform .25s ease;
+}
+.t990-add-confirm[hidden]{display:none}
+.t990-add-confirm.is-show{opacity:1;transform:translateY(0)}
+.t990-add-check{flex:none;width:22px;height:22px;display:block}
+.t990-add-check svg{display:block;overflow:visible}
+.t990-check-ring{stroke-dasharray:62.83;stroke-dashoffset:62.83}
+.t990-check-mark{stroke-dasharray:13;stroke-dashoffset:13}
+.t990-add-confirm.is-show .t990-check-ring{animation:t990-ring .45s ease-out forwards}
+.t990-add-confirm.is-show .t990-check-mark{animation:t990-mark .3s ease-out .35s forwards}
+.t990-add-confirm.is-show .t990-add-check{animation:t990-check-pop .45s ease-out}
+@keyframes t990-ring{to{stroke-dashoffset:0}}
+@keyframes t990-mark{to{stroke-dashoffset:0}}
+@keyframes t990-check-pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.t990-add-confirm-text{flex:1;font:400 15px/1.35 Schola,Georgia,serif;color:#14532d}
+.t990-add-confirm-price{flex:none;font:600 15px/1.35 Schola,Georgia,serif;color:#14532d}
+.t990-add-toggle{
+  flex:none;width:52px;height:32px;border-radius:999px;
+  background:#c9c2b8;position:relative;
+  transition:background .2s ease;
+}
+.t990-add-knob{
+  position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);
+  transition:transform .2s ease;
+}
+.t990-add-film[aria-pressed="true"] .t990-add-toggle{background:#0866FF}
+.t990-add-film[aria-pressed="true"] .t990-add-knob{transform:translateX(20px)}
 .t990-add-total{margin:.7rem 0 0;font:italic 400 1rem/1.4 Schola,Georgia,serif;color:#4a382c}
 .t990-add-total strong{font-style:normal;color:#2b1c10}
 
@@ -93,7 +159,7 @@ html body .t977-up-film{
 #jq .north-stars .logo-set .logo-tesla{width:128px!important;height:28px!important;object-fit:contain}
 #jq .north-stars .logo-set .logo-meta{width:178px!important;height:36px!important;object-fit:contain}
 /* One more logo widened each set; keep the same px/s as the former 64s / 5-logo loop. */
-#jq .north-stars .logo-track{animation-duration:81s}
+#jq .north-stars .logo-track{animation-duration:18s} /* t1123: was 30s — faster spin per user. */
 @media (max-width:600px){
   #jq .north-stars .logo-set .logo-pinks{width:114px!important;height:34px!important}
   #jq .north-stars .logo-set .logo-tesla{width:108px!important;height:24px!important}
@@ -308,14 +374,58 @@ html body .jq-enter.jq-tesla .tc-photo img{
   border:0;outline:none;box-shadow:none;background:transparent;
 }
 html body .jq-enter.jq-tesla .tc-copy{
-  padding:clamp(1.25rem,3vw,2.1rem) clamp(1rem,4vw,2rem) clamp(1.6rem,3.2vw,2.4rem);
+  /* t1071: tighter plate — the copy sits close to the photo and the film. */
+  padding:clamp(.75rem,2vw,1.1rem) clamp(1rem,4vw,2rem) clamp(.25rem,1vw,.4rem);
   background:transparent;max-width:44rem;margin:0 auto;width:100%;box-sizing:border-box;
 }
+/* t1071: no air under the badge — the film tucks straight under "Certified Installer". */
+html body .jq-enter.jq-tesla .tc-brand{margin:0!important}
 html body .jq-enter.jq-tesla .tc-logo{
   width:min(62vw, 300px);height:auto;margin:0 auto;display:block;
 }
 html body .jq-enter.jq-tesla .tc-cert{
   margin:8px 0 0;font-size:clamp(13px,1.5vw,16px);letter-spacing:.16em;
+}
+/* t1143k: Pearl's Luxury wordmark below "Certified Installers" in the Tesla masthead, with "100% guaranteed" under it — the example certified company. Wordmark image says just "Pearl's Luxury" (built 2026-12-07, navy on transparent). */
+html body .jq-enter.jq-tesla .tc-pearl-badge{display:block;margin:14px auto 0;width:110px;height:110px}
+.tc-pearl-word{display:block;width:min(62vw,280px);height:auto;margin:14px auto 0;filter:none!important}
+html body .jq-enter.jq-tesla .tc-guarantee{margin:8px 0 0;text-align:center;font:italic 400 clamp(15px,2vw,18px)/1.4 Schola,Georgia,serif;color:#5a4636;letter-spacing:.02em}
+/* t1143m: Pearl's cloud bait — sky + fast clouds, dissolves into the Tesla home (grass shot) on scroll. Clouds are Pearl's transparent strip, sped up to 60s (theirs is 240s). Bottom mask melts the sky into the home photo below. */
+.pearl-bait{position:relative;overflow:hidden;height:72vh;min-height:420px;
+  background:linear-gradient(180deg,#4a90d9 0%,#6db3f2 55%,#a8d4f8 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
+.pearl-bait-sky{position:absolute;inset:0}
+.pearl-bait-clouds{position:absolute;left:0;bottom:6%;display:flex;width:max-content;animation:pearl-clouds 60s linear infinite;will-change:transform}
+.pearl-bait-clouds img{flex:none;height:44vh;min-height:260px;width:auto;display:block}
+@keyframes pearl-clouds{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pearl-bait-logo{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:min(50vw,280px);height:auto;filter:drop-shadow(0 2px 8px rgba(20,60,110,.3))}
+@media (prefers-reduced-motion:reduce){.pearl-bait-clouds{animation:none}}
+.after-stop-mark{display:flex;justify-content:center;padding:clamp(18px,4vh,30px) 20px clamp(14px,3vh,22px)}
+/* t1144: Four Seasons feeling — Pearl badge in the caption, tree-only seals, concierge pill, more air. */
+.pearl-cap-badge{display:inline-block;width:1.25em;height:1.25em;border-radius:50%;vertical-align:-.22em;margin:0 .1em}
+.fs-tree-seal{display:inline-block;width:44px;height:16px;vertical-align:middle;margin-right:6px}
+.fs-tree-watch{display:inline-block;width:44px;height:16px;vertical-align:middle;margin-right:10px}
+.concierge-line{margin:14px auto 0;text-align:center;font:italic 400 15px/1.5 Georgia,serif;color:#6b5a44}
+.tier-divider{margin:clamp(36px,7vh,56px) auto}
+#contact{padding-top:clamp(28px,6vh,48px)}
+.after-stop-mark img{display:block;width:min(46vw,168px);height:auto}
+/* t1143n: Pearl's symbol in the Inspector's Notes SEO line, where the dot was (no price). */
+#book-form .inspect-seo dd{display:flex;align-items:center;gap:6px}
+#book-form .inspect-seo dd .inspect-ink{min-width:0}
+#book-form .ink-seo-pearl{width:20px;height:20px;flex:none;border-radius:50%}
+/* t1143n: Timeline pills (ASAP / This month) share the row equally — same width, centred text. */
+#book-form .chip-group-timing .chips{flex-wrap:nowrap;justify-content:center;gap:10px}
+#book-form .chip-group-timing .chip{flex:1 1 0;min-width:0;max-width:260px;display:flex}
+#book-form .chip-group-timing .chip span{display:flex;flex:1;width:100%;align-items:center;justify-content:center;text-align:center}
+/* t1143n: Pearl's badge inside the Worth the Journey package pill. */
+#book-form .chip .chip-pearl{width:20px;height:20px;flex:none;border-radius:50%;margin-right:8px}
+/* t1143l: thank-you to partner Wats for the final design look and logic — quiet footer credit; the Questions line stays last. */
+.footer-credit{margin:10px auto 0;max-width:640px;text-align:center;font-size:max(13px,calc(17*var(--k)));line-height:1.5;color:var(--ink)}
+/* t1066: "We work with" lead-in, sized to the inline callout's type scale. */
+html body .jq-enter.jq-tesla .tc-ww{
+  font-size:clamp(20px,4vw,24px)!important;line-height:1.35!important;
+  margin:0 0 10px!important;
 }
 html body .jq-enter.jq-tesla .tc-h{
   font-size:clamp(26px,6.2vw,32px)!important;line-height:1.18!important;
@@ -331,6 +441,9 @@ html body .jq-enter.jq-tesla .tc-cta a{
 @media (min-width:801px){
   html body .jq-enter.jq-tesla .tc-logo{width:min(36vw, 390px)}
   html body .jq-enter.jq-tesla .tc-cert{font-size:clamp(14px,1.3vw,17px);letter-spacing:.16em;margin:10px 0 0}
+  html body .jq-enter.jq-tesla .tc-ww{
+    font-size:clamp(22px,1.9vw,26px)!important;margin:0 0 14px!important;
+  }
   html body .jq-enter.jq-tesla .tc-h{
     font-size:clamp(32px,3vw,44px)!important;line-height:1.15!important;
     max-width:22ch!important;margin:0 auto 14px!important;
@@ -342,7 +455,7 @@ html body .jq-enter.jq-tesla .tc-cta a{
   html body .jq-enter.jq-tesla .tc-cta{margin:28px 0 0}
   html body .jq-enter.jq-tesla .tc-cta a{font-size:16px!important;padding:15px 34px!important;letter-spacing:1.6px}
   html body .jq-enter.jq-tesla .tc-copy{
-    padding:clamp(2.1rem,4.2vw,3.2rem) clamp(1.25rem,4vw,2.4rem) clamp(2.4rem,4.6vw,3.6rem);
+    padding:clamp(1.2rem,2.6vw,1.8rem) clamp(1.25rem,4vw,2.4rem) clamp(.5rem,1.5vw,.75rem);
     max-width:46rem;
   }
   /* t1049: full-bleed like the grass section above — no parchment side strips. */
@@ -394,16 +507,138 @@ html body .jq-enter.jq-tesla .tc-cta a{
   font:400 11px/1 Schola,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;
 }
 .t1006-seo-offer{margin:0 0 .45rem;font:italic 600 clamp(1.05rem,2vw,1.35rem)/1.3 Schola,Georgia,serif;color:#BD2333}
-.t1006-seo-desc{margin:0;font:italic 400 clamp(.95rem,1.7vw,1.15rem)/1.45 Schola,Georgia,serif;color:#4a382c}
+/* t1143: the offer line is the dropdown — only clicking that text opens it.
+   No default marker; a small chevron after the text flips when open. */
+.t1006-seo-details{margin:0}
+.t1006-seo-details > summary.t1006-seo-offer{list-style:none;cursor:pointer}
+.t1006-seo-details > summary.t1006-seo-offer::-webkit-details-marker{display:none}
+.t1006-seo-details > summary.t1006-seo-offer::marker{content:""}
+.t1006-seo-details > summary.t1006-seo-offer::after{content:"⌄";display:inline-block;margin-left:.35em;font-size:.8em;vertical-align:.1em;transition:transform .25s ease}
+.t1006-seo-details[open] > summary.t1006-seo-offer::after{transform:rotate(180deg)}
+/* t1143: SEO points live inside the offer dropdown now (reversed t1129).
+   Quiet, scannable, Four Seasons. */
+.t1006-seo-points{list-style:none;margin:.55rem auto 0;padding:0;max-width:34em;text-align:center}
+.t1006-seo-points li{margin:.35rem 0 0;font:400 1rem/1.5 Schola,Georgia,serif;color:#4a382c}
+.t1006-seo-points li:first-child{margin-top:0}
+.t1006-seo-desc{margin:0;font:italic 400 clamp(.95rem,1.7vw,1.15rem)/1.45 Schola,Georgia,serif;color:#000}
 .t990-add-seo{display:block}
 .t990-add-total .t990-seo-note{display:block;margin-top:.25em;font-style:italic;color:#5a4636}
 
 /* t1006: Tesla installer chip highlight when pre-selected from Book a Call */
-#book-form .chip:has(#pkg-tesla:checked),
 #book-form .chip.is-tesla-hi{
   box-shadow:0 0 0 2px #BD2333, 0 0 0 6px rgba(189,35,51,.2);
 }
 
+/* t1116: Tesla package option — a proper package (radio), styled as the
+   premium Tesla choice. Red Tesla wordmark with "Energy Certified
+   Installer" in small caps beneath. No checkmark — the wordmark IS the
+   label. Selected: red border + glow. */
+/* t1131: the black pill is gone per user — it read cheap. Now it matches
+   the other package chips: cream card, dark ink text, red wordmark. */
+#book-form .chip.chip-tesla span{
+  flex-direction:column;gap:3px;
+  background:#fffdf8;color:#2b1c10;border-color:#d8d2c4;
+  padding:10px 20px;
+}
+#book-form .chip.chip-tesla .tesla-word{
+  display:inline-block;height:.95em;aspect-ratio:595/89;background:#e31937;
+  -webkit-mask-image:url(../assets/logos/tesla-wordmark-t990.webp?v=t990);
+  mask-image:url(../assets/logos/tesla-wordmark-t990.webp?v=t990);
+  -webkit-mask-size:contain;mask-size:contain;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
+  /* t1130: glow removed — the red drop-shadow read cheap and tacky.
+     Flat red wordmark now, premium and quiet. */
+  /* t1137: flip/soar reverted — back to the plain wordmark. */
+}
+#book-form .chip.chip-tesla .tesla-sub{
+  font:500 10px/1.2 Epilogue,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#4a382c;
+}
+#book-form .chip.chip-tesla input:checked + span{
+  background:#fffdf8;border-color:#e31937;
+  box-shadow:0 0 0 1px #e31937, 0 0 18px rgba(227,25,55,.35);
+}
+#book-form .chip.chip-tesla input:checked + span::before{content:none}
+#book-form .chip.chip-tesla:hover span{border-color:#e31937;color:#2b1c10}
+
+/* t1141: Tesla pill in the top section with solar — same normal form as the
+   booking-form chip (cream, flat red wordmark, no flip/soar). Tapping it
+   picks the Tesla package and goes to the form.
+   t1143: white fill removed (transparent now, border stays) and the
+   "Energy Certified Installer" sub is Epilogue — the geometric sans already
+   loaded — as the Tesla-style face, per user. */
+.tc-pill{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  width:max-content;margin:14px auto 0;padding:10px 22px;
+  background:rgba(255,250,235,.35);border:1.5px solid var(--ink);border-radius:999px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.tc-pill .tesla-word{
+  display:inline-block;height:18px;width:120px;background:#e31937;
+  -webkit-mask-image:url(../assets/logos/tesla-wordmark-t990.webp?v=t990);
+  mask-image:url(../assets/logos/tesla-wordmark-t990.webp?v=t990);
+  -webkit-mask-size:contain;mask-size:contain;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
+}
+.tc-pill .tesla-sub{
+  font:500 10px/1.2 Epilogue,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#4a382c;
+}
+/* t1142: pill moved to the bottom of the Stop tier — a direct tier child now,
+   so strip the ink filter like the VSL/bottle or the mask mottles. */
+html body section.tier.ink > .tc-pill{filter:none!important;mix-blend-mode:normal!important}
+/* t1143i: Tesla pill glow — Porsche-red breathing halo on the wordmark, like the serving-line Tesla (and the Porsche / Model Y light bar). The glow lives on the WRAPPER, not the masked wordmark — a mask clips a drop-shadow on the masked element itself. Gentler peak than the serving line so the red flare at both ends (the "**") stays off. */
+@keyframes pill-glow-breathe{
+  0%,100%{filter:drop-shadow(0 0 .25em rgba(227,25,55,.5)) drop-shadow(0 0 .6em rgba(227,25,55,.25))}
+  50%{filter:drop-shadow(0 0 .35em rgba(227,25,55,.75)) drop-shadow(0 0 .8em rgba(227,25,55,.4))}
+}
+.tc-pill .tesla-word-wrap{display:inline-flex;filter:drop-shadow(0 0 .25em rgba(227,25,55,.5)) drop-shadow(0 0 .6em rgba(227,25,55,.25));animation:pill-glow-breathe 4s ease-in-out infinite}
+/* t1144: the pill now shows it is selected (it checks the Tesla package, but
+   before this there was no visible selected state at all). */
+.tc-pill.is-selected{border-color:#c8102e;background:rgba(227,25,55,.08);box-shadow:0 0 0 1px rgba(227,25,55,.35)}
+/* t1144: one-time Tesla prompt — a quiet cream card over a dimmed page. */
+.tesla-prompt{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,14,8,.55)}
+.tesla-prompt[hidden]{display:none}
+.tesla-prompt-card{max-width:380px;width:100%;background:#fffdf8;border:1px solid #d8d2c4;border-radius:16px;padding:26px 24px;text-align:center;box-shadow:0 24px 60px rgba(20,14,8,.35)}
+.tesla-prompt-title{margin:0;font:700 20px/1.3 Schola,Georgia,serif;color:#2b1c10}
+.tesla-prompt-body{margin:10px 0 0;font:400 15px/1.55 Schola,Georgia,serif;color:#3a2c1e}
+.tesla-prompt-btn{margin-top:18px;padding:12px 28px;border:0;border-radius:999px;background:#c8102e;color:#fff;font:700 14px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.08em;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.tc-pill .tesla-word-wrap{animation:none}}
+/* t1143: floating Cal.com button — the always-there "talk to someone" option,
+   Stripe 24/7-help style. Buying stays the main funnel; this is the escape
+   hatch. Below the intro overlay and modals, above page content. */
+.t990-talk-float{position:fixed;right:max(16px,env(safe-area-inset-right,16px));bottom:max(16px,env(safe-area-inset-bottom,16px));z-index:200;width:auto;height:56px;padding:0 20px 0 18px;border-radius:999px;background:#BD2333;color:#f6eedb;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.35),0 1px 4px rgba(0,0,0,.25);text-decoration:none;-webkit-tap-highlight-color:transparent;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .35s ease,visibility .35s ease,transform .35s ease}
+/* t1143f: the red help bubble stays hidden until the visitor has scrolled down to the tiers — it must not sit on the intro, the Tesla hero, or the wheel. JS toggles .is-on. */
+.t990-talk-float.is-on{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.t990-talk-float svg{width:26px;height:26px;flex:none}
+.talk-float-lbl{font:600 15px/1.2 Georgia,serif;color:#f6eedb;letter-spacing:.02em;white-space:nowrap}
+.t990-talk-float:hover,.t990-talk-float:focus-visible{background:#A61F2D}
+.t990-talk-float:focus-visible{outline:2px solid #f6eedb;outline-offset:2px}
+
+/* t1143: USD suffix on the Custom Film confirmation price — quiet label, same
+   treatment as the tier .cur spans. */
+.t990-add-confirm .t990-usd{font:400 12px/1.35 Schola,Georgia,serif;letter-spacing:.18em;color:#14532d;opacity:.75}
+/* t1144: USD goes super fancy — Playfair Display, the luxury serif, italic. */
+.cur{font-family:'Playfair Display',Georgia,serif!important;font-style:italic}
+.t990-add-confirm .t990-usd{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:14px}
+/* t1144: Four Seasons line — hairline divider with the tree seal, under the mark. */
+.fs-line{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 20px 18px}
+.fs-line span{flex:0 1 90px;height:1px;background:#b08a3e;opacity:.55}
+.fs-line img{display:block;width:44px;height:auto}
+
+/* t1144: rubber-hose arrow whose butt sits on the LEFT side of the on/off
+   switch (toggle is 52px + 20px right padding = 72px from the button's right
+   edge) and whose head bends left and points up at the film. Small again
+   (32px, the old size) and close to the button, not spread out. Taupe
+   #8a7a68, off the video itself. Gentle bob so the eye finds it. */
+.t990-add-film .t990-switch-arrow{
+  position:absolute;right:72px;bottom:50%;width:32px;height:auto;pointer-events:none;z-index:3;
+  animation:t990-hose-bob 1.9s ease-in-out infinite;
+}
+.t990-add-film .t990-switch-arrow svg{display:block;width:100%;height:auto;
+  filter:drop-shadow(0 0 4px rgba(255,253,248,.9)) drop-shadow(0 1px 2px rgba(255,253,248,.8))}
+@keyframes t990-hose-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion: reduce){.t990-add-film .t990-switch-arrow{animation:none}}
 
 /* t1010: Custom Film video lives WITH the film offer; SEO is its own block (no video under it). */
 html body .t977-up{
@@ -418,7 +653,7 @@ html body .t977-up{
 }
 .t977-up-film-block .t977-up-copy{min-width:0}
 .t977-up-caption{
-  margin:0 0 .85rem;font:italic 400 clamp(.95rem,1.7vw,1.15rem)/1.4 Schola,Georgia,serif;color:#4a382c;
+  margin:0 0 .85rem;font:italic 400 clamp(.95rem,1.7vw,1.15rem)/1.4 Schola,Georgia,serif;color:#000;
 }
 .t977-up .t990-add-total{margin:.15rem 0 0;text-align:center}
 @media (max-width:700px){
@@ -542,7 +777,6 @@ html body .serving-line{
 
 html.intro-ceremony #intro{z-index:400!important}
 
-
 /* t1012: Google Map Pack Before → After — illustrative example, not a client claim */
 html body .t1006-seo{
   display:flex!important;flex-direction:column!important;
@@ -664,7 +898,6 @@ html body .t1006-seo{
 .t990-up-pop .t1012-pair{padding:0 6px 8px}
 .t990-up-pop-card{scroll-margin:0}
 
-
 /* t1014: Local Rank Grid Before → After — illustrative, not a client claim */
 .t990-up-seo .t1014-grid{margin:0 0 .85rem}
 .t1014-grid{
@@ -728,6 +961,7 @@ html body .t1006-seo{
 .t990-up-pop .t1014-seo-title{padding:0 4px 8px;max-width:22em}
 
 /* t1026: Worth the Journey outcome-led copy + clean showcase (no Befores) */
+.bb-ident-line{margin:.4rem auto 0;text-align:center;font:italic 400 1.05rem/1.45 Schola,Georgia,serif;color:#5a4636}
 .pkg-lead{
   margin:.65rem auto .35rem;max-width:30ch;
   font:italic 400 clamp(1.15rem,2.4vw,1.4rem)/1.3 Schola,Georgia,serif;
@@ -794,3 +1028,40 @@ html body .t1006-seo{
   transition:opacity .22s ease,transform .22s ease;
 }
 .t1036-trade.is-swap{opacity:0;transform:translateY(-3px)}
+
+/* t1143p: Pearl's demo — after the SpaceX video. Overlaps the grass shot (negative bottom margin) so hovering/tapping dissolves the whole Pearl's page to reveal clean grass. No blend, no tint, full color. Light + fast. */
+/* t1144: Pearl lock — ONE flat opaque image (no grass shows through until the dissolve).
+   The whole layer fades as one thing; only its opacity ever changes. */
+.pearl-demo{position:relative;z-index:5;height:100vh;height:100svh;height:100dvh;margin-bottom:-100vh;margin-bottom:-100svh;margin-bottom:-100dvh;overflow:hidden;background:#2f7fd0}
+.pearl-demo-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.pearl-demo-locked{position:fixed!important;inset:0;z-index:60;margin:0;height:100vh;height:100svh;height:100dvh}
+.pearl-demo-gone{display:none!important}
+.pearl-demo-hint{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;color:#fff;font:600 13px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 8px rgba(10,40,80,.55);pointer-events:none;animation:pearl-hint-bob 1.8s ease-in-out infinite}
+.pearl-demo-hint svg{display:block}
+@keyframes pearl-hint-bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
+@media (prefers-reduced-motion:reduce){.pearl-demo-hint{animation:none}}
+
+/* t1145: Pearl demo full-bleed — the blue screen must be the ONLY thing showing
+   (no grass at the edges, not doubled). Break out of the card padding to the
+   full viewport width. Scoped to the unlocked state; the locked state is fixed
+   full-screen on its own. */
+.pearl-demo:not(.pearl-demo-locked){width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+/* t1145: kill the letterpress ink filter on tier text — it reads as a black
+   ant outline. Four Seasons is clean. */
+html body section.tier.ink > *{filter:none!important}
+/* t1145: reservation line under the Four Seasons logo (between Stop and Detour). */
+.reserve-line{margin:1.6rem auto 1.2rem;max-width:32rem;padding-inline:24px;text-align:center;font-family:Schola,Georgia,serif;color:#2b1c10}
+.reserve-line-1{display:block;font-style:italic;font-size:1.25rem;line-height:1.55}
+.reserve-line-2{display:block;margin-top:.65rem;font-size:.95rem;line-height:1.6;color:#6b5644}
+.reserve-price{font-size:1.9rem;line-height:1.3;font-weight:600}
+/* t1145: serving line fits on a phone — smaller type so no word touches the edges. */
+@media (max-width:600px){
+  html body #contact .serving-line,html body .serving-line{font-size:clamp(1rem,4.6vw,1.25rem)!important;letter-spacing:.04em}
+  #book-form .chip-group .chips{padding-inline:10px}
+@media (max-width:600px){
+  #book-form .chip-group-package .chips{flex-direction:column;align-items:stretch}
+  #book-form .chip-group-package .chip{max-width:100%}
+  #book-form .chip-group-package .chip span{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;white-space:normal;line-height:1.35}
+}
+  #contact .concierge-line{text-align:center;padding-inline:16px}
+}

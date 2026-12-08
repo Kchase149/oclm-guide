@@ -99,7 +99,7 @@
   var form = document.getElementById("book-form");
   var bookLink = document.getElementById("book-call");
   var buyLink = document.getElementById("buy-now");
-  if (!form || !bookLink) return;
+  if (!form) return;
 
   var GROUPS = [["trade", "Industry"], ["package", "Package"], ["timeline", "Timeline"]];
   var otherWrap = document.getElementById("trade-other-wrap");
@@ -121,11 +121,11 @@
     return /Worth the (Stop|Detour|Journey)/.test(picked("package") || "");
   }
   function seoLabel() {
-    return "Ongoing Local SEO · $1,500/mo (included)";
+    return "Ongoing Local SEO";
   }
   function packageLabel() {
     var p = picked("package") || "";
-    if (customFilmOn()) return "Worth the Stop + Custom Film · $20,000 + $1,500/mo";
+    if (customFilmOn()) return "Worth the Stop + Custom Film · $20,000 USD + $1,500 USD/mo";
     return p;
   }
   function syncAddon() {
@@ -196,7 +196,7 @@
     if (pkg) { notes.push("Package: " + packageLabel()); params.push(["package", packageLabel()]); }
     if (packageHasSeo()) { notes.push("Included: " + seoLabel()); params.push(["addon_seo", seoLabel()]); }
     if (tl) { notes.push("Timeline: " + tl); params.push(["timeline", tl]); }
-    if (rushOn()) { notes.push("Rush Delivery: yes (+$500)"); params.push(["rush", "yes"]); }
+    if (rushOn()) { notes.push("Rush Delivery: yes (+$500 USD)"); params.push(["rush", "yes"]); }
     if (notes.length) params.unshift(["notes", notes.join(" · ")]);
     if (!params.length) return CAL_URL;
     return CAL_URL + "?" + params.map(function (p) {
@@ -302,6 +302,11 @@
     var box = el.parentNode;
     if (!box) return;
     var avail = box.clientWidth;
+    /* t1144: the Included row carries the Pearl badge beside the text — reserve
+       its width (+ the flex gap) or fitInk sizes the text to the full line and
+       pushes the badge off the card, where it can't be seen. */
+    var badge = box.querySelector ? box.querySelector('.ink-seo-pearl') : null;
+    if (badge) avail -= (badge.offsetWidth || 20) + 6;
     if (!avail || el.scrollWidth <= avail - 2) return;
     var base = parseFloat(getComputedStyle(el).fontSize) || 17;
     var k = Math.max(0.78, (avail - 4) / el.scrollWidth);
@@ -386,13 +391,10 @@
   }
 
   function dropStamp() {
-    var r = insp.root;
+    /* t1075: stamp removed — the seal no longer presses onto the card.
+       Mark it stamped (so the flow does not retry) and release the links. */
     insp.stamped = true;
-    r.classList.remove("is-lifting", "is-stamping");
-    void r.offsetWidth;
-    r.classList.add("is-stamped", "is-stamping");
     later(releaseInk, STAMP_MS + 40);
-    later(function () { r.classList.remove("is-stamping"); }, STAMP_MS + 900);
   }
 
   function releaseLink(which, link) {
@@ -470,10 +472,12 @@
   function syncInspection(ok, prog, justUnlocked, typing) {
     writeLine("trade", tradeValue(), typing);
     writeLine("package", packageLabel(), false);
+    var ar = document.getElementById("ink-anticipate-row");
+    if (ar) ar.hidden = !picked("package");
     writeLine("timeline", picked("timeline"), false);
     var rr = document.getElementById("ink-rush-row");
     if (rr) rr.hidden = !rushOn();
-    writeLine("rush", rushOn() ? "Yes, +$500" : "", false);
+    writeLine("rush", rushOn() ? "Yes, +$500 USD" : "", false);
     var sr = document.getElementById("ink-seo-row");
     if (sr) sr.hidden = !packageHasSeo();
     writeLine("seo", seoLabel(), false);
@@ -823,7 +827,7 @@
       saveReturn(snapshot(sec ? sec.id : ""));
     }
   }
-  bookLink.addEventListener("click", onCtaClick);
+  if (bookLink) bookLink.addEventListener("click", onCtaClick);
   if (buyLink) buyLink.addEventListener("click", onCtaClick);
   ["pointerdown", "keydown", "input", "change"].forEach(function (t) {
     form.addEventListener(t, function () { touched = true; }, true);

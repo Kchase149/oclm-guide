@@ -1,4 +1,12 @@
 /* t863: tier media, Watch stars, reserve button, modals */
+/* t1136: kill the blue flash on tap — every button/link on the site.
+   The Custom Film button was fixed alone, but Watch, the pill, and the
+   lightbox buttons still flashed. Two causes: the mobile tap highlight
+   (a blue fill) and the default focus outline (a blue ring) that appears
+   when a button is tapped. Both are silenced here; keyboard focus keeps
+   its :focus-visible outlines (gold/red) elsewhere. */
+button, a, summary, label, [role="button"], [role="link"], input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:focus:not(:focus-visible), a:focus:not(:focus-visible), summary:focus:not(:focus-visible), [role="button"]:focus:not(:focus-visible) { outline: none; }
 html body section.tier.ink > .star-watch{
   display:flex!important;flex-direction:column;align-items:center;gap:8px!important;margin:16px auto 0!important;
   background:none;border:0;padding:8px 16px;cursor:pointer;color:var(--t8-red);font:inherit;-webkit-tap-highlight-color:transparent;filter:none!important;mix-blend-mode:normal!important}
@@ -8,6 +16,13 @@ html body section.tier.ink > .star-watch .sw-lbl::before{content:"";width:0;heig
 html body section.tier.ink > .star-watch:hover i,html body section.tier.ink > .star-watch:focus-visible i{opacity:1;transform:scale(1.06)}
 html body section.tier.ink > .star-watch i{transition:transform .25s ease,opacity .25s ease}
 html body section.tier.ink > .star-watch:focus-visible{outline:1px solid var(--t8-gold);outline-offset:3px}
+/* t1065: the star Watch control reads as a real button. Small red pill with a
+   soft pulse so the eye catches it, sized to stay an Easter egg, not the main thing. */
+html body section.tier.ink > .star-watch .sw-lbl{background:#BD2333;color:#f6eedb;border-radius:999px;padding:9px 16px 9px 12px;animation:sw-pulse 2.4s ease-out infinite}
+html body section.tier.ink > .star-watch .sw-lbl::before{border-left-color:#f6eedb}
+html body section.tier.ink > .star-watch:hover .sw-lbl,html body section.tier.ink > .star-watch:focus-visible .sw-lbl{background:#8e1a24}
+@keyframes sw-pulse{0%{box-shadow:0 0 0 0 rgba(189,35,51,.45)}70%{box-shadow:0 0 0 9px rgba(189,35,51,0)}100%{box-shadow:0 0 0 0 rgba(189,35,51,0)}}
+@media (prefers-reduced-motion: reduce){html body section.tier.ink > .star-watch .sw-lbl{animation:none}}
 
 html body section.tier.ink > .tier-media{margin:26px auto 30px!important;width:min(100%,720px);filter:none!important;mix-blend-mode:normal!important;text-align:center}
 html body section.tier.ink > .tier-media .tm-frame,html body section.tier.ink > .tier-media .ns-film-slot{
@@ -59,7 +74,8 @@ html.t863-modal-open,html.t863-modal-open body{
 @media (prefers-reduced-motion:reduce){.t863-backdrop,.t863-card,.t863-lb-card{transition:none}}
 
 /* t863: hero film = Pearl's founder film (16:9), no Polaroids */
-html body #jq .jq-stage{height:auto!important;min-height:0!important;aspect-ratio:auto!important;padding:clamp(1.75rem,5vw,2.75rem) 0!important;display:flex!important;justify-content:center;align-items:center}
+/* t1072: tight top — the film tucks under the Tesla badge. This rule loads last and governs; the t986 padding in jq.css is overridden by it. Bottom air kept. */
+html body #jq .jq-stage{height:auto!important;min-height:0!important;aspect-ratio:auto!important;padding:clamp(.25rem,1vw,.4rem) 0 clamp(1.75rem,5vw,2.75rem)!important;display:flex!important;justify-content:center;align-items:center}
 html body #jq .jq-stage{width:100%!important;max-width:100%!important;left:auto!important;transform:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box}
 html body #jq #watch.jq-vsl-wide{position:relative!important;left:auto!important;top:auto!important;transform:none!important;
   width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:16/9!important;margin:0 auto!important;box-sizing:border-box}
@@ -73,16 +89,19 @@ html body #jq #north-stars h2.logo-carousel-heading{margin-top:clamp(26px,4.5vw,
 html:has(#grass-moment),body:has(#grass-moment){overflow-x:clip;overscroll-behavior-x:none}
 html body main.card:has(#grass-moment){overflow-x:clip;overflow-y:visible;padding-top:0;max-width:100%}
 html body main.card > .grass-moment{position:relative;width:auto;max-width:none;left:auto;margin:0 calc(-40 * var(--k,1px)) clamp(8px,2vh,20px) calc(-58 * var(--k,1px));padding:0;box-sizing:border-box;filter:none!important;mix-blend-mode:normal!important;isolation:isolate;z-index:2}
-.grass-moment .gm-frame{position:relative;width:100%;height:100svh;min-height:320px;overflow:hidden;background:#2f4a1f}
+/* t1098: yellow-bar fix — the grass frame was locked to 100svh, which does
+   NOT grow when the phone's URL bar hides on scroll, so the cream page
+   showed as a bar under the film. Same vh→svh→dvh stack the intro uses. */
+.grass-moment .gm-frame{position:relative;width:100%;height:100vh;height:100svh;height:100dvh;min-height:320px;overflow:hidden;background:#2f4a1f}
 /* t959: book-page grass (1:1.55 cover-crop of the 16:9 aerial) is the single hero shot. */
 .grass-moment .gm-frame{container-type:size}
-.grass-moment .gm-crop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,calc(100svh * 1 / 1.55));height:max(100%,calc(100vw * 1.55))}
+.grass-moment .gm-crop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,calc(100svh * 1 / 1.55));width:max(100%,calc(100dvh * 1 / 1.55));height:max(100%,calc(100vw * 1.55))}
 .grass-moment.gm-morphing .gm-frame{container-type:size}
 .grass-moment.gm-morphing .gm-crop{width:max(100%,calc(100cqh * 1 / 1.55));height:max(100%,calc(100cqw * 1.55))}
 /* t960: hide the page slot while the book is up so it cannot appear as a second grass.
    During the morph the same frame is position:fixed over the book page and expands. */
 /* t980: grass stays in flow under the book and is never hidden by intro-lock */
-.grass-moment.gm-morphing{min-height:100svh;background:transparent}
+.grass-moment.gm-morphing{min-height:100svh;min-height:100dvh;background:transparent}
 .grass-moment.gm-morphing .gm-frame{overflow:hidden;background:#2f4a1f;will-change:left,top,width,height}
 .grass-moment.gm-morphing .gm-vid{opacity:1;transition:none}
 .grass-moment .gm-poster,.grass-moment .gm-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;display:block;filter:none!important;mix-blend-mode:normal!important}
@@ -90,7 +109,7 @@ html body main.card > .grass-moment{position:relative;width:auto;max-width:none;
 .grass-moment.gm-live .gm-vid{opacity:1}
 /* t872: do not fade the whole section — compositing the film over parchment washed the lawn grey */
 .grass-moment{opacity:1}
-@media (max-width:760px){.grass-moment .gm-frame{height:100svh}}
+@media (max-width:760px){.grass-moment .gm-frame{height:100vh;height:100svh;height:100dvh}}
 @media (prefers-reduced-motion:reduce){.grass-moment .gm-vid{transition:none}}
 
 /* t866: tier name/price lead to the form */
@@ -262,6 +281,59 @@ html body section.tier.ink > .tier-media.tm-brand .tm-brand-frame{
 .cta-stack .cta-or.t866-dep-or{display:none;order:2;margin:10px 0 0}
 .cta-stack:has(#t866-deposit.is-open) .cta-or.t866-dep-or{display:block}
 .cta-stack .book-link-secondary{order:3;margin-top:12px}
+/* t1143: Questions line moved up from the footer — sits under Book a Call, above the consent. */
+.cta-stack .footer-contact{margin:14px 0 0;text-align:center;font:400 1rem/1.5 Schola,Georgia,serif;color:#4a382c}
+.cta-stack .footer-contact a{color:inherit}
+/* t1143b: Questions line now lives in the footer, last line under the policy links. */
+.colophon .footer-contact{margin:14px 0 0;text-align:center;font:400 1rem/1.5 Schola,Georgia,serif;color:#4a382c}
+.colophon .footer-contact a{color:inherit}
+/* t1143c: AI reveal — quiet premium, the joke is in the copy. Cream card,
+   red punch on the choice and guarantee, Pearl's badge closes it. */
+/* t1143n: AI reveal, premium Tesla FSD feel — a dark sleek card (Tesla dark UI), Meta blue on the offer (the switch turns Meta blue when on), Tesla red on the choice + guarantee with a soft breathing glow, cream body. The excitement of a new FSD version, not a cream note. */
+@keyframes ai-card-breathe{
+  0%,100%{box-shadow:0 0 0 1px rgba(227,25,55,.28),0 0 26px rgba(227,25,55,.14),0 18px 44px rgba(0,0,0,.5)}
+  50%{box-shadow:0 0 0 1px rgba(227,25,55,.5),0 0 44px rgba(227,25,55,.28),0 18px 44px rgba(0,0,0,.5)}
+}
+/* t1144: the dark card is gone — the AI section is light cream now, same premium
+   paper as the rest of the site. No black, no red glow, no breathing halo. */
+.ai-reveal{max-width:880px;margin:0 auto;padding:clamp(30px,5vw,52px) clamp(20px,4vw,40px);text-align:center;border-radius:20px;
+  background:#fff;
+  border:1px solid #e8e4de;
+  box-shadow:0 12px 32px rgba(16,24,40,.08)}
+.ai-reveal,.ai-reveal .ai-head,.ai-reveal .ai-aside,.ai-reveal .ai-body,.ai-reveal .ai-whale,.ai-reveal .ai-choice,.ai-reveal .ai-offer,.ai-reveal .ai-get,.ai-reveal .ai-video figcaption{font-family:Epilogue,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.ai-head{margin:0;font:400 clamp(28px,5.5vw,40px)/1.15 Schola,Georgia,serif;color:#2b1c10;letter-spacing:.01em}
+.ai-aside{margin:10px 0 0;font:italic 400 clamp(17px,3.8vw,21px)/1.4 Schola,Georgia,serif;color:#6b5a4a}
+.ai-body{margin:18px auto 0;max-width:620px;font:400 16px/1.6 Schola,Georgia,serif;color:#3a2c1e}
+.ai-whale{margin:18px auto 0;max-width:620px;font:italic 400 clamp(18px,4vw,22px)/1.45 Schola,Georgia,serif;color:#2b1c10}
+.ai-choice{margin:18px 0 0;font:700 clamp(30px,6.5vw,40px)/1.15 Schola,Georgia,serif;letter-spacing:.02em}
+.ai-choice .ai-us{color:#0866ff}
+.ai-choice .ai-them{color:#b3122f}
+.ai-video{position:relative;z-index:35;margin:18px auto 0;max-width:480px}
+.ai-video video{display:block;width:100%;height:auto;border-radius:16px;filter:none}
+.ai-video figcaption{margin-top:8px;text-align:center;font:400 15px/1.4 Schola,Georgia,serif;color:#3a2c1e;letter-spacing:.02em}
+.ai-offer{margin:20px auto 0;max-width:620px;font:400 16px/1.6 Schola,Georgia,serif;color:#3a2c1e}
+.ai-offer strong{color:#0866ff}
+.ai-get{margin:18px 0 0;font:400 11px/1.3 Schola,Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:#6b5a4a}
+.ai-list{margin:12px auto 0;padding:0;list-style:none;max-width:520px}
+.ai-list li{margin:8px 0 0;font:400 16px/1.6 Schola,Georgia,serif;color:#3a2c1e}
+.ai-list li:first-child{margin-top:0}
+.ai-list strong{color:#2b1c10}
+.ai-guarantee{margin:22px 0 0;font:500 clamp(17px,3.8vw,20px)/1.45 Epilogue,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2b1c10}
+.ai-logo{margin:22px auto 0;display:block;width:120px;height:120px;filter:drop-shadow(0 4px 12px rgba(43,28,16,.18))}
+.ai-logo-arch{width:200px;height:auto}
+/* t1143d: Pearl's logo under the Journey heading. */
+.bb-journey-logo{margin:18px auto 0;text-align:center;filter:none!important}
+.bb-journey-logo img{display:block;margin:0 auto;width:110px;height:110px}
+/* t1143e: Worth the Journey is the $150k tier — gold leaf on the heading, not a font swap. A slow light sweep across the letters so it feels magical, like light on foil. */
+#tier2{
+  background:linear-gradient(100deg,#8a6a3a 0%,#b08a3e 22%,#e8c877 40%,#f9e7a8 50%,#e8c877 60%,#b08a3e 78%,#8a6a3a 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:tier2-gold 7s ease-in-out infinite;
+}
+@keyframes tier2-gold{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){#tier2{animation:none}}
 #t866-deposit .t866-dep-btn{
   display:inline-block;padding:16px 40px;border:0;background:#BD2333;color:#f6eedb;
   font:700 max(16px,calc(22*var(--k,1px)))/1 Schola,Georgia,serif;letter-spacing:2.5px;text-transform:uppercase;
@@ -535,7 +607,7 @@ html body main.card > .grass-moment{
 }
 .grass-moment .gm-frame{
   width:100%;
-  height:100svh;
+  height:100vh;height:100svh;height:100dvh;
   min-height:320px;
 }
 @media (max-width:760px){
@@ -545,7 +617,7 @@ html body main.card > .grass-moment{
     margin-left:calc(50% - 50vw);
     margin-right:calc(50% - 50vw);
   }
-  .grass-moment .gm-frame{height:100svh}
+  .grass-moment .gm-frame{height:100vh;height:100svh;height:100dvh}
 }
 
 /* Tesla modal: logo and copy sit on a true center axis. */
@@ -682,11 +754,14 @@ html body section.tier.ink .t965-get-list li::before{content:"";position:absolut
 /* t977: Custom Film upgrade under Worth the Stop — clip beside the offer */
 .t977-up{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,3vw,36px);align-items:center;
   width:min(920px,100%);margin:max(28px,calc(36*var(--k,1px))) auto 0;padding:clamp(18px,2.4vw,32px);
-  box-sizing:border-box;background:#fbf6ea;border-top:2px solid #BD2333;border-bottom:2px solid #BD2333}
+  box-sizing:border-box;background:#fbf6ea;border-top:1px solid rgba(139,16,22,.5);border-bottom:1px solid rgba(139,16,22,.5)}
 .t977-up-h{margin:0 0 .55rem;font:italic 400 clamp(1.35rem,2.6vw,2.1rem)/1.15 Schola,Georgia,serif;
   color:#2b1c10;text-wrap:balance}
-.t977-up-offer{margin:0 0 .7rem;font:italic 600 clamp(1.05rem,2vw,1.35rem)/1.3 Schola,Georgia,serif;color:#BD2333}
-.t977-up-desc{margin:0;font:italic 400 clamp(.95rem,1.7vw,1.15rem)/1.45 Schola,Georgia,serif;color:#4a382c}
+/* t1086: premium Meta treatment — deep cover red (139/16/22), upright small
+   caps with wide tracking, hairline above, instead of loud bright-red italic. */
+.t977-up-offer{margin:0 0 .7rem;padding-top:.85rem;border-top:1px solid rgba(139,16,22,.45);
+  font:600 clamp(.92rem,1.5vw,1.05rem)/1.45 Schola,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#8B1016}
+.t977-up-desc{margin:0;font:italic 400 clamp(.95rem,1.7vw,1.15rem)/1.45 Schola,Georgia,serif;color:#000}
 .t977-up-film{margin:0;background:#14110f;overflow:hidden;border:1px solid rgba(26,22,18,.28)}
 .t977-up-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#14110f}
 @media (max-width:700px){
@@ -729,3 +804,150 @@ html body main.card > #jq{overflow:visible;max-width:none;width:100%;position:re
   html body section.tier.ink > .stars i,
   html body section.tier.ink > .star-watch i{width:26px!important;height:24px!important}
 }
+
+/* t1089: film wash removed per user ("remove blur lines") — the reflective
+   bars are gone; the films sit clean with no bars above or below. */
+.bb-vsl-frame{aspect-ratio:auto}
+.bb-vsl-frame .bb-detour-vsl{height:auto}
+
+/* t1111: "We work with" was invisible — cream #f6eedb on the cream paper.
+   The t1090 comment assumed the Tesla plate sits on the dark page
+   background, but the inline callout's copy (.tc-copy) is background:
+   transparent, so it sits on the cream paper, not the dark. Same fix as
+   the wheel heading (t1093): dark brown #392b20, readable on cream. */
+html body .jq-enter.jq-tesla .tc-ww{color:#392b20}
+html body #jq .logo-carousel-heading{color:#392b20}
+
+/* t1092: quiet trust row under "Now serving across Disneyland" — Tesla +
+   Meta marks, muted like the wheel (grayscale/sepia, soft opacity), so the
+   booking section carries the credential without shouting it. */
+.book-trust{display:flex;align-items:center;justify-content:center;gap:20px;margin:6px 0 2px}
+.book-trust .bt-logo{height:20px;width:auto;filter:grayscale(1) sepia(.3);opacity:.75}
+.book-trust .bt-tesla{height:18px}
+.book-trust .bt-sep{width:1px;height:18px;background:rgba(24,18,12,.28)}
+/* t1103: "Meta ads for Tesla installers." — the quiet sub-line under the Meta
+   logo. Small, muted, italic, so it reads as a plain description of what
+   you do, not a headline claim. */
+.book-trust-sub{margin:4px 0 0;text-align:center;font:italic 400 14px/1.4 Schola,Georgia,serif;color:#6b5644;letter-spacing:.02em}
+/* t1109: kill the "smoke" over the Detour film. styles.css:150 puts the
+   letterpress ink filter (filter:url(#ink) — turbulence + blot) on EVERY
+   direct child of a tier, and the Detour VSL figure (.bb-vsl-top) is one.
+   That filter is for TEXT; on a photo it reads as cloudy smoke. The video
+   and frame already had filter:none — but the FIGURE itself carried the
+   ink filter, so the whole film got smoked. Strip it from the video
+   figures (VSL + brand-board media) and the films play clean. */
+html body section.tier.ink > figure.bb-vsl-top,
+html body section.tier.ink > figure.tier-media{filter:none!important}
+/* t1110: the bottle as a SECTION in the lookbook (not a click). Same
+   rhythm as the van/crew figures: the clip looping quietly in a 16:9
+   stage, caption saying what they get. */
+.bb-lookbook .bb-showcase-bottle{margin:1.55rem 0 1.5rem}
+/* t1143h: natural spacing in the Journey lookbook — the figures were kissing (bottle bottom 0, site/van/crew no margin at all). Each section gets breathing room. */
+.bb-lookbook .bb-site{margin:0 0 1.5rem}
+.bb-lookbook .bb-showcase-van{margin:0 0 1.5rem}
+.bb-lookbook .bb-showcase-crew{margin:0 0 1.5rem}
+.bb-lookbook .bb-bottle-stage{position:relative;background:#111;overflow:hidden;aspect-ratio:16/9}
+.bb-lookbook .bb-bottle-film{display:block;width:100%;height:100%;object-fit:cover}
+.bb-lookbook .bb-showcase-bottle figcaption{margin:.65rem 0 0;text-align:center;font:italic 400 1.05rem/1.4 Schola,Georgia,serif;color:#5a4636;letter-spacing:.02em}
+/* t1121: Billy's film as a looping gif in the Journey lookbook. Same 16:9
+   stage as the bottle, no caption. */
+.bb-lookbook .bb-showcase-film{margin:0 0 0}
+.bb-lookbook .bb-film-stage{position:relative;background:#111;overflow:hidden;aspect-ratio:16/9}
+.bb-lookbook .bb-film-gif{display:block;width:100%;height:100%;object-fit:cover}
+/* t1130: bottle as the Journey hero again (below heading, above price, no
+   caption) — the booties montage background is gone. Same 16:9 stage.
+   It's a direct tier child, so the ink filter needs the same filter:none
+   as the VSL or it mottles the video. */
+html body section.tier.ink > figure.bb-showcase-bottle{filter:none!important}
+section.tier .bb-showcase-bottle{margin:1.25rem 0 1.5rem}
+section.tier .bb-bottle-stage{position:relative;background:#111;overflow:hidden;aspect-ratio:16/9}
+section.tier .bb-bottle-film{display:block;width:100%;height:100%;object-fit:cover}
+/* t1142: the bottle clip is framed tight in the source (the bottle's base is
+   below the film's bottom edge in every frame of the 3.5s clip and the
+   poster) — scale the hero video down inside its dark stage so the whole
+   film frame reads as framed, not cropped by the page. */
+html body section.tier.ink > figure.bb-showcase-bottle .bb-bottle-film{transform:scale(.88)}
+/* t1127: scarcity as a Meta-blue pill — obvious, premium, unmistakable.
+   Journey only. */
+/* t1132: the pill is a real button now — pressing it (and only it, not the
+   whole section) triggers the red book for Journey. */
+html body section.tier.ink[aria-labelledby="tier2"] > .tier-scarcity{
+  display:table!important;margin:16px auto 0!important;padding:10px 20px;
+  background:#0866FF;color:#fff!important;border-radius:999px;
+  font-size:12px!important;letter-spacing:.18em!important;
+  border:none;cursor:pointer;font-family:Schola,Georgia,serif;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .2s ease,transform .15s ease;
+}
+html body section.tier.ink[aria-labelledby="tier2"] > .tier-scarcity:hover{background:#0a6cff}
+html body section.tier.ink[aria-labelledby="tier2"] > .tier-scarcity:active{transform:scale(.97)}
+/* t1110: make the serving-line glow feel SPECIAL — the light bar BREATHES.
+   Tesla's red glow slowly pulses (4s, gentle), like a lit light bar
+   breathing. Subtle, premium, alive. Respects reduced motion. Meta stays
+   flat blue, no glow (t1116, per user). */
+@keyframes sl-glow-breathe{
+  0%,100%{filter:drop-shadow(0 0 .25em rgba(227,25,55,.65)) drop-shadow(0 0 .6em rgba(227,25,55,.3))}
+  50%{filter:drop-shadow(0 0 .5em rgba(227,25,55,1)) drop-shadow(0 0 1.2em rgba(227,25,55,.6))}
+}
+/* t1143r: Porsche light removed per user — serving-line Tesla is flat red now, no glow. */
+@media (prefers-reduced-motion: reduce){
+  .sl-tesla-wrap{animation:none}
+}
+/* t1104: the logos live INSIDE the serving sentence — "Now serving [Meta] ads
+   for [Tesla] installers." One line, logos inline at text height replacing
+   the brand names. Flex-wrap so it stacks cleanly on a phone, centred. */
+.serving-line-logos{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:.32em}
+/* t1105: Meta blue #0866FF (inline SVG, solid fill) + Tesla red #E31937 (the
+   wordmark as a mask, red fill + soft glow like the Porsche light bar).
+   Logos sized to cap height (.72em). Two no-wrap chunks so the line takes
+   at most two lines on a phone, with "installers." never orphaned on a
+   third line. */
+/* t1143: let the second chunk wrap on a phone — at 1em the Tesla wordmark
+   pushed "for Tesla installers only." wider than the screen, so it was cut
+   off at both edges. The chunk now breaks after the wordmark, keeping the
+   big Tesla and fitting the screen. */
+.sl-chunk{display:inline-flex;align-items:center;gap:.32em;white-space:nowrap;flex-wrap:nowrap;justify-content:center}
+/* t1143i: "only." stays glued to the right of the Tesla wordmark (one non-wrapping unit) — it must not drop below Tesla. */
+.sl-tesla-only{display:inline-flex;align-items:center;gap:.32em;white-space:nowrap;flex-wrap:nowrap}
+.serving-line-logos .sl-logo{height:.72em;width:auto;flex:none}
+.serving-line-logos .sl-meta{height:.72em}
+.serving-line-logos .sl-tesla{display:inline-block;height:1em;aspect-ratio:595/89;background:#e31937;-webkit-mask-image:url(../assets/logos/tesla-wordmark-t990.webp?v=t990);mask-image:url(../assets/logos/tesla-wordmark-t990.webp?v=t990);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+/* t1107: the glow lives on the WRAPPER, not the masked span — a mask clips
+   everything to the letter shapes, so a drop-shadow on the masked element
+   itself gets cut off and never shows. The wrapper has no mask, so its
+   drop-shadow of the red letters extends outward as a real halo. */
+.sl-tesla-wrap{display:inline-flex}
+
+/* t1094: Journey tier — premium restructure. The description was one dense
+   paragraph (a text wall). Same words, now a scannable list: lead line,
+   four items with breathing room and a small red diamond marker, then the
+   payoff on its own line. Hierarchy + whitespace, not more words. */
+.pkg-brand-list{list-style:none;margin:.1rem 0 .9rem;padding:0;text-align:center}
+.pkg-brand-list li{margin:.5rem 0;font-style:italic}
+/* t1143h: trickle-down sizes, kept after removing "Your website" — the cascade is what makes it feel Michelin 3-star. */
+.pkg-brand-list li:nth-child(1){font-size:1.08em}
+.pkg-brand-list li:nth-child(2){font-size:1em}
+.pkg-brand-list li:nth-child(3){font-size:.92em}
+.pkg-brand-list li::before{content:"◆";display:block;font-size:.45rem;color:#8b1016;margin-bottom:.35rem;letter-spacing:0}
+.package-payoff{margin-top:0}
+
+/* t1096: remove the fat gap between tiers — the divider alone was 44px top
+   + 44px bottom, stacking with the plates' own padding to ~150px of empty
+   cream. Tighten the divider and the tier-to-tier margin. */
+html body .tier-divider{margin:clamp(16px,3vw,24px) auto!important}
+html body section.tier.ink + section.tier.ink{margin-top:clamp(28px,4vw,48px)!important}
+/* t1099: Billy's film never flashes the bar — the control bar is gone entirely.
+   It used to appear on every play/tap/mousemove, then fade after 500ms (the
+   flash). Now it can never render: display:none beats the JS chrome toggling.
+   Tap the video to play/pause; the big play button still shows when paused,
+   and the top-right sound icon still unmutes. */
+html body #jq #watch.jq-vsl-wide .vsl-bar{display:none!important}
+/* t1100: Detour VSL pulled above the price — the film sits right under the
+   tier heading so visitors get it straight away. Full-width 16:9 frame. */
+html body section.tier.ink > figure.bb-vsl-top{margin:22px auto 0;max-width:880px}
+html body section.tier.ink > figure.bb-vsl-top .bb-vsl-frame{border-radius:0;border:0;box-shadow:none;background:transparent}
+/* t1100b: gap STILL there per user — the divider shrink alone wasn't enough.
+   The plates' own top/bottom padding (34px/30px) was half the empty cream.
+   Tighten the plate padding too, and the divider a touch more. */
+html body section.tier.ink{padding-top:clamp(22px,3.5vw,44px)!important;padding-bottom:clamp(20px,3vw,40px)!important}
+html body .tier-divider{margin:clamp(10px,2vw,16px) auto!important}

@@ -208,6 +208,7 @@ function makeNcVideoEl(src) {
   film.defaultMuted = true;
   film.loop = true;
   film.playsInline = true;
+  film.disablePictureInPicture = true;
   film.setAttribute('playsinline', '');
   film.setAttribute('muted', '');
   film.preload = 'none';
@@ -347,6 +348,7 @@ function paintCloth(w, h, seed, ink) {
       const fine = rnd - 0.5;
       const mottle = (big[i] * 0.6 + mid[i] * 0.4) / 255 - 0.5;
       const lum = 1 + 0.17 * hs + 0.17 * vs + 0.1 * weave + 0.07 * fine + 0.18 * mottle;
+      // t1082: original brighter red restored with the circle cover (was the deeper 139/16/22).
       let R = 184 * lum, G = 25 * lum + 4, B = 33 * lum + 3;
       const ex = Math.min(x, w - 1 - x) / w;
       const d = Math.min(ex, ey);
@@ -380,7 +382,8 @@ function paintCloth(w, h, seed, ink) {
           const wear = 1 - 0.32 * tw * tw * (3 - 2 * tw);
           const speck = rnd < 0.05 ? 0.4 : 1;
           a *= wear * speck * (0.86 + 0.14 * Math.min(1, Math.max(0, lum * 1.2 - 0.2)));
-          R += (14 - R) * a; G += (10 - G) * a; B += (10 - B) * a;
+          // t1143g: ink renders as gold foil (warm gold 212/175/105) so the letters catch the glint light as the book turns. Was near-black 14/10/10.
+          R += (212 - R) * a; G += (175 - G) * a; B += (105 - B) * a;
           bv -= a * 26;
         }
       }
@@ -390,7 +393,27 @@ function paintCloth(w, h, seed, ink) {
   }
   cx.putImageData(img, 0, 0);
   bx.putImageData(bim, 0, 0);
-  return { color, bump };
+  /* t1143g: gold-foil maps from the ink mask — metal: white letters on black
+     (metallic gold); rough: dark letters on white (smooth foil, rough cloth).
+     Only built when the cloth carries ink. */
+  let metal = null, rough = null;
+  if (ink) {
+    const tmp = makeCanvas(w, h), tx = tmp.getContext('2d');
+    tx.fillStyle = '#fff'; tx.fillRect(0, 0, w, h);
+    tx.globalCompositeOperation = 'destination-in';
+    tx.drawImage(ink, 0, 0);
+    metal = makeCanvas(w, h); const mx = metal.getContext('2d');
+    mx.fillStyle = '#000'; mx.fillRect(0, 0, w, h);
+    mx.drawImage(tmp, 0, 0);
+    const tmp2 = makeCanvas(w, h), tx2 = tmp2.getContext('2d');
+    tx2.fillStyle = '#595959'; tx2.fillRect(0, 0, w, h);
+    tx2.globalCompositeOperation = 'destination-in';
+    tx2.drawImage(ink, 0, 0);
+    rough = makeCanvas(w, h); const rx = rough.getContext('2d');
+    rx.fillStyle = '#fff'; rx.fillRect(0, 0, w, h);
+    rx.drawImage(tmp2, 0, 0);
+  }
+  return { color, bump, metal, rough };
 }
 
 const SANS = '"Arial Black", "Helvetica Neue", Helvetica, Arial, Roboto, sans-serif';
@@ -433,7 +456,9 @@ function condensedLine(g, text, x, y, px, cond, maxW, align, heavy, track) {
 }
 
 /* Black ink for the front board, after the 1900 guide layout (our own lettering and emblem; no third-party marks):
-   heavy condensed arched title, a large engraved double ring with three lines inside, ÉDITION bottom right. */
+   heavy condensed arched title, a large engraved double ring with three lines inside, ÉDITION bottom right.
+   t1082: reverted to this cover on the user's instruction — he wants the circle
+   and the look back, not the single-wordmark cover. */
 function paintCoverInk(w, h) {
   const c = makeCanvas(w, h), g = c.getContext('2d');
   g.scale(w / 1024, h / 1591);
@@ -1399,6 +1424,13 @@ async function build(THREE, paper, edgesP, canvas) {
   const spineMap = tex(spine.color), spineBump = tex(spine.bump, false);
   const clothMat = (map, bump) => new THREE.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 1.4, roughness: 0.86, metalness: 0 });
   const matCover = clothMat(coverMap, coverBump);
+  /* t1143g: gold foil letters — metalness/roughness maps from the ink mask, so the drifting glint light shimmers across the letters as the book turns (real light physics, not a painted highlight). */
+  if (cover.metal && cover.rough) {
+    matCover.metalnessMap = tex(cover.metal, false);
+    matCover.roughnessMap = tex(cover.rough, false);
+    matCover.metalness = 1;
+    matCover.roughness = 1;
+  }
   const matCloth = clothMat(plainMap, plainBump);
   const matSpine = clothMat(spineMap, spineBump);
   /* a soft light that drifts over the closed cover (reads as moving light on matte cloth, follows the visitor's tilt) */
@@ -1854,7 +1886,7 @@ async function build(THREE, paper, edgesP, canvas) {
   if (TILT) { ctl.tx = ctl.tiltX = TILT[0]; ctl.ty = ctl.tiltY = TILT[1] || 0; }
 
   const NC_CLIP_OPTS = [
-    { src720: '../assets/media/founders/spacex-main-n16-t813v.mp4', src1080: '../assets/media/founders/spacex-main-n16-t813v.mp4', armAt: 0.05, aspect: 9 / 16, once: true }
+    { src720: '../assets/media/founders/spacex-main-n16-t813v2.mp4', src1080: '../assets/media/founders/spacex-main-n16-t813v2.mp4', armAt: 0.05, aspect: 9 / 16, once: true }
   ];
   const setupFullPageFilm = (leaf, opt) => {
     if (!leaf || !leaf.material) return { update() {}, stop() {}, arm() {} };
@@ -2783,6 +2815,7 @@ async function build(THREE, paper, edgesP, canvas) {
      film so desktop letterbox sides stay ambient, never solid black, and
      never run a second decoder. */
   let washRaf = 0, washOn = false;
+  /* t1077: film wash is desktop-only again (see css/intro.css t1077). */
   const washDesktop = () => !!(window.matchMedia && matchMedia('(min-width: 768px) and (min-aspect-ratio: 4/3)').matches);
   const washCanvas = stage && stage.querySelector('.intro-film-wash, .intro-wash-canvas');
   const stopFilmWash = () => {
@@ -2874,15 +2907,65 @@ async function build(THREE, paper, edgesP, canvas) {
     window.__jobsHandoff ||
     window.__jobsHideIntro
   );
+  /* t1144: back to the golden (closed) cover — stop the film, close the book,
+     un-collapse the intro, and show Press play / Skip again. */
+  const backToCover = () => {
+    releaseVslHold('back-to-cover');
+    try { stopBookFilm(); } catch (e) {}
+    try { var bf = window.__oclmBookFilm; if (bf) { bf.pause(); bf.muted = true; } } catch (e) {}
+    root.classList.remove('intro-vsl', 'intro-hold', 'intro-pin', 'intro-await', 'intro-page-ready');
+    try { finishCover(false); } catch (e) {}
+    try { setHidden(false); } catch (e) {}
+    ctl._handing = false;
+    state.done = false;
+    root.classList.remove('intro-handed', 'book-seen');
+    var playBtn = stage.querySelector('.intro-play');
+    if (playBtn) playBtn.removeAttribute('hidden');
+    var skipBtn2 = stage.querySelector('.intro-skip');
+    if (skipBtn2) skipBtn2.removeAttribute('hidden');
+    try { kick(); } catch (e) {}
+    try { window.scrollTo(0, 0); } catch (e) {}
+  };
   const startIntroPin = () => {
+    /* t1073: intro.js owns scroll from here — drop the first-paint lock. */
+    root.classList.remove('intro-early-lock');
     /* t1044: after Skip or film-end, never re-pin the page. The book-open
        gate used to catch the next wheel/touch at the top and lock scroll again. */
     if (introAlreadyReleased()) return;
     applyIntroPinStyles();
     if (window.__oclmHoldBlockers) return;
+    let lastTouchY = null;
     const block = (e) => {
       if (!isIntroPinned()) return;
       if (pinAllowedTarget(e)) return;
+      /* t1144: a real scroll gesture escapes the SpaceX video instead of trapping
+         the visitor for the 8s hold. Scroll UP goes back to the golden (closed)
+         cover; scroll DOWN unlocks (film) or leaves the intro (cover). */
+      if (e.type === 'wheel' && e.deltaY) {
+        if (e.deltaY < 0) backToCover();
+        else if (root.classList.contains('intro-vsl') || root.classList.contains('intro-hold')) releaseVslHold('scroll');
+        else if (typeof skipToSite === 'function') skipToSite();
+        return;
+      }
+      if (e.type === 'touchstart') {
+        var ts = e.touches && e.touches[0];
+        if (ts) lastTouchY = ts.clientY;
+      }
+      if (e.type === 'touchmove') {
+        var tm = e.touches && e.touches[0];
+        if (tm) {
+          if (lastTouchY != null) {
+            if (tm.clientY > lastTouchY + 6) { lastTouchY = tm.clientY; backToCover(); return; }
+            if (tm.clientY < lastTouchY - 6) {
+              lastTouchY = tm.clientY;
+              if (root.classList.contains('intro-vsl') || root.classList.contains('intro-hold')) releaseVslHold('scroll');
+              else if (typeof skipToSite === 'function') skipToSite();
+              return;
+            }
+          }
+          lastTouchY = tm.clientY;
+        }
+      }
       if (e.cancelable) e.preventDefault();
     };
     const clamp = () => {
@@ -3198,7 +3281,13 @@ async function build(THREE, paper, edgesP, canvas) {
     const gTouchEnd = (e) => {
       if (!gateOn || isSkipTarget(e.target)) return;
       const t1 = e.changedTouches && e.changedTouches[0];
-      if (!t1 || gT0 == null) { openFromGesture(); return; }
+      /* t1111: a touchend with no recorded touchstart is NOT a tap — it is
+         the tail of a touch that began before the gate was re-armed (the
+         hold-after-swipe-back: the user swiped down to the hardcover, the
+         gate re-armed mid-touch, and on release this fired openFromGesture
+         and pushed him back to the video). Ignore it. A real tap always
+         has a touchstart first, so gT0 is set. */
+      if (!t1 || gT0 == null) return;
       const dy = Math.abs(t1.clientY - gT0), dx = gX0 == null ? 0 : Math.abs(t1.clientX - gX0);
       if (dy < 28 && dx < 28) openFromGesture();
     };
@@ -3265,6 +3354,14 @@ async function build(THREE, paper, edgesP, canvas) {
       if (!root.classList.contains('intro-await') && !root.classList.contains('intro-page-ready')) return;
       if (awaitOpenedAt && performance.now() - awaitOpenedAt < 480) return;
       closingAwait = true;
+      /* t1111: clear the opening-swipe swallow. openFromGesture sets a ~4.1s
+         swallow (OPEN_MS + 2500) to absorb the opening swipe's momentum, but
+         it was never cleared on close-back — so after swiping back to the
+         hardcover the page stayed dead to scroll for the rest of that
+         window. That is the backwards-scroll glitch: the cover closed but
+         the user could not scroll. The hardcover is pinned at scrollY=0
+         anyway, so there is nowhere for close momentum to leak. */
+      swallowTouch = false; swallowUntil = 0;
       window.__oclmIntroAwaitPlay = false;
       /* Restore the Three.js book (never the wash canvas). Clearing opacity
          to '' reverts to `#intro canvas{opacity:0}` and leaves a blank brown

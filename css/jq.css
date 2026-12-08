@@ -65,7 +65,7 @@
 .bloom-load:focus-visible,.bloom-open:focus-visible,.bloom-media a:focus-visible{outline:3px solid #a04c38;outline-offset:4px}
 .jq:not(.has-bloom-js) .jq-pile,.jq:not(.has-bloom-js) .bloom-open{display:none}
 @media(max-width:760px){
- .jq{width:94vw;margin-left:calc(50% - 47vw)}.jq-stage{aspect-ratio:auto;padding:20px 8px 0;min-height:0}.bloom-brand{position:relative;top:auto;left:auto;right:auto;margin-bottom:24px;padding-bottom:15px}
+ .jq{width:94vw;margin-left:calc(50% - 47vw)}.jq-stage{aspect-ratio:auto;padding:8px 8px 0;min-height:0}.bloom-brand{position:relative;top:auto;left:auto;right:auto;margin-bottom:24px;padding-bottom:15px}
  .jq-quote{position:relative;left:auto;top:auto;width:100%;margin:0 auto 24px}.jq-quote p{font-size:clamp(22px,5.3vw,32px)}.jq-quote p br{display:none}.jq-quote cite{margin-top:15px}
  .bloom-work{position:relative;inset:auto;display:flex;align-items:center;justify-content:center;padding:12px 8px 28px;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
  .bloom-cards{display:contents}.bloom-media{position:relative;left:auto;top:auto;width:100%;padding:7px;transform:rotate(var(--angle));margin:0;box-shadow:0 7px 17px -9px #66543a}
@@ -248,6 +248,7 @@
 /* t986: Pearl's film sits fully on the parchment, after the rocket's fade
    to black — no negative-margin overlap. Even margin above and below. */
 html body #jq .jq-stage{
+  /* t1072: top padding is set by t863.css:69 (loads last, same specificity) — this padding is overridden there; do not tighten here. */
   padding:clamp(1.75rem,5vw,2.75rem) 0!important;
   margin:0!important}
 html body #jq #watch.jq-vsl-wide{margin:0 auto!important}

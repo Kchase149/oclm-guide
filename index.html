@@ -3,39 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/* t1078: dark first-paint background while the intro is on, so the cream paper never flashes yellow on load. Inline so it applies before intro.css finishes downloading. */html.intro-on,html.intro-on body{background:#0e0e10}</style>
 <link rel="canonical" href="https://oclightandmagic.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OC Light and Magic">
 <meta property="og:url" content="https://oclightandmagic.com/">
 <meta property="og:title" content="OC Light and Magic | Marketing for Home Service Businesses">
-<meta property="og:description" content="Bespoke websites, on-location film shoots and founder films for home service businesses. Three courses: Worth the Stop $7,500 + $1,500/mo Local SEO, Worth the Detour $25,000, Worth the Journey $150,000. Based in Costa Mesa, CA. Now serving across Disneyland.">
+<meta property="og:description" content="Bespoke websites, on-location film shoots and founder films for home service businesses. Three courses: Worth the Stop $7,500 + $1,500 USD/mo Local SEO, Worth the Detour $25,000 USD, Worth the Journey $150,000 USD. Based in Costa Mesa, CA. Now serving across Disneyland.">
 <meta property="og:image" content="https://oclightandmagic.com/assets/og/og-image-t767.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OC Light &amp; Magic guidebook: a red Guide to Marketing, Edition 2026.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OC Light and Magic | Marketing for Home Service Businesses">
-<meta name="twitter:description" content="Bespoke websites, on-location film shoots and founder films for home service businesses. From $7,500 + $1,500/mo Local SEO. Based in Costa Mesa, CA. Now serving across Disneyland.">
+<meta name="twitter:description" content="Bespoke websites, on-location film shoots and founder films for home service businesses. From $7,500 + $1,500 USD/mo Local SEO. Based in Costa Mesa, CA. Now serving across Disneyland.">
 <meta name="twitter:image" content="https://oclightandmagic.com/assets/og/og-image-t767.jpg">
 <title>OC Light and Magic | Marketing for Home Service Businesses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<meta name="description" content="Bespoke websites, on-location film shoots and founder films for home service businesses. Three courses: Worth the Stop $7,500 + $1,500/mo Local SEO, Worth the Detour $25,000, Worth the Journey $150,000. Based in Costa Mesa, CA. Now serving across Disneyland.">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet">
+<meta name="description" content="Bespoke websites, on-location film shoots and founder films for home service businesses. Three courses: Worth the Stop $7,500 + $1,500 USD/mo Local SEO, Worth the Detour $25,000 USD, Worth the Journey $150,000 USD. Based in Costa Mesa, CA. Now serving across Disneyland.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=t827">
-<link rel="stylesheet" href="css/intro.css?v=t1064">
-<link rel="stylesheet" href="css/experience.css?v=t1038">
-<link rel="stylesheet" href="css/jq.css?v=t1002">
-<link rel="stylesheet" href="css/t990.css?v=t1064">
+<link rel="stylesheet" href="styles.css?v=t1066">
+<link rel="stylesheet" href="css/intro.css?v=t1079">
+<link rel="stylesheet" href="css/experience.css?v=t1065">
+<link rel="stylesheet" href="css/jq.css?v=t1072">
+<link rel="stylesheet" href="css/t990.css?v=t1151">
 <link rel="stylesheet" href="css/starclips.css?v=t788">
-<link rel="stylesheet" href="css/contractors.css?v=t895">
+<link rel="stylesheet" href="css/contractors.css?v=t1078">
 <link rel="stylesheet" href="css/t840-mobile.css?v=t840">
-<link rel="stylesheet" href="css/t848-tiers.css?v=t1048">
-<link rel="stylesheet" href="css/t863.css?v=t1048">
+<link rel="stylesheet" href="css/t848-tiers.css?v=t1069">
+<link rel="stylesheet" href="css/t863.css?v=t1149">
 <script>
 /* Intro gate: runs before first paint, so nothing jumps. No JS = no intro (the spacer stays display:none).
    Skipped for reduced motion and deep links (non-contact hashes). Contact hashes are cleared so refresh can show the book.
@@ -46,7 +47,7 @@
     var teslaOpen=tesla&&!tesla.hasAttribute('hidden')&&tesla.classList.contains('is-open');
     /* t1044: always drop every intro scroll-lock class. A leftover intro-pin /
        intro-await / intro-hold used to keep overflow:hidden and body fixed. */
-    d.classList.remove('intro-on','intro-lock','intro-handed','jobs-pin-lock','pinks-pin-lock','intro-hold','intro-vsl','intro-pin','intro-await','intro-page-ready','intro-ceremony','intro-await-grow','intro-await-settled');
+    d.classList.remove('intro-on','intro-lock','intro-handed','jobs-pin-lock','pinks-pin-lock','intro-hold','intro-vsl','intro-pin','intro-await','intro-page-ready','intro-ceremony','intro-await-grow','intro-await-settled','intro-early-lock');
     if(!teslaOpen){
       d.classList.remove('t863-modal-open');
       d.style.overflow='';d.style.touchAction='';d.style.overscrollBehavior='';
@@ -116,11 +117,21 @@
   if(oncePerSession&&!/[?&]replay/.test(q)){if(sessionStorage.getItem('oclm-intro-seen'))return;sessionStorage.setItem('oclm-intro-seen','1');}
   d.classList.add('intro-on');
   d.classList.remove('intro-lock','intro-hold','intro-vsl','intro-await','intro-page-ready','intro-pin');
+  /* t1073: lock scroll from first paint until intro.js takes over. On a fast
+     load the book poster paints before three.js loads and the scroll gate
+     attaches — a quick swipe in that gap scrolled the page past the book
+     to the green lawn. Class-based (not inline style): the t989 rule below
+     forces overflow:visible!important, which beats an inline style. The
+     t989 rule excludes this class, and startIntroPin removes it when
+     intro.js takes over. Released by the same paths that release intro.js's
+     own pin (__oclmUnlockPage / releaseAwaitPin / releaseVslHold) and by
+     the waitForBook failsafe below. Deep links skip the lock. */
+  if(!direct){d.classList.add('intro-early-lock');}
   /* t987: first paint is the 3D book (closed, then it opens in place). Scroll
      stays free; never enter the hold until a real tap on Press play. */
   window.__oclmIntroFreeScroll = true;
   /* t983: size the intro to the visible viewport (iOS Chrome toolbars). */
-  var syncVh=function(){try{var vv=(window.visualViewport&&window.visualViewport.height)||0;var ih=window.innerHeight||0;var h=Math.max(vv,ih);if(h>0)d.style.setProperty('--oclm-vh',Math.round(h)+'px');}catch(e){}};
+  var syncVh=function(){try{var vv=window.visualViewport;if(vv&&vv.scale&&Math.abs(vv.scale-1)>0.01)return;var vh=(vv&&vv.height)||0;var ih=window.innerHeight||0;var h=Math.max(vh,ih);if(h>0)d.style.setProperty('--oclm-vh',Math.round(h)+'px');}catch(e){}};
   syncVh();
   addEventListener('resize',syncVh);
   try{if(window.visualViewport){visualViewport.addEventListener('resize',syncVh);} }catch(e){}
@@ -142,7 +153,7 @@
     var key=ar<=0.8?'390x844':ar<=1.4?'1100x900':ar<=1.7?'1440x900':'1920x1080';
     return 'assets/intro-poster-'+key+(hi?'@2x':'')+'.webp?v=t1058';};
   pre('preload',posterPick(),'image',{type:'image/webp',fetchPriority:'high',onload:rest,onerror:rest});
-  pre('modulepreload','js/intro.js?v=t1064');
+  pre('modulepreload','js/intro.js?v=t1088');
   addEventListener('DOMContentLoaded',function(){var el=document.getElementById('intro');if(!el)return;var mark=function(e){if(e.target&&e.target.closest&&e.target.closest('.intro-skip,.intro-play'))return;window.__oclmPendingBookOpen=true;};el.addEventListener('click',mark,{passive:true});el.addEventListener('touchend',mark,{passive:true});},{once:true});
   pre('modulepreload','js/vendor/three.module.min.js');
   setTimeout(rest,1200);
@@ -159,7 +170,7 @@
       var o=document.getElementById('intro'); if(o)o.remove();
     }, ms);
   })(20000, 1);
-}catch(e){console.error('[intro] gate failed; showing the site without the intro.',e);if(window.__oclmUnlockPage)window.__oclmUnlockPage();else d.classList.remove('intro-on','intro-lock')}})();
+}catch(e){console.error('[intro] gate failed; showing the site without the intro.',e);if(window.__oclmUnlockPage)window.__oclmUnlockPage();else d.classList.remove('intro-on','intro-lock','intro-early-lock')}})();
 </script>
 <style id="rushpop-css">
 .rp-veil{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(24,18,12,.58);backdrop-filter:blur(2px);opacity:0;transition:opacity .22s ease}
@@ -227,20 +238,124 @@
   <!-- ornamental rule between sections -->
   <symbol id="orn" viewBox="0 0 160 20"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path id="orn-half" d="M73 10c-5-5.5-9.5-5.5-14 0s-9 5.5-13.5 0-9-5.5-13.5 0-8.5 5-12.5 1.2c-2.6-2.5-1-6 1.8-5 2 .7 1.6 3.4-.3 3.3M20.5 10H8"/><use href="#orn-half" transform="matrix(-1 0 0 1 160 0)"/></g><path d="M80 5.2 84.2 10 80 14.8 75.8 10z" fill="currentColor"/><circle cx="4.5" cy="10" r="1.2" fill="currentColor"/><circle cx="155.5" cy="10" r="1.2" fill="currentColor"/></symbol>
 </svg>
-<main class="card">
-
-  <!-- t963: the grass aerial returns as its own section after the book (the book page now plays the SpaceX film) -->
-  <section id="grass-moment" class="grass-moment" aria-label="A freshly cut lawn, filmed from above">
-    <div class="gm-frame">
-      <div class="gm-crop">
-        <img class="gm-poster" id="grassPoster" src="assets/media/naturescall/nc-grass-poster-t875.webp" alt="" width="1920" height="1080" decoding="async" aria-hidden="true">
-        <video class="gm-vid" muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback poster="assets/media/naturescall/nc-grass-poster-t875.webp" aria-hidden="true">
-          <source src="assets/media/naturescall/nc-grass-720-t875.mp4" type="video/mp4" media="(max-width: 900px)">
-          <source src="assets/media/naturescall/nc-grass-1080-t875.mp4" type="video/mp4">
-        </video>
+  <section class="hero-track" id="heroTrack">
+    <div class="hero-stage" id="heroStage">
+      <div class="grass" role="img" aria-label="Aerial view of a house with a cleaning van in the driveway"></div>
+      <div class="pearl" id="pearl">
+        <img class="pearl-img" src="assets/media/pearls/pearl-screen-t1145.webp" alt="Pearl's website: The Finest Cleaners in All the Land">
+        <div class="hint">Scroll to enter<span aria-hidden="true">&#8964;</span></div>
       </div>
     </div>
   </section>
+
+  <style>
+  .hero-track { position: relative; width: 100vw; height: 100vh; height: 100svh; margin: 0; padding: 0; border: 0; z-index: 35; }
+  .hero-stage { position: relative; height: 100%; overflow: hidden; isolation: isolate; background: #1a58d0; }
+  .grass { position: absolute; inset: 0; z-index: 1; background: url("assets/media/naturescall/nc-grass-poster-t875.webp") center / cover no-repeat; }
+  .pearl { position: absolute; inset: 0; z-index: 2; background: #1a58d0; opacity: 1; will-change: opacity; mix-blend-mode: normal; filter: none; }
+  .pearl-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .pearl .hint { position: absolute; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); text-align: center; color: #fff; letter-spacing: .12em; font-size: 13px; }
+  .pearl .hint span { display: block; font-size: 20px; line-height: 1; }
+  .hero-stage::before, .hero-stage::after, .pearl::before, .pearl::after { content: none !important; }
+  @media (prefers-reduced-motion: reduce) { .hero-track { height: 100svh; } }
+  </style>
+
+        <script>
+  (function () {
+    var track = document.getElementById('heroTrack');
+    var pearl = document.getElementById('pearl');
+    if (!track || !pearl) return;
+    var done = false;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { pearl.style.display = 'none'; return; }
+  // Returning visitors skip the Pearl: just the grass shot, no lock, no dissolve.
+  var SEEN_KEY = 'oclm-pearl-seen';
+  var seen = false;
+  try { seen = !!localStorage.getItem(SEEN_KEY); } catch (_) {}
+  if (seen) { pearl.style.display = 'none'; return; }
+    var NEED = 320;            // pixels of swipe needed to finish. Lower = fewer swipes.
+    var progress = 0, lastY = 0, locked = false;
+
+    function heroTop() { return track.getBoundingClientRect().top; }
+    function atHero() { return !done && heroTop() <= 1; }
+
+    function setLock(on) {
+      if (on === locked) return;
+      locked = on;
+      document.documentElement.style.overflow = on ? 'hidden' : '';
+      document.body.style.overflow = on ? 'hidden' : '';
+    }
+
+    function render() {
+      var e = progress * progress * (3 - 2 * progress);
+      pearl.style.opacity = 1 - e;
+      if (progress >= 1 && !done) {
+        done = true;
+        pearl.style.display = 'none';
+        try { localStorage.setItem(SEEN_KEY, '1'); } catch (_) {}
+        // Admire the green: stay locked on the grass for a beat, then glide to the
+        // content so the visitor is not left hand-scrolling a full screen of grass.
+        setTimeout(function () {
+          setLock(false);
+          var main = document.querySelector('main');
+          if (main) { try { main.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) { main.scrollIntoView(); } }
+        }, 1200);
+      }
+    }
+    function add(amount) { progress = Math.min(1, Math.max(0, progress + amount)); render(); }
+
+    // The page stops at the hero and can't scroll past it until the dissolve is done.
+    // overflow:hidden (not a scroll snap-back) so a fling's momentum can't fight it and jitter.
+    window.addEventListener('scroll', function () {
+      if (done) return;
+      var t = heroTop();
+      if (t <= 1) {
+        if (t < 0) window.scrollBy(0, t);   // align the hero exactly to the top
+        setLock(true);
+      } else {
+        setLock(false);
+      }
+    }, { passive: true });
+
+    // Phone: finger movement drives the dissolve
+    window.addEventListener('touchstart', function (e) { lastY = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      var y = e.touches[0].clientY, dy = lastY - y; lastY = y;
+      if (!atHero()) return;
+      if (dy < 0 && progress <= 0) { setLock(false); return; }   // swiping back up at the start: unlock so the page scrolls up
+      e.preventDefault();
+      setLock(true);
+      add(dy / NEED);
+    }, { passive: false });
+
+    // Desktop: wheel drives the dissolve (capped so one hard flick can't finish it)
+    window.addEventListener('wheel', function (e) {
+      if (!atHero()) return;
+      if (e.deltaY < 0 && progress <= 0) { setLock(false); return; }
+      e.preventDefault();
+      setLock(true);
+      add(Math.max(-40, Math.min(40, e.deltaY)) / NEED);
+    }, { passive: false });
+
+    // Keyboard, so nobody is trapped
+    window.addEventListener('keydown', function (e) {
+      if (!atHero()) return;
+      if ([' ', 'ArrowDown', 'PageDown'].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      setLock(true);
+      add(0.34);
+    });
+
+    // Tapping the hint also advances it
+    var hint = pearl.querySelector('.hint');
+    if (hint) hint.addEventListener('click', function () { if (atHero()) { setLock(true); add(0.5); } });
+
+    window.addEventListener('load', function () { if (!done) setLock(heroTop() <= 1); });
+  })();
+  </script>
+
+<main class="card">
+
+
 
   <section class="jq" id="jq" aria-label="Marketing for contractors, now serving across Disneyland">
   <div class="jq-track">
@@ -248,16 +363,17 @@
       <div class="tesla-callout jq-tesla-callout">
         <div class="tc-frame">
           <figure class="tc-photo">
-            <img src="assets/logos/tesla-installer-home-t767-1200.webp" srcset="assets/logos/tesla-installer-home-t767-640.webp 640w, assets/logos/tesla-installer-home-t767-960.webp 960w, assets/logos/tesla-installer-home-t767-1200.webp 1200w" sizes="(max-width: 700px) 100vw, min(100vw, 1100px)" alt="A modern home with Tesla solar panels and a Tesla in the driveway" width="1200" height="799" loading="lazy" decoding="async">
+            <img src="assets/logos/tesla-installer-home-t767-1200.webp" srcset="assets/logos/tesla-installer-home-t767-640.webp 640w, assets/logos/tesla-installer-home-t767-960.webp 960w, assets/logos/tesla-installer-home-t767-1200.webp 1200w, assets/logos/tesla-installer-home-t767-1440.webp 1440w, assets/logos/tesla-installer-home-t767-1920.webp 1920w, assets/logos/tesla-installer-home-t767-2560.webp 2560w" sizes="100vw" alt="A modern home with Tesla solar panels and a Tesla in the driveway" width="1200" height="799" loading="lazy" decoding="async">
           </figure>
           <div class="tc-copy">
             <div class="tc-brand">
-              <img class="tc-logo" src="assets/logos/tesla-energy-mark-t757.png" alt="" width="584" height="221" loading="lazy" decoding="async">
-              <p class="tc-cert">Certified Installer</p>
+              <p class="tc-ww">We work with</p>
+              <img class="tc-logo" src="assets/logos/tesla-energy-mark-t757.png" alt="Tesla Energy" width="584" height="221" loading="lazy" decoding="async">
+              <p class="tc-cert">Certified Installers</p>
+              <img class="tc-pearl-badge" src="assets/logos/pearls-t767.webp" alt="Pearl's Luxury Deep Cleaning" width="110" height="110" loading="lazy" decoding="async">
+              <p class="tc-guarantee">100% guaranteed</p>
             </div>
-            <h2 id="tesla-callout-h" class="tc-h">Are you a Tesla Energy Certified Installer?</h2>
-            <p class="tc-line">We’re building marketing for certified installers. Talk to us for a custom quote.</p>
-            <p class="tc-cta"><a href="#contact" id="tesla-book" data-package="Tesla Energy Certified Installer">Book a call</a></p>
+            <!-- t1142: pill moved to the bottom of the Stop (1-star) tier. -->
           </div>
         </div>
       </div>
@@ -265,7 +381,7 @@
     <div class="jq-stage">
       <div class="jq-vsl media-slot jq-vsl-wide" id="watch" data-slot="video-16x9">
         <img class="vsl-cover" src="assets/media/pearls/pearls-poster-t898.webp" width="1280" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <video id="vsl" src="assets/media/pearls/pearls-film-t962.mp4?v=t962" poster="assets/media/pearls/pearls-poster-t898.webp" muted playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="The Short Story of Pearl’s: Billy Nick, founder of Pearl’s Luxury Deep Cleaning"></video>
+        <video id="vsl" src="assets/media/pearls/pearls-film-t962.mp4?v=t962" poster="assets/media/pearls/pearls-poster-t898.webp" muted playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="The Short Story of Pearl’s: Billy Nick, founder of Pearl’s Luxury Deep Cleaning" disablepictureinpicture></video>
         <canvas class="vsl-picture" width="1280" height="720" aria-hidden="true"></canvas>
         <button type="button" class="vsl-play" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.2 5.5v13l10.5-6.5z"/></svg></button>
         <button type="button" class="vsl-enable-sound" hidden aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.2 9.2a3.2 3.2 0 0 1 0 5.6M17.6 7a6 6 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
@@ -281,39 +397,31 @@
       </div>
     </div>
     <div class="north-stars" id="north-stars">
-    <h2 class="logo-carousel-heading" id="logo-carousel-heading">Our philosophies come from those who work in</h2>
+    <h2 class="logo-carousel-heading" id="logo-carousel-heading">Our philosophy comes from</h2>
     <section class="logo-carousel logo-row-three" aria-labelledby="logo-carousel-heading">
       <div class="logo-track">
         <ul class="logo-set">
-          <li><img class="logo-pearls" src="assets/logos/pearls-t767.webp?v=t767" alt="Pearl’s Luxury Deep Cleaning" width="56" height="56" loading="eager" decoding="sync" draggable="false"></li>
-          <li><img class="logo-pinks" src="assets/logos/pinks.svg?v=t990" alt="Pink’s Cleaning" width="180" height="80" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-tesla" src="assets/logos/tesla-wordmark-t990.webp?v=t990" alt="Tesla" width="595" height="89" loading="eager" decoding="sync" draggable="false"></li>
           <li><img class="logo-fourseasons" src="assets/logos/four-seasons-t875.svg" alt="Four Seasons" width="220" height="102" loading="eager" decoding="sync" draggable="false"></li>
           <li><img class="logo-spacex" src="assets/logos/spacex-wordmark.svg?v=t729" alt="SpaceX" width="150" height="36" loading="eager" decoding="sync" draggable="false"></li>
-          <li><img class="logo-tesla" src="assets/logos/tesla-wordmark-t990.webp?v=t990" alt="Tesla" width="595" height="89" loading="eager" decoding="sync" draggable="false"></li>
           <li><img class="logo-meta" src="assets/logos/meta-t1064.svg?v=t1064" alt="Meta" width="948" height="191" loading="eager" decoding="sync" draggable="false"></li>
         </ul>
         <ul class="logo-set" aria-hidden="true">
-          <li><img class="logo-pearls" src="assets/logos/pearls-t767.webp?v=t767" alt="" width="56" height="56" loading="eager" decoding="sync" draggable="false"></li>
-          <li><img class="logo-pinks" src="assets/logos/pinks.svg?v=t990" alt="" width="180" height="80" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-tesla" src="assets/logos/tesla-wordmark-t990.webp?v=t990" alt="" width="595" height="89" loading="eager" decoding="sync" draggable="false"></li>
           <li><img class="logo-fourseasons" src="assets/logos/four-seasons-t875.svg" alt="" width="220" height="102" loading="eager" decoding="sync" draggable="false"></li>
           <li><img class="logo-spacex" src="assets/logos/spacex-wordmark.svg?v=t729" alt="" width="150" height="36" loading="eager" decoding="sync" draggable="false"></li>
-          <li><img class="logo-tesla" src="assets/logos/tesla-wordmark-t990.webp?v=t990" alt="" width="595" height="89" loading="eager" decoding="sync" draggable="false"></li>
           <li><img class="logo-meta" src="assets/logos/meta-t1064.svg?v=t1064" alt="" width="948" height="191" loading="eager" decoding="sync" draggable="false"></li>
         </ul>
         <ul class="logo-set" aria-hidden="true">
-          <li><img class="logo-pearls" src="assets/logos/pearls-t767.webp?v=t767" alt="" width="56" height="56" loading="eager" decoding="sync" draggable="false"></li>
-          <li><img class="logo-pinks" src="assets/logos/pinks.svg?v=t990" alt="" width="180" height="80" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-tesla" src="assets/logos/tesla-wordmark-t990.webp?v=t990" alt="" width="595" height="89" loading="eager" decoding="sync" draggable="false"></li>
           <li><img class="logo-fourseasons" src="assets/logos/four-seasons-t875.svg" alt="" width="220" height="102" loading="eager" decoding="sync" draggable="false"></li>
           <li><img class="logo-spacex" src="assets/logos/spacex-wordmark.svg?v=t729" alt="" width="150" height="36" loading="eager" decoding="sync" draggable="false"></li>
-          <li><img class="logo-tesla" src="assets/logos/tesla-wordmark-t990.webp?v=t990" alt="" width="595" height="89" loading="eager" decoding="sync" draggable="false"></li>
           <li><img class="logo-meta" src="assets/logos/meta-t1064.svg?v=t1064" alt="" width="948" height="191" loading="eager" decoding="sync" draggable="false"></li>
         </ul>
         <ul class="logo-set" aria-hidden="true">
-          <li><img class="logo-pearls" src="assets/logos/pearls-t767.webp?v=t767" alt="" width="56" height="56" loading="eager" decoding="sync" draggable="false"></li>
-          <li><img class="logo-pinks" src="assets/logos/pinks.svg?v=t990" alt="" width="180" height="80" loading="eager" decoding="sync" draggable="false"></li>
+          <li><img class="logo-tesla" src="assets/logos/tesla-wordmark-t990.webp?v=t990" alt="" width="595" height="89" loading="eager" decoding="sync" draggable="false"></li>
           <li><img class="logo-fourseasons" src="assets/logos/four-seasons-t875.svg" alt="" width="220" height="102" loading="eager" decoding="sync" draggable="false"></li>
           <li><img class="logo-spacex" src="assets/logos/spacex-wordmark.svg?v=t729" alt="" width="150" height="36" loading="eager" decoding="sync" draggable="false"></li>
-          <li><img class="logo-tesla" src="assets/logos/tesla-wordmark-t990.webp?v=t990" alt="" width="595" height="89" loading="eager" decoding="sync" draggable="false"></li>
           <li><img class="logo-meta" src="assets/logos/meta-t1064.svg?v=t1064" alt="" width="948" height="191" loading="eager" decoding="sync" draggable="false"></li>
         </ul>
       </div>
@@ -322,7 +430,7 @@
     <div class="work-bridge">
       <p class="work-bridge-lead">See our</p>
       <figure class="jobs-products-feature">
-        <video class="jobs-products-loop" data-showreel-loop muted loop playsinline preload="none" width="360" height="640" poster="assets/media/bloom/approved/jobs-marketing-t787.webp" aria-label="Steve Jobs on making insanely great marketing">
+        <video class="jobs-products-loop" data-showreel-loop muted loop playsinline preload="none" width="360" height="640" poster="assets/media/bloom/approved/jobs-marketing-t787.webp" aria-label="Steve Jobs on making insanely great marketing" disablepictureinpicture>
           <source src="assets/media/bloom/approved/jobs-marketing-t787.mp4" type="video/mp4">
         </video>
       </figure>
@@ -332,9 +440,8 @@
 <section class="tier ink" aria-labelledby="tier1">
     <p class="course">Appetizer</p>
     <h2 id="tier1">Worth the Stop</h2>
-    <p class="price" id="t990-stop-price"><span class="p-cur">$</span><span class="p-num" data-base="7,500">7,500</span> <span class="price-mo">+ $1,500/mo</span><span class="t990-price-with" hidden> with Custom Film · $20,000 + $1,500/mo</span></p>
-    <p class="pkg-desc package-summary">Your business, beautifully shown. Website and Ongoing Local SEO included.</p>
-    <button type="button" class="stars tier-stars-u star-watch" data-film="assets/media/star1-t813v.mp4?v=t813v" data-poster="assets/media/star1-poster.webp?v=t788" aria-label="Watch the one-star film" aria-haspopup="dialog"><span class="sw-icons" aria-hidden="true"><i></i></span><span class="sw-lbl">Watch</span></button>
+    <p class="price" id="t990-stop-price"><span class="p-cur">$</span><span class="p-num" data-base="7,500">7,500</span> <span class="price-mo">+ $1,500 USD/mo</span><span class="t990-price-with" hidden> with Custom Film · $20,000 USD + $1,500 USD/mo</span></p>
+    <img class="fs-tree-watch" src="assets/logos/four-seasons-tree-t1144.svg" alt="" width="44" height="16" loading="lazy" decoding="async"><button type="button" class="stars tier-stars-u star-watch" data-film="assets/media/star1-t813v.mp4?v=t813v" data-poster="assets/media/star1-poster.webp?v=t788" aria-label="Watch the one-star film" aria-haspopup="dialog"><span class="sw-icons" aria-hidden="true"><i></i></span><span class="sw-lbl">Watch</span></button>
     <figure class="tier-media tm-brand">
       <div class="tm-frame tm-brand-frame">
         <article class="brand-board deliver-board" aria-label="Website and on-location shoot">
@@ -342,11 +449,11 @@
           <div class="bb-merch bb-deliver">
             <figure class="bb-wide bb-site-hero">
               <div class="bb-site-stage">
-                <video class="bb-site-film" data-showreel-loop muted loop playsinline webkit-playsinline preload="none" poster="assets/media/pearls/pinks-site-scroll.jpg" width="720" height="450" aria-label="Pink’s website, scrolling from the hero to the footer">
+                <video class="bb-site-film" data-showreel-loop muted loop playsinline webkit-playsinline preload="none" poster="assets/media/pearls/pinks-site-scroll.jpg" width="720" height="450" aria-label="Pink’s website, scrolling from the hero to the footer" disablepictureinpicture>
                   <source src="assets/media/pearls/pinks-site-scroll.mp4" type="video/mp4">
                 </video>
               </div>
-              <figcaption class="bb-dl"><span class="bb-dl-k">Your website</span><span class="bb-dl-l">A bespoke site, built around your own photography</span></figcaption>
+              <!-- t1087: caption removed per user; kicker stays -->
             </figure>
           </div>
         </article>
@@ -355,17 +462,34 @@
     <div class="t977-up">
       <div class="t977-up-film-block">
         <figure class="t977-up-film">
-          <video class="t977-up-video" data-showreel-loop muted loop playsinline webkit-playsinline preload="none" width="1280" height="720" poster="assets/media/boards/pinks-header-poster-t896.webp" aria-label="Pink’s cinematic film, a reference for the Custom Film upgrade">
-            <source src="assets/media/boards/pinks-header-t896.mp4" type="video/mp4">
+          <video class="t977-up-video" data-showreel-loop muted loop playsinline webkit-playsinline preload="none" width="1280" height="720" poster="assets/media/boards/pinks-header-poster-t1073.webp" aria-label="Pink’s cinematic film, a reference for the Custom Film upgrade" disablepictureinpicture>
+            <source src="assets/media/boards/pinks-header-t1073.mp4" type="video/mp4">
           </video>
         </figure>
+        <!-- t1097: the text is gone — the button IS the offer now. Premium
+             two-line button (Meta-clean): the question + price on top, the
+             film description as a quiet sub-line, soft rounded card. -->
         <div class="t977-up-copy">
-          <p class="t977-up-offer">Custom Film upgrade · $12,500</p>
-          <p class="t977-up-caption">A cinematic film, shot at a luxury home that fits your brand.</p>
+          <!-- t1128: label is the reason now — no price until they flip it on.
+               The price appears only in the Stripe-style confirmation row below. -->
           <button type="button" class="t990-add-film" id="t990-add-film" aria-pressed="false">
-            <span class="t990-add-off">+ Add Custom Film upgrade (+$12,500)</span>
-            <span class="t990-add-on">Added ✓ Custom Film upgrade</span>
+            <!-- t1144: rubber-hose arrow — its butt sits on the LEFT side of the on/off switch, and it points up at the film. -->
+            <span class="t990-switch-arrow" aria-hidden="true"><svg viewBox="0 0 40 60"><path d="M32 56 C 28 42, 20 26, 12 8" fill="none" stroke="#8a7a68" stroke-width="3" stroke-linecap="round"/><path d="M12 8 L5 19 M12 8 L21 15" fill="none" stroke="#8a7a68" stroke-width="3" stroke-linecap="round"/></svg></span>
+            <span class="t990-add-text">
+              <span class="t990-add-q">Tired of competitors underbidding you<br>by 10%?</span>
+            </span>
+            <span class="t990-add-toggle" aria-hidden="true"><span class="t990-add-knob"></span></span>
           </button>
+          <div class="t990-add-confirm" id="t990-add-confirm" hidden>
+            <span class="t990-add-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <circle class="t990-check-ring" cx="12" cy="12" r="10" stroke="#30B566" stroke-width="2"/>
+                <path class="t990-check-mark" d="M7.5 12.5l3 3 6-6.5" stroke="#30B566" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="t990-add-confirm-text">Custom film added</span>
+            <span class="t990-add-confirm-price" id="t990-add-confirm-price">$0</span> <span class="t990-usd">USD</span>
+          </div>
         </div>
       </div>
       <div class="t1006-seo" id="t1006-seo">
@@ -384,62 +508,48 @@
           </div>
         </figure>
         <div class="t1006-seo-copy">
-          <p class="t1006-seo-included">Included with Worth the Stop</p>
-          <p class="t1006-seo-offer">Ongoing Local SEO · $1,500/month</p>
-          <ul class="t1014-seo-list">
-            <li>Show up at the top of Google Maps in every city you serve</li>
-            <li>More 5-star reviews, collected for you, so you beat the competitor down the street</li>
-            <li>Monthly report with calls, leads, and where you rank</li>
+          <!-- t1143: the offer line is the dropdown now — only clicking the "Ongoing Local SEO" text opens it; the maps, the title and the rest of the section do nothing. -->
+          <details class="t1006-seo-details">
+            <summary class="t1006-seo-offer">Ongoing Local SEO · $1,500 <span class="cur">USD</span>/month</summary>
+            <ul class="t1006-seo-points">
+            <li>Show up at the top of Google Maps in every city you serve.</li>
+            <li>More 5-star reviews, collected for you, so you beat the competitor down the street.</li>
+            <li>Monthly report with calls, leads, and where you rank.</li>
+            <li>Cancel anytime before the next billing cycle.</li>
           </ul>
+          </details>
         </div>
       </div>
     </div>
-    <div class="inc-dd" id="package-1-included">
-<div class="inc-layout">
-<details class="inc-all"><summary class="inc-all-sum"><span>Everything included</span><span class="inc-n">5</span></summary>
-<ul class="inc-labels">
-<li><details name="stop-inc"><summary>On-location photo shoot</summary><p>Your crew, trucks and work, photographed on site. No stock photos.</p></details></li>
-<li><details name="stop-inc"><summary>A bespoke website</summary><p>Designed around your own footage. Hosting and care included.</p></details></li>
-<li><details name="stop-inc"><summary>Art direction &amp; copy</summary><p>We set the look and write every word.</p></details></li>
-<li><details name="stop-inc"><summary>Revisions</summary><p>Rounds of refinement before launch.</p></details></li>
-<li><details name="stop-inc"><summary>Ongoing Local SEO</summary><p>$1,500/month, included. We help you show up at the top of Google Maps in every city you serve. Cancel anytime before the next billing cycle.</p></details></li>
-</ul>
-</details>
-</div></div>
+  <!-- t1144: Four Seasons mark at the bottom of Worth the Stop (inside the tier, not between tiers). -->
+  <div class="after-stop-mark" aria-hidden="true"><img src="assets/logos/four-seasons-t875.svg" alt="" width="220" height="102" loading="lazy" decoding="async"></div>
+  <p class="reserve-line"><span class="reserve-line-1">Like the Four Seasons, we start with a reservation. Ours is <span class="reserve-price">$2,000</span>.</span><span class="reserve-line-2">It holds your spot, and every dollar is credited toward your package. Non-refundable.</span></p>
+  <div class="fs-line" aria-hidden="true"><span></span><img src="assets/logos/four-seasons-tree-t1144.svg" alt="" width="44" height="16" loading="lazy" decoding="async"><span></span></div>
   </section>
 
+  <hr class="tier-divider" aria-hidden="true">
+
   <section class="tier ink" aria-labelledby="tier3">
-    <p class="tier-favorite">The house favorite</p>
-    <p class="course">Main Course</p>
     <h2 id="tier3">Worth the Detour</h2>
-    <p class="price"><span class="p-cur">$</span><span class="p-num">25,000</span> <span class="cur">USD</span></p>
-    <p class="pkg-desc package-summary">Your site, plus the film that tells your story.</p>
-    <button type="button" class="stars tier-stars-u star-watch" data-film="assets/media/star2-t813v.mp4?v=t813v" data-poster="assets/media/star2-poster-t848.webp?v=t848" aria-label="Watch the two-star film" aria-haspopup="dialog"><span class="sw-icons" aria-hidden="true"><i></i><i></i></span><span class="sw-lbl">Watch</span></button>
-    <figure class="tier-media tm-brand">
-      <div class="tm-frame tm-brand-frame">
-        <article class="brand-board deliver-board" aria-label="Founder film">
-          <p class="bb-kicker">You get</p>
-          <ul class="bb-youget">
-            <li>Everything in Stop</li>
-            <li>A founder film</li>
-          </ul>
-          <div class="bb-merch bb-deliver bb-film bb-film-only">
-            <figure class="bb-wide bb-vsl">
-              <div class="bb-vsl-frame">
-                <video class="bb-detour-vsl" poster="assets/media/pearls/pearls-poster-t898.webp" muted playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="The Short Story of Pearl’s, a founder film">
-                  <source src="assets/media/pearls/pearls-film-t962.mp4?v=t962" type="video/mp4">
-                </video>
-                <button type="button" class="bb-vsl-play" aria-label="Play the Pearl’s founder film">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-                  <span>Play film</span>
-                </button>
-              </div>
-              <figcaption class="bb-dl"><span class="bb-dl-k">Founder film</span><span class="bb-dl-l">The short film that tells your story</span></figcaption>
-            </figure>
-          </div>
-        </article>
+    <!-- t1100: VSL pulled above the price per user — visitors arrive on a high
+         from Stop, so give them the film straight away instead of text. -->
+    <figure class="bb-wide bb-vsl bb-vsl-top">
+      <div class="bb-vsl-frame">
+        <video class="bb-detour-vsl" poster="assets/media/pearls/pearls-poster-t898.webp" muted playsinline webkit-playsinline preload="none" width="1280" height="720" aria-label="The Short Story of Pearl’s, a founder film" disablepictureinpicture>
+          <source src="assets/media/pearls/pearls-film-t962.mp4?v=t962" type="video/mp4">
+        </video>
+        <button type="button" class="bb-vsl-play" aria-label="Play the Pearl’s founder film">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <span>Play film</span>
+        </button>
       </div>
     </figure>
+    <p class="pkg-desc package-summary">Your site, plus the film that tells your story.</p>
+    <p class="price"><span class="p-cur">$</span><span class="p-num">25,000</span> <span class="cur">USD</span></p>
+    <button type="button" class="stars tier-stars-u star-watch" data-film="assets/media/star2-t813v.mp4?v=t813v" data-poster="assets/media/star2-poster-t848.webp?v=t848" aria-label="Watch the two-star film" aria-haspopup="dialog"><span class="sw-icons" aria-hidden="true"><i></i><i></i></span><span class="sw-lbl">Watch</span></button>
+    <!-- t1112: Pearl's site-scroll "gif" removed from Detour per user — it was
+         redundant below the 2-star Watch (the film is already the Detour VSL
+         above the price). The Journey lookbook keeps its own copy. -->
 <div class="inc-dd" id="package-2-included">
 <div class="inc-layout">
 <details class="inc-all"><summary class="inc-all-sum"><span>Everything included</span><span class="inc-n">5</span></summary>
@@ -457,14 +567,25 @@
   <hr class="tier-divider" aria-hidden="true">
 
 <section class="tier ink" aria-labelledby="tier2">
-    <p class="course">Dessert</p>
     <h2 id="tier2">Worth the Journey</h2>
-    <p class="price"><span class="p-cur">$</span><span class="p-num">150,000</span></p>
+    <!-- t1143d: Pearl's logo under the Journey heading — the showcase brand for the done-for-you tier. -->
+    <figure class="bb-journey-logo">
+      <img src="assets/logos/pearls-t767.webp?v=t767" alt="Pearl's Luxury Deep Cleaning" width="110" height="110" loading="lazy" decoding="async">
+    </figure>
+    <p class="price"><span class="p-cur">$</span><span class="p-num">150,000</span> <span class="cur">USD</span></p>
+    <p class="bb-ident-line">Luxury <img class="pearl-cap-badge" src="assets/logos/pearls-t767.webp" alt="Pearl's" width="22" height="22" loading="lazy" decoding="async"> standards 100% guaranteed</p>
     <p class="pkg-lead">Become the company everyone in town knows.</p>
-    <p class="pkg-desc package-summary">We rebuild your whole brand: the name on your van, your website, your uniforms, your story. Customers stop comparing prices and start asking for you.</p>
-    <p class="tier-scarcity">Only 2 per trade, per city.</p>
-    <p class="tier-terms">Paid in milestones as your brand is built.</p>
+    <!-- t1094: premium restructure — the dense paragraph was a text wall.
+         Same words, broken into a scannable list (lead, four items, payoff)
+         with breathing room, so the eye lands on each piece. -->
+    <p class="pkg-desc package-summary">We rebuild your whole brand:</p>
+    <ul class="pkg-brand-list">
+      <li>The name on your van</li>
+      <li>Your uniforms</li>
+      <li>Your story</li>
+    </ul>
     <button type="button" class="stars tier-stars-u star-watch" data-film="assets/media/star3-t813v.mp4?v=t813v" data-poster="assets/media/star3-poster.webp" aria-label="Watch the three-star film" aria-haspopup="dialog"><span class="sw-icons" aria-hidden="true"><i></i><i></i><i></i></span><span class="sw-lbl">Watch</span></button>
+    <button type="button" class="tier-scarcity" id="t990-journey-scarcity" aria-label="Only 2 per trade, per city — reserve Worth the Journey">Only 2 per trade, per city.</button>
     <figure class="tier-media tm-brand">
       <div class="tm-frame tm-brand-frame">
         <article class="brand-board bb-lookbook" id="journey-pearl" aria-label="A done-for-you brand, shown through Pearl’s">
@@ -473,10 +594,18 @@
             <img class="bb-badge" src="assets/media/pearls/brand/badge.png" width="512" height="512" alt="Pearl’s circular emblem, cream shell on Pearl Navy" loading="lazy" decoding="async">
             <img class="bb-ident-mark" src="assets/media/pearls/brand/wordmark-ivory.png" width="1200" height="265" alt="Pearl’s wordmark, Ivory Pearl on Pearl Navy" loading="lazy" decoding="async">
           </header>
-          <p class="bb-ident-line">A completely new brand for your company</p>
+          <!-- t1144: spray video in the lookbook, right below the Luxury guarantee line; "A completely new brand for your company" is now the caption under it. -->
+          <figure class="bb-showcase-bottle">
+            <div class="bb-bottle-stage">
+              <video class="bb-bottle-film" data-showreel-loop muted loop playsinline webkit-playsinline preload="none" poster="assets/media/pearls/pearls-bottle-poster-t1102.webp" width="1280" height="720" aria-label="Pearl’s custom Magic Mist spray bottle and thank-you card" disablepictureinpicture>
+                <source src="assets/media/pearls/pearls-bottle-t1103.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption>A completely new brand for your company</figcaption>
+          </figure>
           <figure class="bb-site">
             <div class="bb-site-stage">
-              <video class="bb-site-film" data-showreel-loop muted loop playsinline webkit-playsinline preload="none" poster="assets/media/pearls/pearls-site-scroll.jpg" width="720" height="450" aria-label="Pearl’s website, scrolling from the hero to the footer">
+              <video class="bb-site-film" data-showreel-loop muted loop playsinline webkit-playsinline preload="none" poster="assets/media/pearls/pearls-site-scroll.jpg" width="720" height="450" aria-label="Pearl’s website, scrolling from the hero to the footer" disablepictureinpicture>
                 <source src="assets/media/pearls/pearls-site-scroll.mp4" type="video/mp4">
               </video>
             </div>
@@ -493,13 +622,22 @@
             </div>
             <figcaption>Your crew, looking like a team</figcaption>
           </figure>
+          <!-- t1121: Billy's film (2nd star VSL) as a looping gif in Journey.
+               Same file as the Detour VSL, so it's cached; silent loop. -->
+          <figure class="bb-showcase-film">
+            <div class="bb-film-stage">
+              <video class="bb-film-gif" data-showreel-loop muted loop playsinline webkit-playsinline preload="none" poster="assets/media/pearls/pearls-poster-t898.webp" width="1280" height="720" aria-label="Billy’s founder film, looping silently" disablepictureinpicture>
+                <source src="assets/media/pearls/pearls-film-t962.mp4" type="video/mp4">
+              </video>
+            </div>
+          </figure>
         </article>
       </div>
     </figure>
     <div class="inc-dd" id="package-3-included"><div class="inc-layout">
 <details class="inc-all"><summary class="inc-all-sum"><span>What you get</span><span class="inc-n">5</span></summary>
 <ul class="inc-labels inc-punchy">
-<li>A logo and identity that looks like a $50M company</li>
+<li>A logo and identity that looks like a $50M company.</li>
 <li>A website that makes the phone ring</li>
 <li>Vans, hats, and polos your crew is proud to wear</li>
 <li>Films that put your face behind the name</li>
@@ -511,14 +649,43 @@
 
   <hr class="tier-divider" aria-hidden="true">
 
-  <section class="block" id="contact" aria-labelledby="contact-h" data-unlock="inspection">
+  <!-- t1143c: AI reveal — the funny/ironic beat, right after the tiers and before
+       the form. On top of SEO, we know AI. Every package includes the Tesla AI
+       SpaceX plan: a Chief Automation Officer for one month, bringing the
+       latest AI updates like a Tesla software update. -->
+  <section class="ai-reveal" aria-label="And one more thing — we know AI">
+    <h2 class="ai-head">Yes. We also know AI.</h2>
+    <p class="ai-aside">(The horror.)</p>
+    <p class="ai-body">But here&rsquo;s the sad reality: AI isn&rsquo;t going away.</p>
+    <p class="ai-whale">So would you rather have someone you trust fighting the whale of AI on the high seas?</p>
+    <p class="ai-choice"><span class="ai-us">Us</span> or <span class="ai-them">them</span>.</p>
+    <figure class="ai-video">
+      <video src="assets/media/ai/this-could-be-you-t1147.mp4" autoplay muted loop playsinline disablepictureinpicture></video>
+      <figcaption>This could be you.</figcaption>
+    </figure>
+    <p class="ai-offer">We are offering: <strong>Chief Automation Officer. One month, included.</strong></p>
+    <p class="ai-get">You will get:</p>
+    <ul class="ai-list">
+      <li><strong>Missed call.</strong> Instant text back.</li>
+      <li><strong>Quote sent.</strong> Follow-up scheduled.</li>
+      <li><strong>Happy customer.</strong> Review requested.</li>
+    </ul>
+    <p class="ai-guarantee"><img class="fs-tree-seal" src="assets/logos/four-seasons-tree-t1144.svg" alt="" width="44" height="16" loading="lazy" decoding="async"> 100% Pearl&rsquo;s standard guaranteed!</p>
+    <img class="ai-logo ai-logo-arch" src="assets/logos/pearls-arch-t1147.svg" alt="Pearl&rsquo;s Luxury Deep Cleaning" width="200" height="136" loading="lazy" decoding="async">
+  </section>
 
-    <h2 id="contact-h" class="ink" tabindex="-1">Reserve your table.</h2>
-    <p class="serving-line">Now serving across Disneyland</p>
+  <section class="block" id="contact" aria-label="Book your project" data-unlock="inspection">
+
+    <p class="serving-line serving-line-logos" id="contact-h" tabindex="-1"><span class="sl-chunk"><span>Starting 1/31</span><svg class="sl-logo sl-meta" viewBox="0 0 948 191" role="img" aria-label="Meta"><path fill="#0866FF" d="m31.06,125.96c0,10.98 2.41,19.41 5.56,24.51 4.13,6.68 10.29,9.51 16.57,9.51 8.1,0 15.51-2.01 29.79-21.76 11.44-15.83 24.92-38.05 33.99-51.98l15.36-23.6c10.67-16.39 23.02-34.61 37.18-46.96 11.56-10.08 24.03-15.68 36.58-15.68 21.07,0 41.14,12.21 56.5,35.11 16.81,25.08 24.97,56.67 24.97,89.27 0,19.38-3.82,33.62-10.32,44.87-6.28,10.88-18.52,21.75-39.11,21.75l0-31.02c17.63,0 22.03-16.2 22.03-34.74 0-26.42-6.16-55.74-19.73-76.69-9.63-14.86-22.11-23.94-35.84-23.94-14.85,0-26.8,11.2-40.23,31.17-7.14,10.61-14.47,23.54-22.7,38.13l-9.06,16.05c-18.2,32.27-22.81,39.62-31.91,51.75-15.95,21.24-29.57,29.29-47.5,29.29-21.27,0-34.72-9.21-43.05-23.09-6.8-11.31-10.14-26.15-10.14-43.06z"/><path fill="#0866FF" d="m24.49,37.3c14.24-21.95 34.79-37.3 58.36-37.3 13.65,0 27.22,4.04 41.39,15.61 15.5,12.65 32.02,33.48 52.63,67.81l7.39,12.32c17.84,29.72 27.99,45.01 33.93,52.22 7.64,9.26 12.99,12.02 19.94,12.02 17.63,0 22.03-16.2 22.03-34.74l27.4-.86c0,19.38-3.82,33.62-10.32,44.87-6.28,10.88-18.52,21.75-39.11,21.75-12.8,0-24.14-2.78-36.68-14.61-9.64-9.08-20.91-25.21-29.58-39.71l-25.79-43.08c-12.94-21.62-24.81-37.74-31.68-45.04-7.39-7.85-16.89-17.33-32.05-17.33-12.27,0-22.69,8.61-31.41,21.78z"/><path fill="#0866FF" d="m82.35,31.23c-12.27,0-22.69,8.61-31.41,21.78-12.33,18.61-19.88,46.33-19.88,72.95 0,10.98 2.41,19.41 5.56,24.51l-26.48,17.44c-6.8-11.31-10.14-26.15-10.14-43.06 0-30.75 8.44-62.8 24.49-87.55 14.24-21.95 34.79-37.3 58.36-37.3z"/><path fill="#0866FF" d="m347.94,6.04h35.93l61.09,110.52 61.1-110.52h35.15v181.6h-29.31v-139.18l-53.58,96.38h-27.5l-53.57-96.38v139.18h-29.31z
+m285.11,67.71c-21.02,0-33.68,15.82-36.71,35.41h71.34c-1.47-20.18-13.11-35.41-34.63-35.41z
+m-65.77,46.57c0-41.22 26.64-71.22 66.28-71.22 38.99,0 62.27,29.62 62.27,73.42v8.05h-99.49c3.53,21.31 17.67,35.67 40.47,35.67 18.19,0 29.56-5.55 40.34-15.7l15.57,19.07c-14.67,13.49-33.33,21.27-56.95,21.27-42.91,0-68.49-31.29-68.49-70.56z
+m164.09-43.97h-26.98v-24h26.98v-39.69h28.28v39.69h40.99v24h-40.99v60.83c0,20.77 6.64,28.15 22.96,28.15 7.45,0 11.72-.64 18.03-1.69v23.74c-7.86,2.22-15.36,3.24-23.48,3.24-30.53,0-45.79-16.68-45.79-50.07z
+m188.35,23.34c-5.68-14.34-18.35-24.9-36.97-24.9-24.2,0-39.69,17.17-39.69,45.14 0,27.27 14.26,45.27 38.53,45.27 19.08,0 32.7-11.1 38.13-24.91z
+m28.28,87.95h-27.76v-18.94c-7.76,11.15-21.88,22.18-44.75,22.18-36.78,0-61.36-30.79-61.36-70.95 0-40.54 25.17-70.83 62.92-70.83 18.66,0 33.3,7.46 43.19,20.63v-17.38h27.76z"/></svg><span>ads</span></span><span class="sl-chunk"><span>for</span><span class="sl-tesla-only"><span class="sl-tesla-wrap"><span class="sl-logo sl-tesla" role="img" aria-label="Tesla"></span></span><span>Certified only.</span></span></span></p>
     <ol class="t867-steps" id="t867-steps" aria-label="Your progress"><li data-s="1"><span>Industry</span></li><li data-s="2"><span>Tier</span></li><li data-s="3"><span>Reserve</span></li></ol>
     <form class="contact-form book-form" id="book-form" autocomplete="off" aria-label="Your project: choose Industry, Package, and Timeline to book">
       <fieldset class="chip-group">
-        <legend><span class="legend-text">Industry<span class="group-tick legend-rosettes" aria-hidden="true"><i></i></span></span></legend>
+        <legend><span class="legend-text">Industries<span class="group-tick legend-rosettes" aria-hidden="true"><i></i></span></span></legend>
         <div class="chips">
           <label class="chip"><input type="radio" name="trade" value="General Contractor"><span>General Contractor</span></label>
 <label class="chip"><input type="radio" name="trade" value="Roofing"><span>Roofing</span></label>
@@ -526,7 +693,7 @@
 <label class="chip"><input type="radio" name="trade" value="Plumbing"><span>Plumbing</span></label>
 <label class="chip"><input type="radio" name="trade" value="Electrical"><span>Electrical</span></label>
 <label class="chip"><input type="radio" name="trade" value="Landscaping"><span>Landscaping</span></label>
-<label class="chip"><input type="radio" name="trade" value="Solar"><span>Solar</span></label>
+<label class="chip chip-solar"><input type="radio" name="trade" value="Solar"><span>Solar</span></label>
           <label class="chip"><input type="radio" name="trade" value="Other"><span>Other</span></label>
         </div>
         <div class="other-field" id="trade-other-wrap" aria-hidden="true">
@@ -534,19 +701,18 @@
           <input type="text" id="trade-other" name="trade_other" autocomplete="organization-title" maxlength="80" placeholder="Your industry" tabindex="-1">
         </div>
       </fieldset>
-      <fieldset class="chip-group">
+      <fieldset class="chip-group chip-group-package">
         <legend><span class="legend-text">Package</span></legend>
         <div class="chips">
-          <label class="chip"><input type="radio" name="package" required value="Worth the Stop · $7,500 + $1,500/mo"><span>Worth the Stop · $7,500 + $1,500/mo</span></label>
-          <label class="chip"><input type="radio" name="package" id="pkg-detour" value="Worth the Detour · $25,000"><span>Worth the Detour · $25,000</span></label>
-          <label class="chip"><input type="radio" name="package" value="Worth the Journey · $150,000"><span>Worth the Journey · $150,000</span></label>
-          <label class="chip chip-tesla"><input type="checkbox" name="tesla_installer" id="pkg-tesla" value="Tesla Energy Certified Installer"><span>Tesla Energy Certified Installer</span></label>
+          <label class="chip"><input type="radio" name="package" required value="Worth the Stop · $7,500 + $1,500 USD/mo"><span>Worth the Stop · $7,500 + $1,500 USD/mo</span></label>
+          <label class="chip"><input type="radio" name="package" id="pkg-detour" value="Worth the Detour · $25,000 USD"><span>Worth the Detour · $25,000 USD</span></label>
+          <label class="chip"><input type="radio" name="package" value="Worth the Journey · $150,000 USD"><span>Worth the Journey <img class="chip-pearl" src="assets/logos/pearls-t767.webp" alt="Pearl's" width="20" height="20" loading="lazy" decoding="async"> $150,000 USD</span></label>
         </div>
       </fieldset>
       <fieldset class="chip-group t977-addon" id="addon-wrap" hidden>
         <legend><span class="legend-text">Add-on</span></legend>
         <div class="chips">
-          <label class="chip"><input type="checkbox" name="addon" id="addon-custom-film" value="Custom Film upgrade · $12,500"><span>Custom Film upgrade · $12,500</span></label>
+          <label class="chip"><input type="checkbox" name="addon" id="addon-custom-film" value="Custom Film upgrade · $12,500 USD"><span>Custom Film upgrade · $12,500 USD</span></label>
         </div>
       </fieldset>
       <fieldset class="chip-group chip-group-timing">
@@ -563,13 +729,14 @@
            then the rosette seal presses on. Fallbacks: ?celebrate=stamp (74decdd) / ?celebrate=legacy (52bc58d). -->
       <div class="inspect" id="inspect">
         <div class="inspect-card" id="inspect-card">
-          <p class="inspect-head">Inspector’s Notes</p>
+          <p class="inspect-head">Paid Quote</p>
           <dl class="inspect-lines">
             <div class="inspect-line"><dt>Industry</dt><dd><span class="inspect-ink" id="ink-trade"></span></dd></div>
             <div class="inspect-line"><dt>Package</dt><dd><span class="inspect-ink" id="ink-package"></span></dd></div>
             <div class="inspect-line"><dt>Timeline</dt><dd><span class="inspect-ink" id="ink-timeline"></span></dd></div>
             <div class="inspect-line inspect-rush" id="ink-rush-row" hidden><dt>Rush</dt><dd><span class="inspect-ink" id="ink-rush"></span></dd></div>
-            <div class="inspect-line inspect-seo" id="ink-seo-row" hidden><dt>Included</dt><dd><span class="inspect-ink" id="ink-seo"></span></dd></div>
+            <div class="inspect-line inspect-anticipate" id="ink-anticipate-row" hidden><dt>Concierge</dt><dd><span class="inspect-ink" id="ink-anticipate">We&rsquo;ll take it from here.</span></dd></div>
+            <div class="inspect-line inspect-seo" id="ink-seo-row" hidden><dt>Included</dt><dd><span class="inspect-ink" id="ink-seo"></span><img class="ink-seo-pearl" src="assets/logos/pearls-t767.webp" alt="Pearl's" width="18" height="18" loading="lazy" decoding="async"></dd></div>
           </dl>
           <span class="inspect-dent" aria-hidden="true"></span>
           <div class="inspect-stamp" id="inspect-stamp" aria-hidden="true">
@@ -608,10 +775,9 @@
       </div>
       <p class="unlock-line" id="unlock-line" aria-live="polite" aria-hidden="true">Your call is ready to book.</p>
       <div class="cta-confetti" id="cta-confetti" aria-hidden="true"></div>
-      <p class="quote-link book-link" hidden><a id="buy-now" href="#book-form" data-progress="0" aria-disabled="true" class="is-disabled">Reserve My Package</a></p>
-      <div class="t866-deposit" id="t866-deposit" aria-hidden="true"><a class="t866-dep-btn" href="https://buy.stripe.com/aFaeVc13Q9Gj55E00oc7u0H" target="_blank" rel="noopener" tabindex="-1">Reserve with $2,000 deposit</a><p class="t866-dep-note">Credited to your total. Non-refundable.</p></div>
-      <p class="cta-or t866-dep-or" aria-hidden="true"><span class="stars"><i></i></span> or <span class="stars"><i></i></span></p>
-      <p class="quote-link book-link book-link-secondary"><a id="book-call" href="https://cal.com/data-story/oc-light-and-magic" target="_blank" rel="noopener" data-progress="0" aria-disabled="true" class="is-disabled">Book a Call</a></p>
+      <p class="quote-link book-link" hidden><a id="buy-now" href="#book-form" data-progress="0" aria-disabled="true" class="is-disabled">Reserve your spot</a></p>
+      <div class="t866-deposit" id="t866-deposit" aria-hidden="true"><a class="t866-dep-btn" href="https://buy.stripe.com/aFaeVc13Q9Gj55E00oc7u0H" target="_blank" rel="noopener" tabindex="-1">Reserve with $2,000 USD deposit</a><p class="t866-dep-note"><img class="fs-tree-seal" src="assets/logos/four-seasons-tree-t1144.svg" alt="" width="44" height="16" loading="lazy" decoding="async"> Like the Four Seasons, we start with a reservation. Ours is $2,000.<br>It holds your spot, and every dollar is credited toward your package. Non-refundable.</p></div>
+      <p class="concierge-line">Your concierge handles everything from here. &mdash; Thank you to our partner Wats.</p>
       <p class="checkout-consent">By booking, you agree to our <a href="terms.html">Terms of Service</a>, <a href="refund.html">Refund &amp; Cancellation Policy</a> and <a href="privacy.html">Privacy Policy</a>.</p>
     </div>
   </section>
@@ -637,31 +803,36 @@
         <p>Each project is scheduled around its shoot. We set the shoot date and the delivery plan together on your first call, so you know every milestone before we begin.</p>
       </details>
       <details class="faq"><summary><span class="num">4.</span> Are there any guarantees?</summary>
-        <p>We guarantee our process: every stage we agree to, the revision rounds in your proposal, and a clear update at each milestone. We don’t promise leads or rankings. Your $2,000 deposit is credited to your total and is non-refundable. The full terms are in our <a href="refund.html">Refund Policy</a>.</p>
+        <p>We guarantee our process: every stage we agree to, the revision rounds in your proposal, and a clear update at each milestone. We don’t promise leads or rankings. $2,000 USD holds your spot and is credited in full toward your project. Non-refundable. The full terms are in our <a href="refund.html">Refund Policy</a>.</p>
       </details>
       <hr class="tier-divider faq-divider" aria-hidden="true">
     </div>
 
     <p class="imprint">© <span id="year">2026</span> OC Light and Magic</p>
-    <p class="footer-contact">Questions? <a href="mailto:sales@oclightandmagic.com">sales@oclightandmagic.com</a> or call/text <a href="tel:+19493938142">949-393-8142</a></p>
     <p class="footer-note">Prices in USD. Every package starts with an application call.</p>
     <nav class="footer-links" aria-label="Policies"><a href="refund.html">Refund &amp; Cancellation Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · <a href="cookies.html">Cookie Policy</a></nav>
+    <p class="footer-credit">Your concierge handles everything from here. &mdash; Thank you to our partner Wats.</p>
+    <!-- t1143b: Questions line moved here — last line, under the policy links. -->
+    <p class="footer-contact">Questions? <a href="mailto:sales@oclightandmagic.com">sales@oclightandmagic.com</a> or call/text <a href="tel:+19493938142">949-393-8142</a></p>
   </footer>
 </main>
 
-<script src="js/form.js?v=t1038" defer></script>
-<script src="js/play.js?v=t813v" defer></script>
+<!-- t1143: floating Cal.com button — the always-there "talk to someone" option, Stripe 24/7-help style. Buying stays the main funnel; this is the escape hatch. -->
+
+<script src="js/form.js?v=t1080" defer></script>
+<script src="js/play.js?v=t1074" defer></script>
 <script src="js/media-exclusive.js?v=t794" defer></script>
 <script src="js/starclips.js?v=t813v" defer></script>
 <script src="js/pearls-autoplay.js?v=t898" defer></script>
 <div class="t863-modal film-lightbox" id="star-lightbox" role="dialog" aria-modal="true" aria-label="Star film" hidden>
 <div class="t863-backdrop" data-close></div>
-<div class="t863-lb-card"><button type="button" class="t863-x" data-close aria-label="Close">&times;</button><video playsinline webkit-playsinline controls preload="none" width="1080" height="1920"></video></div>
+<div class="t863-lb-card"><button type="button" class="t863-x" data-close aria-label="Close">&times;</button><video playsinline webkit-playsinline controls preload="none" width="1080" height="1920" disablepictureinpicture></video></div>
 </div>
 <script src="js/t848-tiers.js?v=t848" defer></script>
-<script src="js/experience.js?v=t1038" defer></script>
-<script src="js/t863.js?v=t1038" defer></script>
-<script src="js/contractor-media.js?v=t898" defer></script>
+<script src="js/experience.js?v=t1077" defer></script>
+<script src="js/t863.js?v=t1091" defer></script>
+<script src="js/contractor-media.js?v=t1074" defer></script>
+<!-- t1089: film-wash.js removed per user ("remove blur lines") -->
 <script src="js/taste.js?v=21466ee6" defer></script>
 <script src="js/pricing.js?v=517c664f" defer></script>
 <script src="js/magic.js?v=351e13c2" defer></script>
@@ -700,8 +871,8 @@ pop.querySelector('.rp-no').onclick=go;pop.querySelector('.rp-x').onclick=close;
 pop.addEventListener('click',function(e){if(e.target===pop)close();});addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close();});
 })();
 </script>
-<script type="module" src="js/intro.js?v=t1064"></script>
-<script src="js/t990.js?v=t1038" defer></script>
+<script type="module" src="js/intro.js?v=t1088"></script>
+<script src="js/t990.js?v=t1047" defer></script>
 <script src="js/candy.js?v=ord1" defer></script>
 <script src="js/beforeafter.js?v=swset3" defer></script>
 <script src="js/jq.js?v=bloom-sides3" defer></script>
@@ -717,10 +888,10 @@ var t=document.getElementById('contact');if(t)t.scrollIntoView({behavior:rm.matc
   <div class="t990-up-pop-card" role="document">
     <h2 id="t990-up-pop-h">Add a Custom Film?</h2>
     <div class="t990-up-film" id="t990-up-film">
-      <video class="t990-up-film-video" id="t990-up-film-video" muted loop playsinline webkit-playsinline preload="none" width="1280" height="720" poster="assets/media/boards/pinks-header-poster-t896.webp" aria-label="Pink’s cinematic film, a reference for the Custom Film upgrade">
-        <source src="assets/media/boards/pinks-header-t896.mp4" type="video/mp4">
+      <video class="t990-up-film-video" id="t990-up-film-video" muted loop playsinline webkit-playsinline preload="none" width="1280" height="720" poster="assets/media/boards/pinks-header-poster-t1073.webp" aria-label="Pink’s cinematic film, a reference for the Custom Film upgrade" disablepictureinpicture>
+        <source src="assets/media/boards/pinks-header-t1073.mp4" type="video/mp4">
       </video>
-      <p class="t990-up-film-line">A cinematic film for your brand. Custom Film · $12,500</p>
+      <p class="t990-up-film-line">A cinematic film for your brand. Custom Film · $12,500 USD</p>
     </div>
     <button type="button" class="t990-film-pop-yes" id="t990-up-yes">Add Custom Film &amp; continue</button>
     <button type="button" class="t990-film-pop-no" id="t990-up-no">Continue without Custom Film</button>
