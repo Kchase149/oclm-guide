@@ -1,0 +1,46 @@
+/* t1072: SpaceX launch-dust closer at the very bottom of the page (preview branch rocket-footer).
+   Static image only — no animation, shake, parallax or jitter. The billowing fire-and-smoke
+   cloud is the hero, anchored flush to the bottom edge and rising like launch exhaust;
+   engine bells stay out of the crop. The top fades softly from the parchment into the dust. */
+.rocket-dust{
+  position:relative;
+  width:100vw;
+  margin:-16px 0 0 calc(50% - 50vw);
+  background:transparent;
+  overflow:hidden;
+  line-height:0;
+  isolation:isolate;
+}
+.rocket-dust picture{display:block}
+.rocket-dust img{
+  display:block;
+  width:100%;
+  height:clamp(240px, 28vw, 340px);
+  object-fit:cover;
+  object-position:center bottom;
+  animation:none!important;
+  transform:none!important;
+}
+.rocket-dust::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:70%;
+  pointer-events:none;
+  z-index:1;
+  /* Let the page parchment show at the top; only a soft veil darkens into the cloud. */
+  background:linear-gradient(180deg,
+    #e9dfc6 0%,
+    rgba(233,223,198,.88) 14%,
+    rgba(233,223,198,.45) 28%,
+    rgba(40,32,24,.32) 50%,
+    rgba(8,7,6,.12) 72%,
+    rgba(4,4,5,0) 100%);
+}
+@media (max-width:700px){
+  .rocket-dust img{
+    height:clamp(160px, 44vw, 210px);
+    object-position:center bottom;
+  }
+  .rocket-dust::before{height:60%}
+}
