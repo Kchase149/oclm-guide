@@ -1,46 +1,89 @@
-/* t1072: SpaceX launch-dust closer at the very bottom of the page (preview branch rocket-footer).
-   Static image only — no animation, shake, parallax or jitter. The billowing fire-and-smoke
-   cloud is the hero, anchored flush to the bottom edge and rising like launch exhaust;
-   engine bells stay out of the crop. The top fades softly from the parchment into the dust. */
+/* t1078: SpaceX launch-dust closer at the very bottom of the page (preview branch rocket-footer).
+   Static image only: no animation, shake, parallax or jitter.
+   The parchment does not end on a line: the image's own alpha is masked so the real page
+   parchment (texture included) shows through the image's dark upper sky and dissolves straight
+   into the golden dust. The ramp stays fully transparent across the near-black sky and only
+   rises where the warm dust begins, so there is no grey band. No colour overlay, no filter. */
 .rocket-dust{
   position:relative;
   width:100vw;
-  margin:-16px 0 0 calc(50% - 50vw);
+  margin:0 0 0 calc(50% - 50vw);
   background:transparent;
   overflow:hidden;
   line-height:0;
-  isolation:isolate;
+  pointer-events:none;
 }
 .rocket-dust picture{display:block}
 .rocket-dust img{
   display:block;
   width:100%;
-  height:clamp(240px, 28vw, 340px);
-  object-fit:cover;
-  object-position:center bottom;
+  height:auto;
   animation:none!important;
   transform:none!important;
-}
-.rocket-dust::before{
-  content:"";
-  position:absolute;
-  left:0;right:0;top:0;
-  height:70%;
-  pointer-events:none;
-  z-index:1;
-  /* Let the page parchment show at the top; only a soft veil darkens into the cloud. */
-  background:linear-gradient(180deg,
-    #e9dfc6 0%,
-    rgba(233,223,198,.88) 14%,
-    rgba(233,223,198,.45) 28%,
-    rgba(40,32,24,.32) 50%,
-    rgba(8,7,6,.12) 72%,
-    rgba(4,4,5,0) 100%);
+  filter:none;
+  opacity:1;
+  /* desktop: transparent through the top 50% (dark sky), smoothstep to opaque by 78.6% (golden dust) */
+  -webkit-mask-image:linear-gradient(180deg,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0) 50.0%,
+    rgba(0,0,0,0.028) 52.9%,
+    rgba(0,0,0,0.104) 55.7%,
+    rgba(0,0,0,0.216) 58.6%,
+    rgba(0,0,0,0.352) 61.4%,
+    rgba(0,0,0,0.5) 64.3%,
+    rgba(0,0,0,0.648) 67.2%,
+    rgba(0,0,0,0.784) 70.0%,
+    rgba(0,0,0,0.896) 72.9%,
+    rgba(0,0,0,0.972) 75.7%,
+    #000 78.6%,
+    #000 100%);
+  mask-image:linear-gradient(180deg,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0) 50.0%,
+    rgba(0,0,0,0.028) 52.9%,
+    rgba(0,0,0,0.104) 55.7%,
+    rgba(0,0,0,0.216) 58.6%,
+    rgba(0,0,0,0.352) 61.4%,
+    rgba(0,0,0,0.5) 64.3%,
+    rgba(0,0,0,0.648) 67.2%,
+    rgba(0,0,0,0.784) 70.0%,
+    rgba(0,0,0,0.896) 72.9%,
+    rgba(0,0,0,0.972) 75.7%,
+    #000 78.6%,
+    #000 100%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
 }
 @media (max-width:700px){
   .rocket-dust img{
-    height:clamp(160px, 44vw, 210px);
-    object-position:center bottom;
+    /* phones (left dust-plume crop): transparent through 25.5%, smoothstep to opaque by 58.2% */
+    -webkit-mask-image:linear-gradient(180deg,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0) 25.5%,
+    rgba(0,0,0,0.028) 28.7%,
+    rgba(0,0,0,0.104) 32.0%,
+    rgba(0,0,0,0.216) 35.3%,
+    rgba(0,0,0,0.352) 38.5%,
+    rgba(0,0,0,0.5) 41.8%,
+    rgba(0,0,0,0.648) 45.1%,
+    rgba(0,0,0,0.784) 48.4%,
+    rgba(0,0,0,0.896) 51.6%,
+    rgba(0,0,0,0.972) 54.9%,
+    #000 58.2%,
+    #000 100%);
+    mask-image:linear-gradient(180deg,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0) 25.5%,
+    rgba(0,0,0,0.028) 28.7%,
+    rgba(0,0,0,0.104) 32.0%,
+    rgba(0,0,0,0.216) 35.3%,
+    rgba(0,0,0,0.352) 38.5%,
+    rgba(0,0,0,0.5) 41.8%,
+    rgba(0,0,0,0.648) 45.1%,
+    rgba(0,0,0,0.784) 48.4%,
+    rgba(0,0,0,0.896) 51.6%,
+    rgba(0,0,0,0.972) 54.9%,
+    #000 58.2%,
+    #000 100%);
   }
-  .rocket-dust::before{height:60%}
 }
