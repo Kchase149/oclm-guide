@@ -121,7 +121,7 @@
     return /Worth the (Stop|Detour|Journey)/.test(picked("package") || "");
   }
   function seoLabel() {
-    return "Ongoing Local SEO";
+    return "Ongoing Local SEO + AEO";
   }
   function packageLabel() {
     var p = picked("package") || "";

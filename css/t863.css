@@ -294,42 +294,6 @@ html body section.tier.ink > .tier-media.tm-brand .tm-brand-frame{
   0%,100%{box-shadow:0 0 0 1px rgba(227,25,55,.28),0 0 26px rgba(227,25,55,.14),0 18px 44px rgba(0,0,0,.5)}
   50%{box-shadow:0 0 0 1px rgba(227,25,55,.5),0 0 44px rgba(227,25,55,.28),0 18px 44px rgba(0,0,0,.5)}
 }
-/* t1144: the dark card is gone — the AI section is light cream now, same premium
-   paper as the rest of the site. No black, no red glow, no breathing halo. */
-.ai-reveal{max-width:880px;margin:0 auto;padding:clamp(30px,5vw,52px) clamp(20px,4vw,40px);text-align:center;border-radius:20px;
-  background:#fff;
-  border:1px solid #e8e4de;
-  box-shadow:0 12px 32px rgba(16,24,40,.08)}
-.ai-reveal,.ai-reveal .ai-head,.ai-reveal .ai-aside,.ai-reveal .ai-body,.ai-reveal .ai-whale,.ai-reveal .ai-choice,.ai-reveal .ai-offer,.ai-reveal .ai-get,.ai-reveal .ai-video figcaption{font-family:Epilogue,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-.ai-head{margin:0;font:400 clamp(28px,5.5vw,40px)/1.15 Schola,Georgia,serif;color:#2b1c10;letter-spacing:.01em}
-.ai-aside{margin:10px 0 0;font:italic 400 clamp(17px,3.8vw,21px)/1.4 Schola,Georgia,serif;color:#6b5a4a}
-.ai-body{margin:18px auto 0;max-width:620px;font:400 16px/1.6 Schola,Georgia,serif;color:#3a2c1e}
-.ai-whale{margin:18px auto 0;max-width:620px;font:italic 400 clamp(18px,4vw,22px)/1.45 Schola,Georgia,serif;color:#2b1c10}
-.ai-choice{margin:18px 0 0;font:700 clamp(30px,6.5vw,40px)/1.15 Schola,Georgia,serif;letter-spacing:.02em}
-.ai-choice .ai-us{color:#0866ff}
-.ai-choice .ai-them{color:#b3122f}
-.ai-video{position:relative;z-index:35;margin:18px auto 0;max-width:480px}
-.ai-video video{display:block;width:100%;height:auto;border-radius:16px;filter:none}
-.ai-sound{position:absolute;right:10px;bottom:46px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(20,16,12,.62);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ai-play{position:absolute;left:10px;bottom:46px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(20,16,12,.62);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ai-play .ic-play{display:none}
-.ai-play.paused .ic-play{display:block}
-.ai-play.paused .ic-pause{display:none}
-.ai-sound .ic-sound{display:none}
-.ai-sound.on .ic-sound{display:block}
-.ai-sound.on .ic-muted{display:none}
-
-.ai-video figcaption{margin-top:8px;text-align:center;font:400 15px/1.4 Schola,Georgia,serif;color:#3a2c1e;letter-spacing:.02em}
-.ai-offer{margin:20px auto 0;max-width:620px;font:400 16px/1.6 Schola,Georgia,serif;color:#3a2c1e}
-.ai-offer strong{color:#0866ff}
-.ai-get{margin:18px 0 0;font:400 11px/1.3 Schola,Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:#6b5a4a}
-.ai-list{margin:12px auto 0;padding:0;list-style:none;max-width:520px}
-.ai-list li{margin:8px 0 0;font:400 16px/1.6 Schola,Georgia,serif;color:#3a2c1e}
-.ai-list li:first-child{margin-top:0}
-.ai-list strong{color:#2b1c10}
-.ai-guarantee{margin:22px 0 0;font:500 clamp(17px,3.8vw,20px)/1.45 Epilogue,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2b1c10}
-.ai-logo{margin:22px auto 0;display:block;width:120px;height:120px;filter:drop-shadow(0 4px 12px rgba(43,28,16,.18))}
-.ai-logo-arch{width:200px;height:auto}
 /* t1143d: Pearl's logo under the Journey heading. */
 .bb-journey-logo{margin:18px auto 0;text-align:center;filter:none!important}
 .bb-journey-logo img{display:block;margin:0 auto;width:110px;height:110px}
