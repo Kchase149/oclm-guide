@@ -1122,3 +1122,37 @@ html body #book-form .chip-group-package .chip:first-child > span{
   html body .serving-line-logos .sl-tesla-only{display:contents!important}
   html body .serving-line-logos .sl-tesla-wrap + span{flex:0 0 100%;text-align:center}
 }
+
+/* t1093: Four Seasons reservation stack — [logo] / $2,000 (focus) / reservation sentence.
+   The Stop "What you get" list that sat between the logo and the reservation is gone, so the
+   spacing is tightened to stay elegant with no empty band. */
+.after-stop-mark{padding:clamp(16px,3.5vh,28px) 20px 4px}
+.reserve-line.reserve-stack{margin:.35rem auto .9rem;max-width:30rem}
+.reserve-stack .reserve-price{display:block;font-size:clamp(2.6rem,7vw,3.6rem);line-height:1.05;font-weight:600;font-style:normal;letter-spacing:.01em}
+.reserve-stack .reserve-copy{display:block;margin:.55rem auto 0;max-width:26rem;font-style:italic;font-size:clamp(1.02rem,2.4vw,1.25rem);line-height:1.55;color:#2b1c10}
+
+/* t1093: package rows — rules hug the text with a modest, even margin (was 16px padding). */
+html body #book-form .chip-group-package .chip > span{
+  padding:10px 12px!important;
+}
+/* t1093: phones — let the rows use the full width (drop the 10px side inset and most of the 12px inner
+   padding) and scale the italic type so each tier fits on one line from 360px up. */
+@media (max-width:600px){
+  html body #book-form .chip-group-package .chips{padding-inline:0!important}
+  html body #book-form .chip-group-package .chip > span{
+    padding:9px 4px!important;
+    font-size:clamp(12.5px,3.95vw,15px)!important;
+    flex-wrap:nowrap!important;
+    white-space:nowrap!important;
+  }
+}
+/* t1093: the Timeline group had an extra divider gap (margin-top 22–34px + padding-top 14–22px).
+   Bring it back to the normal spacing between picker groups. */
+html body #book-form .chip-group-timing{
+  margin-top:0!important;
+  padding-top:0!important;
+  border-top:0!important;
+}
+/* t1093: "Ongoing Local SEO + AEO · $1,500 USD/month" — keep the price ("$1,500 USD/month") and the
+   caret together, so on a narrow phone it wraps as "Ongoing Local SEO + AEO ·" / "$1,500 USD/month ⌄". */
+.t1006-seo-offer .t1093-seo-price{white-space:nowrap}
