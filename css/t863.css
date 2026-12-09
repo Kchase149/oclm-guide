@@ -962,3 +962,10 @@ html body #package-2-included .inc-labels details p{border:0!important;backgroun
 .pkg-brand-list li::before,.pkg-brand-list li::marker{content:none!important;display:none!important}
 /* 4) Arrow: hook whose belly sits low (beside the short 2nd line), upper shaft leans right, head up-right. */
 .t990-add-film .t990-switch-arrow{right:64px!important;width:30px!important;bottom:50%!important}
+
+/* ===== t1110: Custom Film toggle card — narrow text column leaves a ~55px gutter for the arrow ===== */
+.t990-add-film{padding-left:14px!important;padding-right:14px!important}
+/* Arrow: tail ~5px left of the toggle's left edge (right inset = 14 pad + 52 toggle + 5 gap − ~3 tail inset in svg). */
+.t990-add-film .t990-switch-arrow{right:68px!important;width:40px!important;bottom:auto!important;top:50%!important;transform:translateY(-50%)}
+@keyframes t990-hose-bob-c{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 5px))}}
+.t990-add-film .t990-switch-arrow{animation-name:t990-hose-bob-c}
