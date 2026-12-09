@@ -924,3 +924,41 @@ html body section.tier.ink > figure.bb-vsl-top .bb-vsl-frame{border-radius:0;bor
    Tighten the plate padding too, and the divider a touch more. */
 html body section.tier.ink{padding-top:clamp(22px,3.5vw,44px)!important;padding-bottom:clamp(20px,3vw,40px)!important}
 html body .tier-divider{margin:clamp(10px,2vw,16px) auto!important}
+
+/* ===== t1109 round: ship-once batch ===== */
+/* 1) "We work with" — clearly visible small red line above the TESLA wordmark. */
+html body .jq-enter.jq-tesla .tc-ww,
+html body .tesla-callout .tc-ww{color:#BD2333!important;opacity:1!important;animation:none!important;visibility:visible!important}
+
+/* 2-3) Four Seasons reservation block, now between the Custom Film toggle and the SEO banner. */
+.fs-reserve{margin:clamp(26px,5vw,40px) auto;padding:0 18px;text-align:center}
+.fs-reserve .after-stop-mark{padding:0 0 6px}
+.fs-reserve .reserve-line.reserve-stack{margin:.2rem auto 0}
+.fs-concierge{list-style:none;padding:0;margin:14px auto 0;max-width:28rem;font-family:Schola,Georgia,serif;color:#2b1c10;font-size:clamp(.98rem,2.3vw,1.15rem);line-height:1.45}
+.fs-concierge li{margin:0 0 5px;padding:0;list-style:none}
+.fs-concierge li::marker,.fs-concierge li::before{content:none;display:none}
+.fs-concierge li strong{font-weight:700}
+
+/* 5) SEO offer line: clean dark italic, no red, no stroke, no shadow. */
+html body .t1006-seo-offer,
+html body .t1006-seo-details > summary.t1006-seo-offer,
+html body .t1006-seo-offer .cur,
+html body .t1006-seo-offer span{color:#18120c!important;-webkit-text-stroke:0 transparent!important;text-shadow:none!important}
+
+/* 8) Package rows: Pearl's badge out of the text flow, pinned left inside the row; text centered. */
+html body #book-form .chip-group-package .chip > span{position:relative}
+html body #book-form .chip .chip-pearl{position:absolute;left:10px;top:50%;transform:translateY(-50%);margin:0!important;width:22px;height:22px}
+
+/* 11) Detour accordion inner descriptions: no boxed border/background. */
+html body .inc-labels details p,
+html body section.tier.ink .inc-all .inc-labels details p,
+html body #package-2-included .inc-labels details p{border:0!important;background:transparent!important;box-shadow:none!important}
+
+/* 12) Journey: even rhythm title → logo (18px) → gold divider (22px). */
+.bb-journey-logo{margin:18px auto -4px!important}
+/* 13) Brand list: remove the diamond markers; items cleanly centered. */
+.pkg-brand-list{list-style:none!important;padding-left:0!important}
+.pkg-brand-list li{list-style:none!important;padding-left:0!important;text-align:center}
+.pkg-brand-list li::before,.pkg-brand-list li::marker{content:none!important;display:none!important}
+/* 4) Arrow: hook whose belly sits low (beside the short 2nd line), upper shaft leans right, head up-right. */
+.t990-add-film .t990-switch-arrow{right:64px!important;width:30px!important;bottom:50%!important}
