@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="css/contractors.css?v=t1078">
 <link rel="stylesheet" href="css/t840-mobile.css?v=t840">
 <link rel="stylesheet" href="css/t848-tiers.css?v=t1069">
-<link rel="stylesheet" href="css/t863.css?v=t1093">
+<link rel="stylesheet" href="css/t863.css?v=t1109">
 <link rel="stylesheet" href="css/rocket-footer.css?v=t1081">
 <script>
 /* Intro gate: runs before first paint, so nothing jumps. No JS = no intro (the spacer stays display:none).
@@ -115,6 +115,11 @@
   /* t942: play the book on first visit. Skip only after it has already been seen in this tab
      (handoff sets oclm-book-seen), unless ?replay or ?p= debug forces it. */
   if(!dbg&&!/[?&]replay/.test(q)){try{if(sessionStorage.getItem('oclm-book-seen')==='1'){d.classList.add('book-seen');return;}}catch(e){}}
+  /* t1109: returning visitors (localStorage oclm_seen=1, set once the intro starts) skip the
+     book and the Pearl dissolve and land straight on the grass shot. ?replay still forces the book. */
+  if(!dbg&&!/[?&]replay/.test(q)){var seenAll=false;try{seenAll=localStorage.getItem('oclm_seen')==='1';}catch(e){}
+    if(seenAll){d.classList.add('book-seen','oclm-returning');return;}
+    addEventListener('load',function(){try{localStorage.setItem('oclm_seen','1');}catch(e){}},{once:true});}
   if(oncePerSession&&!/[?&]replay/.test(q)){if(sessionStorage.getItem('oclm-intro-seen'))return;sessionStorage.setItem('oclm-intro-seen','1');}
   d.classList.add('intro-on');
   d.classList.remove('intro-lock','intro-hold','intro-vsl','intro-await','intro-page-ready','intro-pin');
@@ -272,6 +277,7 @@
   var SEEN_KEY = 'oclm-pearl-seen';
   var seen = false;
   try { seen = !!localStorage.getItem(SEEN_KEY); } catch (_) {}
+  if (document.documentElement.classList.contains('oclm-returning')) seen = true;
   // ?pearl=1 forces the Pearl to show (for testing) even for returning visitors.
   var forcePearl = /[?&]pearl(=|&|$)/.test(location.search);
   if (seen && !forcePearl) { pearl.style.display = 'none'; return; }
@@ -477,7 +483,7 @@
                The price appears only in the Stripe-style confirmation row below. -->
           <button type="button" class="t990-add-film" id="t990-add-film" aria-pressed="false">
             <!-- t1144: rubber-hose arrow — its butt sits on the LEFT side of the on/off switch, and it points up at the film. -->
-            <span class="t990-switch-arrow" aria-hidden="true"><svg viewBox="0 0 40 60"><path d="M32 56 C 31 44, 29 36, 24 28 C 20 22, 15 18, 12 10" fill="none" stroke="#8a7a68" stroke-width="3" stroke-linecap="round"/><path d="M12.0 10.0 Q13.5 14.6 13.3 19.4 M12.0 10.0 Q16.7 11.3 20.5 14.2" fill="none" stroke="#8a7a68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="t990-switch-arrow" aria-hidden="true"><svg viewBox="0 0 48 64"><path d="M44 60 C 24 62, 8 54, 8 42 C 8 30, 18 20, 28 6" fill="none" stroke="#8a7a68" stroke-width="3" stroke-linecap="round"/><path d="M28.0 6.0 Q24.5 9.1 20.1 10.4 M28.0 6.0 Q28.3 10.6 26.6 14.9" fill="none" stroke="#8a7a68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <span class="t990-add-text">
               <span class="t990-add-q">Tired of competitors underbidding you<br>by 10%?</span>
             </span>
@@ -494,6 +500,16 @@
             <span class="t990-add-confirm-price" id="t990-add-confirm-price">$0</span> <span class="t990-usd">USD</span>
           </div>
         </div>
+      </div>
+      <!-- t1109: Four Seasons reservation block, moved here between the Custom Film toggle and the SEO banner. -->
+      <div class="fs-reserve">
+        <div class="after-stop-mark" aria-hidden="true"><img src="assets/logos/four-seasons-t875.svg" alt="Four Seasons" width="220" height="102" loading="lazy" decoding="async"></div>
+        <p class="reserve-line reserve-stack"><span class="reserve-price">$2,000</span><span class="reserve-copy">Like the Four Seasons, we start with a reservation. It holds your spot, and every dollar is credited toward your package. Non-refundable.</span></p>
+        <ul class="fs-concierge">
+          <li><strong>Your concierge.</strong> One person handles everything, start to finish.</li>
+          <li><strong>Always reachable.</strong> Text or email, with an answer within one business day.</li>
+          <li><strong>Monthly report and call.</strong> Your Google Maps rankings, traffic and calls, reviewed together every month.</li>
+        </ul>
       </div>
       <div class="t1006-seo" id="t1006-seo">
         <figure class="t1014-grid">
@@ -525,11 +541,7 @@
         </div>
       </div>
     </div>
-  <!-- t1144: Four Seasons mark at the bottom of Worth the Stop (inside the tier, not between tiers). -->
-  <div class="after-stop-mark" aria-hidden="true"><img src="assets/logos/four-seasons-t875.svg" alt="" width="220" height="102" loading="lazy" decoding="async"></div>
 
-  <p class="reserve-line reserve-stack"><span class="reserve-price">$2,000</span><span class="reserve-copy">Like the Four Seasons, we start with a reservation. It holds your spot, and every dollar is credited toward your package. Non-refundable.</span></p>
-  <div class="fs-line" aria-hidden="true"><span></span><img src="assets/logos/four-seasons-tree-t1144.svg" alt="" width="44" height="16" loading="lazy" decoding="async"><span></span></div>
   </section>
 
   <hr class="tier-divider" aria-hidden="true">
@@ -557,13 +569,13 @@
          above the price). The Journey lookbook keeps its own copy. -->
 <div class="inc-dd" id="package-2-included">
 <div class="inc-layout">
-<details class="inc-all" open><summary class="inc-all-sum"><span>Everything included</span><span class="inc-n">5</span></summary>
+<details class="inc-all"><summary class="inc-all-sum"><span>Everything included</span><span class="inc-n">5</span></summary>
 <ul class="inc-labels">
-<li><details name="detour-inc" open><summary>Everything in Stop</summary><p>The on-location shoot, a bespoke website, art direction, copy and revisions.</p></details></li>
-<li><details name="detour-inc" open><summary>Storyboard &amp; shot list</summary><p>Every shot planned before the camera rolls.</p></details></li>
-<li><details name="detour-inc" open><summary>Founder film shoot</summary><p>A film about you and your company, shot on location.</p></details></li>
-<li><details name="detour-inc" open><summary>Edit, color &amp; sound</summary><p>A finished edit with color grade and a clean sound mix.</p></details></li>
-<li><details name="detour-inc" open><summary>Script &amp; interview prep</summary><p>We write it and prepare you for the interview.</p></details></li>
+<li><details name="detour-inc"><summary>Everything in Stop</summary><p>The on-location shoot, a bespoke website, art direction, copy and revisions.</p></details></li>
+<li><details name="detour-inc"><summary>Storyboard &amp; shot list</summary><p>Every shot planned before the camera rolls.</p></details></li>
+<li><details name="detour-inc"><summary>Founder film shoot</summary><p>A film about you and your company, shot on location.</p></details></li>
+<li><details name="detour-inc"><summary>Edit, color &amp; sound</summary><p>A finished edit with color grade and a clean sound mix.</p></details></li>
+<li><details name="detour-inc"><summary>Script &amp; interview prep</summary><p>We write it and prepare you for the interview.</p></details></li>
 </ul>
 </details>
 </div></div>
@@ -579,7 +591,6 @@
     </figure>
     <p class="price"><span class="p-cur">$</span><span class="p-num">150,000</span> <span class="cur">USD</span></p>
     <p class="bb-ident-line">Luxury <img class="pearl-cap-badge" src="assets/logos/pearls-t767.webp" alt="Pearl's" width="22" height="22" loading="lazy" decoding="async"> standards 100% guaranteed</p>
-    <p class="pkg-lead">Become the company everyone in town knows.</p>
     <!-- t1094: premium restructure — the dense paragraph was a text wall.
          Same words, broken into a scannable list (lead, four items, payoff)
          with breathing room, so the eye lands on each piece. -->
@@ -655,12 +666,12 @@
 
     <section class="block" id="contact" aria-label="Book your project" data-unlock="inspection">
 
-    <p class="serving-line serving-line-logos" id="contact-h" tabindex="-1"><span class="sl-chunk"><span>Starting 1/31</span><svg class="sl-logo sl-meta" viewBox="0 0 948 191" role="img" aria-label="Meta"><path fill="#0866FF" d="m31.06,125.96c0,10.98 2.41,19.41 5.56,24.51 4.13,6.68 10.29,9.51 16.57,9.51 8.1,0 15.51-2.01 29.79-21.76 11.44-15.83 24.92-38.05 33.99-51.98l15.36-23.6c10.67-16.39 23.02-34.61 37.18-46.96 11.56-10.08 24.03-15.68 36.58-15.68 21.07,0 41.14,12.21 56.5,35.11 16.81,25.08 24.97,56.67 24.97,89.27 0,19.38-3.82,33.62-10.32,44.87-6.28,10.88-18.52,21.75-39.11,21.75l0-31.02c17.63,0 22.03-16.2 22.03-34.74 0-26.42-6.16-55.74-19.73-76.69-9.63-14.86-22.11-23.94-35.84-23.94-14.85,0-26.8,11.2-40.23,31.17-7.14,10.61-14.47,23.54-22.7,38.13l-9.06,16.05c-18.2,32.27-22.81,39.62-31.91,51.75-15.95,21.24-29.57,29.29-47.5,29.29-21.27,0-34.72-9.21-43.05-23.09-6.8-11.31-10.14-26.15-10.14-43.06z"/><path fill="#0866FF" d="m24.49,37.3c14.24-21.95 34.79-37.3 58.36-37.3 13.65,0 27.22,4.04 41.39,15.61 15.5,12.65 32.02,33.48 52.63,67.81l7.39,12.32c17.84,29.72 27.99,45.01 33.93,52.22 7.64,9.26 12.99,12.02 19.94,12.02 17.63,0 22.03-16.2 22.03-34.74l27.4-.86c0,19.38-3.82,33.62-10.32,44.87-6.28,10.88-18.52,21.75-39.11,21.75-12.8,0-24.14-2.78-36.68-14.61-9.64-9.08-20.91-25.21-29.58-39.71l-25.79-43.08c-12.94-21.62-24.81-37.74-31.68-45.04-7.39-7.85-16.89-17.33-32.05-17.33-12.27,0-22.69,8.61-31.41,21.78z"/><path fill="#0866FF" d="m82.35,31.23c-12.27,0-22.69,8.61-31.41,21.78-12.33,18.61-19.88,46.33-19.88,72.95 0,10.98 2.41,19.41 5.56,24.51l-26.48,17.44c-6.8-11.31-10.14-26.15-10.14-43.06 0-30.75 8.44-62.8 24.49-87.55 14.24-21.95 34.79-37.3 58.36-37.3z"/><path fill="#0866FF" d="m347.94,6.04h35.93l61.09,110.52 61.1-110.52h35.15v181.6h-29.31v-139.18l-53.58,96.38h-27.5l-53.57-96.38v139.18h-29.31z
+    <p class="serving-line serving-line-logos" id="contact-h" tabindex="-1"><span class="sl-chunk"><span>Starting 1/31</span> <svg class="sl-logo sl-meta" viewBox="0 0 948 191" role="img" aria-label="Meta"><path fill="#0866FF" d="m31.06,125.96c0,10.98 2.41,19.41 5.56,24.51 4.13,6.68 10.29,9.51 16.57,9.51 8.1,0 15.51-2.01 29.79-21.76 11.44-15.83 24.92-38.05 33.99-51.98l15.36-23.6c10.67-16.39 23.02-34.61 37.18-46.96 11.56-10.08 24.03-15.68 36.58-15.68 21.07,0 41.14,12.21 56.5,35.11 16.81,25.08 24.97,56.67 24.97,89.27 0,19.38-3.82,33.62-10.32,44.87-6.28,10.88-18.52,21.75-39.11,21.75l0-31.02c17.63,0 22.03-16.2 22.03-34.74 0-26.42-6.16-55.74-19.73-76.69-9.63-14.86-22.11-23.94-35.84-23.94-14.85,0-26.8,11.2-40.23,31.17-7.14,10.61-14.47,23.54-22.7,38.13l-9.06,16.05c-18.2,32.27-22.81,39.62-31.91,51.75-15.95,21.24-29.57,29.29-47.5,29.29-21.27,0-34.72-9.21-43.05-23.09-6.8-11.31-10.14-26.15-10.14-43.06z"/><path fill="#0866FF" d="m24.49,37.3c14.24-21.95 34.79-37.3 58.36-37.3 13.65,0 27.22,4.04 41.39,15.61 15.5,12.65 32.02,33.48 52.63,67.81l7.39,12.32c17.84,29.72 27.99,45.01 33.93,52.22 7.64,9.26 12.99,12.02 19.94,12.02 17.63,0 22.03-16.2 22.03-34.74l27.4-.86c0,19.38-3.82,33.62-10.32,44.87-6.28,10.88-18.52,21.75-39.11,21.75-12.8,0-24.14-2.78-36.68-14.61-9.64-9.08-20.91-25.21-29.58-39.71l-25.79-43.08c-12.94-21.62-24.81-37.74-31.68-45.04-7.39-7.85-16.89-17.33-32.05-17.33-12.27,0-22.69,8.61-31.41,21.78z"/><path fill="#0866FF" d="m82.35,31.23c-12.27,0-22.69,8.61-31.41,21.78-12.33,18.61-19.88,46.33-19.88,72.95 0,10.98 2.41,19.41 5.56,24.51l-26.48,17.44c-6.8-11.31-10.14-26.15-10.14-43.06 0-30.75 8.44-62.8 24.49-87.55 14.24-21.95 34.79-37.3 58.36-37.3z"/><path fill="#0866FF" d="m347.94,6.04h35.93l61.09,110.52 61.1-110.52h35.15v181.6h-29.31v-139.18l-53.58,96.38h-27.5l-53.57-96.38v139.18h-29.31z
 m285.11,67.71c-21.02,0-33.68,15.82-36.71,35.41h71.34c-1.47-20.18-13.11-35.41-34.63-35.41z
 m-65.77,46.57c0-41.22 26.64-71.22 66.28-71.22 38.99,0 62.27,29.62 62.27,73.42v8.05h-99.49c3.53,21.31 17.67,35.67 40.47,35.67 18.19,0 29.56-5.55 40.34-15.7l15.57,19.07c-14.67,13.49-33.33,21.27-56.95,21.27-42.91,0-68.49-31.29-68.49-70.56z
 m164.09-43.97h-26.98v-24h26.98v-39.69h28.28v39.69h40.99v24h-40.99v60.83c0,20.77 6.64,28.15 22.96,28.15 7.45,0 11.72-.64 18.03-1.69v23.74c-7.86,2.22-15.36,3.24-23.48,3.24-30.53,0-45.79-16.68-45.79-50.07z
 m188.35,23.34c-5.68-14.34-18.35-24.9-36.97-24.9-24.2,0-39.69,17.17-39.69,45.14 0,27.27 14.26,45.27 38.53,45.27 19.08,0 32.7-11.1 38.13-24.91z
-m28.28,87.95h-27.76v-18.94c-7.76,11.15-21.88,22.18-44.75,22.18-36.78,0-61.36-30.79-61.36-70.95 0-40.54 25.17-70.83 62.92-70.83 18.66,0 33.3,7.46 43.19,20.63v-17.38h27.76z"/></svg><span>ads</span></span><span class="sl-chunk"><span>for</span><span class="sl-tesla-only"><span class="sl-tesla-wrap"><span class="sl-logo sl-tesla" role="img" aria-label="Tesla"></span></span><span>Certified Installers only.</span></span></span></p>
+m28.28,87.95h-27.76v-18.94c-7.76,11.15-21.88,22.18-44.75,22.18-36.78,0-61.36-30.79-61.36-70.95 0-40.54 25.17-70.83 62.92-70.83 18.66,0 33.3,7.46 43.19,20.63v-17.38h27.76z"/></svg> <span>ads</span></span><span class="sl-chunk"><span>for</span> <span class="sl-tesla-only"><span class="sl-tesla-wrap"><span class="sl-logo sl-tesla" role="img" aria-label="Tesla"></span></span> <span>Certified Installers only.</span></span></span></p>
     <ol class="t867-steps" id="t867-steps" aria-label="Your progress"><li data-s="1"><span>Industry</span></li><li data-s="2"><span>Tier</span></li><li data-s="3"><span>Reserve</span></li></ol>
     <form class="contact-form book-form" id="book-form" autocomplete="off" aria-label="Your project: choose Industry, Package, and Timeline to book">
       <fieldset class="chip-group">
@@ -685,7 +696,7 @@ m28.28,87.95h-27.76v-18.94c-7.76,11.15-21.88,22.18-44.75,22.18-36.78,0-61.36-30.
         <div class="chips">
           <label class="chip"><input type="radio" name="package" required value="Worth the Stop · $7,500 + $1,500 USD/mo"><span>Worth the Stop · $7,500 + $1,500 USD/mo</span></label>
           <label class="chip"><input type="radio" name="package" id="pkg-detour" value="Worth the Detour · $25,000 USD"><span>Worth the Detour · $25,000 USD</span></label>
-          <label class="chip"><input type="radio" name="package" value="Worth the Journey · $150,000 USD"><span>Worth the Journey <img class="chip-pearl" src="assets/logos/pearls-t767.webp" alt="Pearl's" width="20" height="20" loading="lazy" decoding="async"> $150,000 USD</span></label>
+          <label class="chip"><input type="radio" name="package" value="Worth the Journey · $150,000 USD"><span><img class="chip-pearl" src="assets/logos/pearls-t767.webp" alt="" aria-hidden="true" width="20" height="20" loading="lazy" decoding="async"><span class="chip-txt">Worth the Journey · $150,000 USD</span></span></label>
         </div>
       </fieldset>
       <fieldset class="chip-group t977-addon" id="addon-wrap" hidden>
