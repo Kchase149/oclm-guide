@@ -375,7 +375,7 @@ html body .jq-enter.jq-tesla .tc-photo img{
 }
 html body .jq-enter.jq-tesla .tc-copy{
   /* t1071: tighter plate — the copy sits close to the photo and the film. */
-  padding:clamp(.75rem,2vw,1.1rem) clamp(1rem,4vw,2rem) clamp(.25rem,1vw,.4rem);
+  padding:clamp(1.4rem,4vw,2rem) clamp(1rem,4vw,2rem) clamp(.5rem,1.5vw,.8rem);
   background:transparent;max-width:44rem;margin:0 auto;width:100%;box-sizing:border-box;
 }
 /* t1071: no air under the badge — the film tucks straight under "Certified Installer". */
@@ -384,12 +384,12 @@ html body .jq-enter.jq-tesla .tc-logo{
   width:min(62vw, 300px);height:auto;margin:0 auto;display:block;
 }
 html body .jq-enter.jq-tesla .tc-cert{
-  margin:8px 0 0;font-size:clamp(13px,1.5vw,16px);letter-spacing:.16em;
+  margin:14px 0 0;font-size:clamp(13px,1.5vw,16px);letter-spacing:.16em;
 }
 /* t1143k: Pearl's Luxury wordmark below "Certified Installers" in the Tesla masthead, with "100% guaranteed" under it — the example certified company. Wordmark image says just "Pearl's Luxury" (built 2026-12-07, navy on transparent). */
-html body .jq-enter.jq-tesla .tc-pearl-badge{display:block;margin:14px auto 0;width:110px;height:110px}
+html body .jq-enter.jq-tesla .tc-pearl-badge{display:block;margin:20px auto 0;width:110px;height:110px}
 .tc-pearl-word{display:block;width:min(62vw,280px);height:auto;margin:14px auto 0;filter:none!important}
-html body .jq-enter.jq-tesla .tc-guarantee{margin:8px 0 0;text-align:center;font:italic 400 clamp(15px,2vw,18px)/1.4 Schola,Georgia,serif;color:#5a4636;letter-spacing:.02em}
+html body .jq-enter.jq-tesla .tc-guarantee{margin:10px 0 0;text-align:center;font:italic 400 clamp(15px,2vw,18px)/1.4 Schola,Georgia,serif;color:#5a4636;letter-spacing:.02em}
 /* t1143m: Pearl's cloud bait — sky + fast clouds, dissolves into the Tesla home (grass shot) on scroll. Clouds are Pearl's transparent strip, sped up to 60s (theirs is 240s). Bottom mask melts the sky into the home photo below. */
 .pearl-bait{position:relative;overflow:hidden;height:72vh;min-height:420px;
   background:linear-gradient(180deg,#4a90d9 0%,#6db3f2 55%,#a8d4f8 100%);
@@ -413,15 +413,15 @@ html body .jq-enter.jq-tesla .tc-guarantee{margin:8px 0 0;text-align:center;font
 /* t1143n: Pearl's symbol in the Inspector's Notes SEO line, where the dot was (no price). */
 #book-form .inspect-seo dd{display:flex;align-items:center;gap:6px}
 #book-form .inspect-seo dd .inspect-ink{min-width:0}
-#book-form .ink-seo-pearl{width:20px;height:20px;flex:none;border-radius:50%}
+#book-form .ink-seo-pearl{width:20px;height:20px;flex:none;align-self:center;display:block;border-radius:50%;position:relative;top:-3px}
 /* t1143n: Timeline pills (ASAP / This month) share the row equally — same width, centred text. */
 #book-form .chip-group-timing .chips{flex-wrap:nowrap;justify-content:center;gap:10px}
 #book-form .chip-group-timing .chip{flex:1 1 0;min-width:0;max-width:260px;display:flex}
 #book-form .chip-group-timing .chip span{display:flex;flex:1;width:100%;align-items:center;justify-content:center;text-align:center}
 /* t1143n: Pearl's badge inside the Worth the Journey package pill. */
-#book-form .chip .chip-pearl{width:20px;height:20px;flex:none;border-radius:50%;margin-right:8px}
+#book-form .chip .chip-pearl{width:20px;height:20px;flex:none;align-self:center;display:block;border-radius:50%;margin-right:8px}
 /* t1143l: thank-you to partner Wats for the final design look and logic — quiet footer credit; the Questions line stays last. */
-.footer-credit{margin:10px auto 0;max-width:640px;text-align:center;font-size:max(13px,calc(17*var(--k)));line-height:1.5;color:var(--ink)}
+.footer-credit{margin:14px auto 0;max-width:640px;text-align:center;font-size:max(15px,calc(19*var(--k)));font-weight:700;line-height:1.5;color:var(--ink)}
 /* t1066: "We work with" lead-in, sized to the inline callout's type scale. */
 html body .jq-enter.jq-tesla .tc-ww{
   font-size:clamp(20px,4vw,24px)!important;line-height:1.35!important;
@@ -1060,8 +1060,65 @@ html body section.tier.ink > *{filter:none!important}
   #book-form .chip-group .chips{padding-inline:10px}
 @media (max-width:600px){
   #book-form .chip-group-package .chips{flex-direction:column;align-items:stretch}
-  #book-form .chip-group-package .chip{max-width:100%}
-  #book-form .chip-group-package .chip span{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;white-space:normal;line-height:1.35}
+  #book-form .chip-group-package .chip{display:flex;width:100%;max-width:100%;box-sizing:border-box}
+  #book-form .chip-group-package .chip span{display:block;width:100%;min-width:0;text-align:center;white-space:normal;overflow-wrap:break-word;line-height:1.35;font-size:15px}
+  #book-form .chip-group-package .chip .chip-pearl{display:inline-block;vertical-align:-4px}
 }
   #contact .concierge-line{text-align:center;padding-inline:16px}
+}
+
+/* t1157: Stop "What you get" is a plain list, not an accordion — no × / ^ toggles. */
+#package-1-included .inc-static{margin:0;padding:.7rem 0;text-align:center;font-size:clamp(.95rem,2.2vw,1.15rem);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#32261b}
+#package-1-included .inc-plain{list-style:none}
+#package-1-included .inc-plain>li{padding:.85rem 0;border-bottom:1px solid #775c445e}
+#package-1-included .inc-plain>li strong{display:block;color:#32261b;font-size:clamp(1.05rem,2.3vw,1.38rem);font-weight:600;line-height:1.2}
+#package-1-included .inc-plain>li p{margin:.35rem 0 0;padding:0;color:#594532;font-size:clamp(.9rem,1.6vw,1rem);line-height:1.5}
+
+/* t1082: no parchment band between the lawn hero and the Tesla house photo — the card's top
+   padding was the gap. Only the top padding; everything below the photo is unchanged. */
+html body main.card:has(> #jq){padding-top:0!important}
+
+/* t1082: Package list (Worth the Stop / Detour / Journey) as ruled rows, not separate pills.
+   Each pill's outline gave two lines with a gap between neighbouring rows. Now: one horizontal rule
+   between rows (top rule on the first row, bottom rule on every row), no side borders, square corners,
+   zero gap, and the same vertical padding in every row with the text centred. */
+html body #book-form .chip-group-package .chips{
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:0!important;
+  row-gap:0!important;
+}
+html body #book-form .chip-group-package .chip{
+  display:flex!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+}
+html body #book-form .chip-group-package .chip > span{
+  display:flex!important;
+  flex-wrap:wrap;
+  flex:1 1 auto;
+  width:100%!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center;
+  box-sizing:border-box;
+  border-radius:0!important;
+  border:0!important;
+  border-bottom:1px solid rgba(24,18,12,.75)!important;
+  padding:16px 12px!important;
+  min-height:0!important;
+}
+html body #book-form .chip-group-package .chip:first-child > span{
+  box-shadow:inset 0 1px 0 rgba(24,18,12,.75);
+}
+
+/* t1082: serving line now reads "Starting 1/31 [Meta] ads / for [Tesla] Certified Installer only."
+   On phones the second chunk ("for [Tesla] Certified Installer only.") is wider than the screen and was cut
+   off at both edges. Let it break after the Tesla wordmark, so phones get three centred lines:
+   "Starting 1/31 [Meta] ads" / "for [Tesla]" / "Certified Installer only." Desktop is unchanged. */
+@media (max-width:600px){
+  html body .serving-line-logos > .sl-chunk:nth-child(2){flex-wrap:wrap!important;white-space:normal!important;max-width:100%}
+  html body .serving-line-logos .sl-tesla-only{display:contents!important}
+  html body .serving-line-logos .sl-tesla-wrap + span{flex:0 0 100%;text-align:center}
 }
