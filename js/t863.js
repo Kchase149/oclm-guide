@@ -371,3 +371,47 @@
   bleed();
   window.addEventListener('resize', bleed);
 })();
+
+/* AI video sound toggle: autoplay is muted; tap the speaker to hear it. */
+(function () {
+  var btn = document.querySelector('.ai-sound');
+  var vid = document.querySelector('.ai-video video');
+  if (!btn || !vid) return;
+  btn.addEventListener('click', function () {
+    vid.muted = !vid.muted;
+    btn.classList.toggle('on', !vid.muted);
+    btn.setAttribute('aria-pressed', String(!vid.muted));
+    btn.setAttribute('aria-label', vid.muted ? 'Turn sound on' : 'Turn sound off');
+    if (!vid.muted && vid.paused) { vid.play().catch(function () {}); }
+  });
+})();
+
+// Tesla video autoplay + play/pause (t1157).
+(function () {
+  var vid = document.querySelector('.ai-video video');
+  if (!vid) return;
+  var playBtn = document.querySelector('.ai-play');
+  function syncPlayBtn() {
+    if (!playBtn) return;
+    var playing = !vid.paused;
+    playBtn.classList.toggle('paused', !playing);
+    playBtn.setAttribute('aria-pressed', String(playing));
+    playBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+  }
+  if (playBtn) {
+    playBtn.addEventListener('click', function () {
+      if (vid.paused) { vid.play().catch(function () {}); } else { vid.pause(); }
+    });
+  }
+  vid.addEventListener('play', syncPlayBtn);
+  vid.addEventListener('pause', syncPlayBtn);
+  function tryPlay() { if (vid.paused) { vid.play().catch(function () {}); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { tryPlay(); } });
+    }, { threshold: 0.25 });
+    io.observe(vid);
+  }
+  tryPlay();
+  syncPlayBtn();
+})();
