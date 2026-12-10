@@ -1052,3 +1052,13 @@ html body .sl-logo.sl-meta,html body .logo-meta,html body .serving-line-logos .s
 @media (max-width:700px){
   html body .serving-line-logos .sl-tesla{height:1.15em!important}
 }
+
+/* ===== t1123: package pills — all three the same width (full width of the Package column = Industries row width), each label on one line ===== */
+html body #book-form .chip-group-package .chips{align-items:stretch!important}
+html body #book-form .chip-group-package .chip{display:flex!important;width:100%!important;max-width:100%!important}
+html body #book-form .chip-group-package .chip > span{
+  display:flex!important;width:100%!important;max-width:100%!important;
+  flex-wrap:nowrap!important;white-space:nowrap!important;
+  padding:8px 10px!important;
+  font-size:clamp(12.5px,4.05vw,19px)!important;
+}
