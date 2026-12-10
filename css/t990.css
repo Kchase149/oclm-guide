@@ -506,7 +506,7 @@ html body .jq-enter.jq-tesla .tc-cta a{
   border:1px solid #b08a3e;background:#fbf6ea;color:#6b1e17;
   font:400 11px/1 Schola,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;
 }
-.t1006-seo-offer{margin:0 0 .45rem;font:italic 600 clamp(1.05rem,2vw,1.35rem)/1.3 Schola,Georgia,serif;color:#BD2333}
+.t1006-seo-offer{margin:0 0 .45rem;font:italic 600 clamp(1.05rem,2vw,1.35rem)/1.3 Schola,Georgia,serif;color:#18120c}
 /* t1143: the offer line is the dropdown — only clicking that text opens it.
    No default marker; a small chevron after the text flips when open. */
 .t1006-seo-details{margin:0}
@@ -668,7 +668,7 @@ html body .t1006-seo{
   border-top:1px solid rgba(32,50,90,.16);
 }
 .t1006-seo-copy{min-width:0}
-.t1006-seo-offer{margin:0 0 .55rem;font:italic 600 clamp(1.05rem,2vw,1.35rem)/1.3 Schola,Georgia,serif;color:#BD2333}
+.t1006-seo-offer{margin:0 0 .55rem;font:italic 600 clamp(1.05rem,2vw,1.35rem)/1.3 Schola,Georgia,serif;color:#18120c}
 .t1006-seo-list{
   list-style:none;margin:0 0 1rem;padding:0;
 }
